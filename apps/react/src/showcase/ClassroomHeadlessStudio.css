@@ -1,0 +1,606 @@
+/* Angle 1 — full headless. Every rule here styles markup this page wrote, so
+   there is nothing to override and nothing to work around. That is the point
+   of the angle, and the stylesheet being this ordinary is the evidence. */
+
+.headless-studio {
+  --headless-title: #f4fbff;
+  --headless-primary: #dcecf6;
+  --headless-secondary: #9fb5c5;
+  --headless-eyebrow: #66e5c6;
+  display: grid;
+  gap: .8rem;
+}
+
+.headless-studio__intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+  padding: .75rem .9rem;
+  border: 1px solid var(--cl-line, #263b52);
+  border-radius: .8rem;
+  background: linear-gradient(150deg, #102235, #0b1420);
+}
+
+.headless-studio__intro > div { margin-right: auto; }
+
+.headless-studio__intro p {
+  margin: 0 0 3px;
+  color: var(--cl-mint, #41e3bd);
+  font-size: .58rem;
+  font-weight: 900;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.headless-studio__intro h3 {
+  margin: 0;
+  color: var(--headless-title);
+  font-size: .92rem;
+  font-weight: 800;
+  letter-spacing: -.01em;
+}
+
+.headless-studio__intro > span {
+  padding: .2rem .55rem;
+  border: 1px solid rgba(65, 227, 189, .4);
+  border-radius: 999px;
+  color: #9df0dc;
+  font-size: .56rem;
+  font-weight: 800;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.headless-studio__gate {
+  margin: 0;
+  padding: .65rem .8rem;
+  border: 1px dashed rgba(251, 191, 36, .45);
+  border-radius: .65rem;
+  background: rgba(251, 191, 36, .07);
+  color: #fcd34d;
+  font-size: .66rem;
+  line-height: 1.5;
+}
+
+.headless-studio__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: .8rem;
+}
+
+.headless-studio__panel {
+  display: grid;
+  align-content: start;
+  gap: .5rem;
+  padding: .85rem .9rem;
+  border: 1px solid var(--cl-line, #263b52);
+  border-radius: .85rem;
+  background: linear-gradient(150deg, #102235, #0b1420);
+}
+
+.headless-studio__panel > header {
+  display: flex;
+  align-items: flex-start;
+  gap: .5rem;
+}
+
+.headless-studio__panel > header > div { margin-right: auto; }
+
+.headless-studio__panel > header p {
+  margin: 0 0 2px;
+  color: var(--headless-eyebrow);
+  font-size: .54rem;
+  font-weight: 850;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.headless-studio__panel > header h4 {
+  margin: 0;
+  color: var(--headless-title);
+  font-size: .84rem;
+  font-weight: 800;
+  letter-spacing: -.015em;
+}
+
+/* State is a fact, not decoration: it says what is true right now. */
+.headless-studio__panel > header > span {
+  flex: 0 0 auto;
+  padding: .16rem .5rem;
+  border: 1px solid rgba(148, 163, 184, .32);
+  border-radius: 999px;
+  color: #94a3b8;
+  font-size: .54rem;
+  font-weight: 800;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+
+.headless-studio__panel > header > span.is-live {
+  border-color: rgba(65, 227, 189, .55);
+  background: rgba(65, 227, 189, .12);
+  color: #7ef0d4;
+}
+
+.headless-studio__panel > strong {
+  color: var(--headless-primary);
+  font-size: .74rem;
+  font-weight: 720;
+  line-height: 1.4;
+}
+
+.headless-studio__copy {
+  margin: 0;
+  color: var(--headless-secondary);
+  font-size: .64rem;
+  font-weight: 480;
+  line-height: 1.55;
+}
+
+.headless-studio__poll-closed {
+  margin: 0;
+  color: #bed0dd;
+  font-size: .7rem;
+  font-weight: 620;
+  line-height: 1.5;
+}
+
+.headless-studio__options { display: grid; gap: .3rem; margin: 0; padding: 0; list-style: none; }
+
+.headless-studio__backgrounds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; margin: 0; padding: 0; border: 0; }
+.headless-studio__backgrounds legend { padding: 0 0 .5rem; color: var(--headless-secondary); font-size: .7rem; }
+.headless-studio__backgrounds button { display: grid; gap: .5rem; padding: .5rem; border: 1px solid #365269; border-radius: .65rem; background: #0b1c2a; color: var(--headless-primary); font: inherit; font-size: .7rem; cursor: pointer; }
+.headless-studio__backgrounds button > span { display: block; aspect-ratio: 16 / 9; border-radius: .35rem; }
+.headless-studio__backgrounds button:hover:not(:disabled), .headless-studio__backgrounds button:focus-visible { border-color: #41e3bd; outline-color: #41e3bd; }
+.headless-studio__backgrounds:disabled { opacity: .55; }
+.headless-studio__backgrounds button:disabled { cursor: not-allowed; }
+
+.headless-studio__options button,
+.headless-studio__options > li > span {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 5rem 2.4rem;
+  align-items: center;
+  gap: .5rem;
+  width: 100%;
+  padding: .32rem .1rem;
+  border: 0;
+  background: transparent;
+  color: #dcecf6;
+  font: inherit;
+  font-size: .66rem;
+  text-align: left;
+}
+
+.headless-studio__options button { cursor: pointer; border-radius: .4rem; }
+.headless-studio__options button:hover:not(:disabled) { background: rgba(65, 227, 189, .08); }
+.headless-studio__options button:disabled { cursor: wait; }
+
+.headless-studio__options i {
+  height: 6px;
+  border-radius: 999px;
+  background: #243d52;
+  overflow: hidden;
+}
+
+.headless-studio__options i b {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #48d9bd, #6a9ef2);
+}
+
+.headless-studio__options em { color: #8faabc; font-style: normal; text-align: right; }
+
+.headless-studio__options span { font-weight: 560; }
+.headless-studio__options em { font-weight: 720; }
+.headless-studio__options.is-results button:disabled {
+  background: rgba(6, 17, 29, .28);
+  color: #aebfca;
+  cursor: default;
+}
+.headless-studio__options.is-results em { color: #a9c8db; }
+
+/* Before a poll is open these are the questions, not results — so they carry
+   no bar and no number to misread as a standing vote. */
+.headless-studio__options.is-preview > li > span { grid-template-columns: 1fr; color: #8ba3b5; }
+
+.headless-studio__poll-editor,
+.headless-studio__group-count {
+  min-width: 0;
+  margin: .15rem 0 0;
+  padding: .62rem;
+  border: 1px solid rgba(102, 145, 177, .28);
+  border-radius: .65rem;
+  background: linear-gradient(145deg, rgba(5, 18, 31, .66), rgba(18, 48, 63, .32));
+}
+
+.headless-studio__poll-editor legend,
+.headless-studio__group-count legend {
+  padding: 0 .3rem;
+  color: #77d9c4;
+  font-size: .53rem;
+  font-weight: 850;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+
+.headless-studio__poll-editor,
+.headless-studio__poll-editor > div { display: grid; gap: .5rem; }
+.headless-studio__poll-editor > div { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.headless-studio__poll-editor label { display: grid; gap: .22rem; min-width: 0; }
+.headless-studio__poll-editor label > span {
+  color: #9cb4c5;
+  font-size: .54rem;
+  font-weight: 720;
+}
+.headless-studio__poll-editor input {
+  min-width: 0;
+  width: 100%;
+  padding: .46rem .52rem;
+  border: 1px solid rgba(116, 157, 187, .34);
+  border-radius: .46rem;
+  outline: 0;
+  background: rgba(4, 14, 25, .72);
+  color: #eef9ff;
+  font: inherit;
+  font-size: .63rem;
+  transition: border-color .16s ease, box-shadow .16s ease, background .16s ease;
+}
+.headless-studio__poll-editor input:hover { border-color: rgba(116, 213, 194, .52); }
+.headless-studio__poll-editor input:focus-visible {
+  border-color: #5ee3c5;
+  background: rgba(7, 26, 39, .9);
+  box-shadow: 0 0 0 3px rgba(65, 227, 189, .13);
+}
+
+.headless-studio__group-count {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .38rem;
+}
+.headless-studio__group-count button {
+  padding: .36rem .65rem;
+  border: 1px solid rgba(116, 157, 187, .34);
+  border-radius: 999px;
+  background: rgba(4, 14, 25, .68);
+  color: #9fb5c5;
+  font: inherit;
+  font-size: .58rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: border-color .16s ease, color .16s ease, background .16s ease, transform .16s ease;
+}
+.headless-studio__group-count button:hover:not(:disabled) { transform: translateY(-1px); border-color: #5ee3c5; }
+.headless-studio__group-count button.is-chosen {
+  border-color: rgba(65, 227, 189, .72);
+  background: linear-gradient(135deg, rgba(24, 108, 88, .72), rgba(31, 73, 104, .78));
+  color: #d6fff4;
+}
+
+.headless-studio__facts { display: flex; flex-wrap: wrap; gap: .9rem; margin: 0; }
+.headless-studio__facts > div { display: grid; gap: 1px; }
+.headless-studio__facts dt { color: #86b8ca; font-size: .54rem; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
+.headless-studio__facts dd { margin: 0; color: #dcecf6; font-size: .82rem; font-weight: 800; }
+
+.headless-studio__groups { display: grid; gap: .35rem; margin: 0; padding: 0; list-style: none; }
+
+.headless-studio__groups > li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: .1rem .5rem;
+  padding: .3rem 0;
+  border-top: 1px solid rgba(148, 163, 184, .14);
+}
+
+.headless-studio__groups > li:first-child { border-top: 0; }
+.headless-studio__groups i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #47d7b9;
+}
+.headless-studio__groups strong { color: var(--headless-primary); font-size: .64rem; font-weight: 720; }
+.headless-studio__groups small { grid-column: 2; color: #89a2b4; font-size: .56rem; font-weight: 480; }
+
+.headless-studio__backgrounds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .35rem; }
+
+.headless-studio__backgrounds button {
+  min-height: 3.1rem;
+  padding: .3rem;
+  border: 1px solid rgba(148, 163, 184, .3);
+  border-radius: .5rem;
+  color: #eef8ff;
+  font: inherit;
+  font-size: .56rem;
+  font-weight: 800;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .7);
+  cursor: pointer;
+}
+
+.headless-studio__backgrounds button:hover:not(:disabled) { border-color: #5ee3c5; }
+
+.headless-studio__actions { display: flex; flex-wrap: wrap; gap: .4rem; }
+
+.headless-studio__actions button {
+  padding: .4rem .75rem;
+  border: 1px solid rgba(65, 227, 189, .45);
+  border-radius: .5rem;
+  background: linear-gradient(135deg, #17614f, #19405a);
+  color: #caffef;
+  font: inherit;
+  font-size: .66rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.headless-studio__actions button:hover:not(:disabled) { border-color: #5ee3c5; background: #17564c; }
+
+.headless-studio button:disabled,
+.headless-studio__backgrounds button:disabled {
+  border-color: rgba(148, 163, 184, .22);
+  background: #101e2d;
+  color: #64798b;
+  cursor: not-allowed;
+  text-shadow: none;
+}
+
+/* A refusal has to be readable, or it reads as the button being broken. */
+.headless-studio__result {
+  margin: 0;
+  padding: .4rem .55rem;
+  border-radius: .45rem;
+  font-size: .62rem;
+  line-height: 1.45;
+}
+
+.headless-studio__result.is-blocked {
+  border: 1px solid rgba(251, 191, 36, .4);
+  background: rgba(251, 191, 36, .08);
+  color: #fcd34d;
+}
+
+.headless-studio__result.is-ok { display: none; }
+
+.headless-studio__panel > small { color: #829bad; font-size: .58rem; font-weight: 480; }
+
+@media (max-width: 760px) {
+  .headless-studio__grid { grid-template-columns: 1fr; }
+  .headless-studio__poll-editor > div { grid-template-columns: 1fr; }
+}
+
+/* A group with nobody to put in it is shown as unavailable rather than as an
+   empty room somebody could still be sent to. */
+.headless-studio__groups > li[data-usable="false"] { opacity: .5; }
+.headless-studio__groups > li[data-usable="false"] i { background: #64798b; }
+
+/* Who can speak — the policy choice and the queue it produces.
+ *
+ * Three cards rather than a <select>: the choice is consequential enough that
+ * the teacher should see all three consequences at once, and a dropdown hides
+ * two of them behind a click.
+ */
+.headless-studio__policies {
+  display: grid;
+  gap: .5rem;
+  margin: .75rem 0 0;
+}
+
+.headless-studio__policies button {
+  display: grid;
+  gap: .18rem;
+  padding: .6rem .7rem;
+  border: 1px solid rgba(148, 163, 184, .26);
+  border-radius: .6rem;
+  background: rgba(15, 23, 42, .32);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .16s ease, background .16s ease;
+}
+
+.headless-studio__policies button:hover:not(:disabled) {
+  border-color: rgba(148, 163, 184, .5);
+  background: rgba(15, 23, 42, .5);
+}
+
+.headless-studio__policies button.is-chosen {
+  border-color: rgba(56, 189, 248, .62);
+  background: rgba(8, 47, 73, .55);
+}
+
+.headless-studio__policies button strong { color: #e9f6ff; font-size: .78rem; font-weight: 760; }
+.headless-studio__policies button small { color: #9eb5c5; font-size: .66rem; font-weight: 460; line-height: 1.45; }
+.headless-studio__policies button.is-chosen strong { color: #b9faea; }
+.headless-studio__policies button.is-chosen small { color: #b4d5d4; }
+.headless-studio__policies button:disabled { opacity: .5; cursor: not-allowed; }
+
+.headless-studio__requests {
+  display: grid;
+  gap: .4rem;
+  margin: .7rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.headless-studio__requests li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  padding: .45rem .6rem;
+  border: 1px solid rgba(250, 204, 21, .34);
+  border-radius: .55rem;
+  background: rgba(66, 52, 8, .38);
+  font-size: .72rem;
+}
+
+.headless-studio__request-actions { display: inline-flex; gap: .35rem; }
+
+.headless-studio__request-actions button {
+  padding: .22rem .6rem;
+  border: 1px solid rgba(56, 189, 248, .5);
+  border-radius: .4rem;
+  background: rgba(8, 47, 73, .6);
+  color: #e2f4ff;
+  font: inherit;
+  font-size: .68rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.headless-studio__request-actions button.is-quiet {
+  border-color: rgba(148, 163, 184, .34);
+  background: rgba(15, 23, 42, .5);
+  color: #93aabb;
+}
+
+.headless-studio__request-actions button:disabled { opacity: .5; cursor: not-allowed; }
+
+.headless-studio__note { display: block; margin-top: .7rem; color: #93aabb; font-size: .68rem; }
+
+/* Panels take their own height.
+ *
+ * The grid stretches every item to match the tallest one in its row, and each
+ * panel packs its content to the top — so a short panel beside a tall one
+ * showed its contents and then 200-280px of empty box. Four panels were doing
+ * this at once, which is most of what made this build look unfinished next to
+ * the other two.
+ *
+ * `align-items: start` lets each panel end where its content ends. Rows are
+ * ragged at the bottom, which reads as a set of cards; a stretched box with a
+ * quarter-screen of nothing in it reads as something that failed to load. */
+.headless-studio__grid {
+  align-items: start;
+}
+
+/* Media is the exception: a panel showing people should fill its row rather
+   than collapse to the height of a heading. */
+.headless-studio__panel--media,
+.headless-studio__panel:has(video),
+.headless-studio__panel:has(.capsule-media-grid) {
+  align-self: stretch;
+}
+
+/* Product-scale teacher tools. The first pass used documentation-sized type;
+   these cards are now controls somebody can run while watching a class. */
+.headless-studio { gap: 1rem; }
+.headless-studio__intro {
+  gap: .8rem;
+  padding: 1rem 1.1rem;
+  border-color: rgba(82, 126, 160, .34);
+  border-radius: 1rem;
+  background:
+    radial-gradient(circle at 92% 0, rgba(65, 227, 189, .12), transparent 32%),
+    linear-gradient(150deg, #10263a, #0a1522);
+  box-shadow: 0 14px 30px rgba(0, 6, 14, .18), inset 0 1px rgba(255, 255, 255, .03);
+}
+.headless-studio__intro p { font-size: .65rem; }
+.headless-studio__intro h3 { font-size: 1.05rem; }
+.headless-studio__intro > span { padding: .3rem .65rem; font-size: .61rem; }
+.headless-studio__gate { padding: .8rem .9rem; font-size: .73rem; }
+
+.headless-studio__grid {
+  grid-template-columns: repeat(2, minmax(18rem, 1fr));
+  gap: 1rem;
+}
+.headless-studio__panel {
+  position: relative;
+  gap: .72rem;
+  padding: 1rem 1.05rem;
+  overflow: hidden;
+  isolation: isolate;
+  border-color: rgba(82, 126, 160, .32);
+  border-radius: 1rem;
+  background:
+    radial-gradient(circle at 100% 0, rgba(76, 222, 190, .1), transparent 34%),
+    linear-gradient(145deg, rgba(17, 42, 63, .98), rgba(7, 18, 30, .99));
+  box-shadow: 0 18px 38px rgba(0, 6, 14, .24), inset 0 1px rgba(255, 255, 255, .045);
+  transition: transform .2s cubic-bezier(.2,.8,.2,1), border-color .2s ease;
+  animation: headless-card-enter .3s both;
+}
+.headless-studio__panel::before {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(81,224,189,.82), rgba(121,167,255,.56), transparent 86%);
+  content: '';
+}
+.headless-studio__panel:nth-child(2n)::before {
+  background: linear-gradient(90deg, rgba(121,167,255,.72), rgba(145,110,255,.5), transparent 86%);
+}
+.headless-studio__panel:nth-child(2) { animation-delay: .035s; }
+.headless-studio__panel:nth-child(3) { animation-delay: .07s; }
+.headless-studio__panel:nth-child(4) { animation-delay: .105s; }
+@keyframes headless-card-enter {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (hover: hover) {
+  .headless-studio__panel:hover {
+    border-color: rgba(94, 227, 197, .42);
+    transform: translateY(-2px);
+  }
+}
+.headless-studio__panel > header p { font-size: .6rem; }
+.headless-studio__panel > header h4 { font-size: .96rem; }
+.headless-studio__panel > header > span { padding: .24rem .55rem; font-size: .59rem; }
+.headless-studio__panel > strong { font-size: .82rem; }
+.headless-studio__copy { font-size: .72rem; }
+.headless-studio__poll-closed { font-size: .74rem; }
+.headless-studio__options { gap: .42rem; }
+.headless-studio__options button,
+.headless-studio__options > li > span { min-height: 2rem; padding: .4rem .32rem; font-size: .73rem; }
+.headless-studio__facts dt { font-size: .6rem; }
+.headless-studio__facts dd { font-size: .92rem; }
+.headless-studio__groups > li { min-height: 2.5rem; padding: .4rem 0; }
+.headless-studio__groups strong { font-size: .71rem; }
+.headless-studio__groups small { font-size: .63rem; }
+.headless-studio__actions button {
+  min-height: 2.25rem;
+  padding: .48rem .85rem;
+  font-size: .72rem;
+  box-shadow: inset 0 1px rgba(255,255,255,.08), 0 8px 18px rgba(1,8,18,.18);
+  transition: transform .16s ease, border-color .16s ease, background-color .16s ease;
+}
+.headless-studio__actions button:active:not(:disabled) { transform: translateY(1px); }
+.headless-studio__result { font-size: .68rem; }
+.headless-studio__panel > small,
+.headless-studio__note { font-size: .65rem; line-height: 1.5; }
+.headless-studio__policies { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.headless-studio__policies button { min-height: 5.3rem; padding: .72rem; }
+.headless-studio__policies button strong { font-size: .76rem; }
+.headless-studio__policies button small { font-size: .64rem; }
+.headless-studio__requests li { padding: .62rem .7rem; font-size: .73rem; }
+.headless-studio__backgrounds button { min-height: 4rem; font-size: .65rem; }
+
+@media (max-width: 1080px) {
+  .headless-studio__policies { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 800px) {
+  .headless-studio__grid { grid-template-columns: 1fr; }
+  .headless-studio__policies { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 560px) {
+  .headless-studio__intro { align-items: flex-start; flex-direction: column; }
+  .headless-studio__policies { grid-template-columns: 1fr; }
+  .headless-studio__options button { grid-template-columns: minmax(0, 1fr) 3.6rem 2.2rem; }
+  .headless-studio__requests li { align-items: stretch; flex-direction: column; }
+  .headless-studio__request-actions button { flex: 1; min-height: 2.1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .headless-studio__panel,
+  .headless-studio__actions button,
+  .headless-studio__policies button {
+    animation: none;
+    transition: none;
+  }
+  .headless-studio__panel:hover,
+  .headless-studio__actions button:active:not(:disabled) { transform: none; }
+}

@@ -1,0 +1,475 @@
+/* ClassroomIntegrationSwitch — the decision panel above the live class.
+ *
+ * WHAT WAS WRONG
+ * Every block in here was the same rectangle: one dark navy fill, one 20%-alpha
+ * slate border, one 8.6px uppercase label. Six of them stacked. Nothing told
+ * the eye which block was the choice, which was the consequence and which was
+ * the fine print, so the panel read as a wall and the tabs — the only thing in
+ * it you can actually press — did not look pressable.
+ *
+ * WHAT THIS DOES INSTEAD
+ * 1. One type ramp, bottom anchored at .72rem instead of .54rem. Uppercase
+ *    micro-labels get letter-spacing and a real colour, not 45% grey.
+ * 2. Three depth levels: the panel is the ground, the tabs sit *on* it (lit top
+ *    edge, cast shadow), the read-only blocks sit *in* it (inset, no shadow).
+ *    Pressable and not-pressable stop looking alike.
+ * 3. Colour carries meaning and only meaning — mint for what you gain and what
+ *    works, amber for what you give up and what is missing, blue for "yours" in
+ *    the draw meter. Nothing is tinted for decoration.
+ *
+ * The top-edge highlight on .classroom-switch, __has and __lacks is applied by
+ * ShowcaseSurfaces.css through ::after, so nothing here uses ::after on those
+ * three elements.
+ */
+
+.classroom-switch {
+  --sw-ink: #f3fafe;
+  --sw-ink-soft: #c3d6e4;
+  --sw-ink-dim: #93aabd;
+  --sw-mint: #55e7c4;
+  --sw-mint-ink: #9df3dc;
+  --sw-amber: #ffc46b;
+  --sw-amber-ink: #ffd79a;
+  --sw-blue: #7db4ff;
+  --sw-line: rgba(126, 168, 204, .22);
+  --sw-line-strong: rgba(126, 168, 204, .38);
+  --sw-inset: rgba(5, 13, 23, .5);
+
+  display: grid;
+  gap: 1rem;
+  margin: 0 24px 20px;
+  padding: 1.5rem 1.5rem 1.35rem;
+  border: 1px solid var(--sw-line-strong);
+  border-radius: 1.25rem;
+  background:
+    radial-gradient(circle at 92% -6%, rgba(65, 227, 189, .14), transparent 42%),
+    radial-gradient(circle at 4% 104%, rgba(105, 166, 255, .1), transparent 44%),
+    linear-gradient(158deg, #12263a, #0a1522 68%);
+  box-shadow: 0 22px 48px rgba(2, 8, 16, .42), inset 0 1px rgba(255, 255, 255, .05);
+}
+
+/* ── Head ─────────────────────────────────────────────────────────────── */
+
+.classroom-switch__head { display: grid; gap: .45rem; }
+
+.classroom-switch__eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem .9rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.classroom-switch__eyebrow p {
+  margin: 0;
+  color: var(--sw-mint);
+  font-size: .68rem;
+  font-weight: 800;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+/* Says the thing the tab labels cannot say on their own: whichever one is
+   selected, this is MediaSFU. It is a statement of fact, so it is quiet — a
+   badge, not a banner. */
+.classroom-switch__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .3rem .6rem;
+  border: 1px solid rgba(85, 231, 196, .38);
+  border-radius: 999px;
+  background: rgba(65, 227, 189, .1);
+  color: var(--sw-mint-ink);
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .01em;
+  white-space: nowrap;
+}
+
+.classroom-switch__badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--sw-mint);
+  box-shadow: 0 0 8px rgba(85, 231, 196, .8);
+}
+
+.classroom-switch__head h3 {
+  margin: 0;
+  max-width: 26ch;
+  color: var(--sw-ink);
+  font-size: clamp(1.25rem, 1.9vw, 1.6rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -.02em;
+}
+
+.classroom-switch__summary {
+  display: block;
+  max-width: 68ch;
+  color: var(--sw-ink-soft);
+  font-size: .92rem;
+  line-height: 1.6;
+}
+
+/* ── The standing clarification ───────────────────────────────────────── */
+
+.classroom-switch__ownership {
+  margin: 0;
+  max-width: 82ch;
+  padding: .85rem 1rem .85rem 1.05rem;
+  border: 1px solid var(--sw-line);
+  border-left: 3px solid rgba(85, 231, 196, .6);
+  border-radius: .45rem .8rem .8rem .45rem;
+  background: linear-gradient(100deg, rgba(65, 227, 189, .09), rgba(9, 20, 32, .5) 55%);
+  color: var(--sw-ink-soft);
+  font-size: .86rem;
+  line-height: 1.65;
+}
+
+.classroom-switch__ownership strong { color: var(--sw-ink); font-weight: 700; }
+.classroom-switch__ownership em { color: var(--sw-mint-ink); font-style: normal; font-weight: 700; }
+
+/* ── Tabs ─────────────────────────────────────────────────────────────── */
+
+.classroom-switch__tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .6rem;
+}
+
+.classroom-switch__tabs button {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas:
+    "index name"
+    "index effort"
+    "meter meter";
+  gap: .25rem .65rem;
+  align-content: start;
+  padding: .85rem .9rem .8rem;
+  border: 1px solid var(--sw-line-strong);
+  border-radius: .8rem;
+  background: linear-gradient(165deg, rgba(20, 41, 61, .95), rgba(11, 23, 37, .95));
+  box-shadow: 0 6px 16px rgba(2, 8, 16, .3), inset 0 1px rgba(255, 255, 255, .045);
+  color: var(--sw-ink-soft);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .16s ease, background-color .16s ease, transform .16s ease, box-shadow .16s ease;
+}
+
+.classroom-switch__tab-index {
+  grid-area: index;
+  display: grid;
+  width: 1.55rem;
+  height: 1.55rem;
+  place-items: center;
+  border: 1px solid var(--sw-line-strong);
+  border-radius: .5rem;
+  background: rgba(6, 16, 27, .7);
+  color: var(--sw-ink-dim);
+  font-size: .72rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.classroom-switch__tabs strong {
+  grid-area: name;
+  color: var(--sw-ink);
+  font-size: .92rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -.005em;
+}
+
+.classroom-switch__tabs small {
+  grid-area: effort;
+  color: var(--sw-ink-dim);
+  font-size: .74rem;
+  line-height: 1.35;
+}
+
+.classroom-switch__tabs .classroom-switch__meter { grid-area: meter; margin-top: .5rem; }
+
+.classroom-switch__tabs button:hover:not(.is-active),
+.classroom-switch__tabs button:focus-visible {
+  border-color: rgba(126, 168, 204, .62);
+  background: linear-gradient(165deg, rgba(26, 52, 75, .98), rgba(14, 30, 46, .98));
+  transform: translateY(-1px);
+}
+
+.classroom-switch__tabs button:focus-visible { outline: 2px solid var(--sw-mint); outline-offset: 2px; }
+
+/* The selected build is the one thing on this panel that has to be obvious at a
+   glance, so it gets everything at once: the mint edge, a lit fill, a ring, and
+   the index chip inverted. */
+.classroom-switch__tabs button.is-active {
+  border-color: rgba(85, 231, 196, .78);
+  background:
+    radial-gradient(circle at 100% 0, rgba(85, 231, 196, .2), transparent 62%),
+    linear-gradient(165deg, #17564a, #123a4e);
+  box-shadow:
+    0 0 0 1px rgba(85, 231, 196, .28),
+    0 12px 26px rgba(6, 40, 36, .48),
+    inset 0 1px rgba(216, 255, 246, .16);
+  color: #e2fff7;
+}
+
+.classroom-switch__tabs button.is-active strong { color: #ffffff; }
+.classroom-switch__tabs button.is-active small { color: #a6f2dd; }
+
+.classroom-switch__tabs button.is-active .classroom-switch__tab-index {
+  border-color: rgba(85, 231, 196, .5);
+  background: rgba(85, 231, 196, .9);
+  color: #052018;
+}
+
+/* ── Who draws the screen ─────────────────────────────────────────────── */
+
+.classroom-switch__meter {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 3px;
+}
+
+.classroom-switch__meter i {
+  height: .5rem;
+  border-radius: 999px;
+  background: rgba(125, 180, 255, .95);
+}
+
+.classroom-switch__meter i[data-owner="mediasfu"] { background: rgba(85, 231, 196, .9); }
+.classroom-switch__meter.is-compact i { height: .35rem; }
+
+.classroom-switch__draw {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem 1.1rem;
+  align-items: baseline;
+  padding: .75rem 1rem;
+  border: 1px solid var(--sw-line);
+  border-radius: .75rem;
+  background: var(--sw-inset);
+}
+
+.classroom-switch__draw > strong {
+  flex: 0 0 auto;
+  color: var(--sw-ink-dim);
+  font-size: .7rem;
+  font-weight: 800;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+
+.classroom-switch__draw > p { flex: 1 1 22ch; }
+.classroom-switch__draw > .classroom-switch__legend { flex: 0 0 auto; margin-left: auto; }
+
+.classroom-switch__legend { display: inline-flex; gap: .85rem; }
+
+.classroom-switch__legend b {
+  display: inline-flex;
+  gap: .35rem;
+  align-items: center;
+  color: var(--sw-ink-soft);
+  font-size: .74rem;
+  font-weight: 600;
+}
+
+.classroom-switch__legend i {
+  width: .7rem;
+  height: .35rem;
+  border-radius: 999px;
+  background: rgba(125, 180, 255, .95);
+}
+
+.classroom-switch__legend i[data-owner="mediasfu"] { background: rgba(85, 231, 196, .9); }
+
+.classroom-switch__draw p { margin: 0; color: var(--sw-ink-soft); font-size: .82rem; line-height: 1.5; }
+
+/* ── Trade-off ────────────────────────────────────────────────────────── */
+
+.classroom-switch__tradeoff {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .6rem;
+  margin: 0;
+}
+
+.classroom-switch__tradeoff > div {
+  display: grid;
+  gap: .3rem;
+  padding: .8rem .95rem;
+  border: 1px solid var(--sw-line);
+  border-radius: .75rem;
+  background: var(--sw-inset);
+}
+
+/* The gain and the cost are opposite answers, so they are not the same colour.
+   Sharing one grey label was the main reason this pair had to be read twice. */
+.classroom-switch__good { border-left: 3px solid rgba(85, 231, 196, .55) !important; }
+.classroom-switch__cost { border-left: 3px solid rgba(255, 196, 107, .55) !important; }
+
+.classroom-switch__tradeoff dt {
+  display: flex;
+  gap: .4rem;
+  align-items: center;
+  font-size: .7rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.classroom-switch__good dt { color: var(--sw-mint-ink); }
+.classroom-switch__cost dt { color: var(--sw-amber-ink); }
+
+.classroom-switch__tradeoff dd {
+  margin: 0;
+  color: var(--sw-ink);
+  font-size: .9rem;
+  line-height: 1.45;
+}
+
+/* ── What works / what does not ───────────────────────────────────────── */
+
+.classroom-switch__capabilities {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .6rem;
+}
+
+.classroom-switch__capabilities > div {
+  padding: .8rem .95rem .85rem;
+  border: 1px solid var(--sw-line);
+  border-radius: .75rem;
+  background: var(--sw-inset);
+}
+
+.classroom-switch__has { background: linear-gradient(160deg, rgba(65, 227, 189, .08), rgba(5, 13, 23, .5) 60%) !important; }
+.classroom-switch__lacks { background: linear-gradient(160deg, rgba(255, 196, 107, .07), rgba(5, 13, 23, .5) 60%) !important; }
+
+.classroom-switch__capabilities strong {
+  display: block;
+  margin-bottom: .5rem;
+  font-size: .7rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.classroom-switch__has strong { color: var(--sw-mint-ink); }
+.classroom-switch__lacks strong { color: var(--sw-amber-ink); }
+
+.classroom-switch__capabilities ul { display: grid; gap: .3rem; margin: 0; padding: 0; list-style: none; }
+
+.classroom-switch__capabilities li {
+  display: grid;
+  grid-template-columns: 1rem 1fr;
+  gap: .1rem;
+  color: var(--sw-ink-soft);
+  font-size: .84rem;
+  line-height: 1.5;
+}
+
+.classroom-switch__has li::before { content: "✓"; color: var(--sw-mint); font-weight: 800; }
+.classroom-switch__lacks li::before { content: "—"; color: var(--sw-amber); font-weight: 800; }
+
+/* ── Developer note ───────────────────────────────────────────────────── */
+
+.classroom-switch__devnote {
+  border: 1px solid var(--sw-line);
+  border-radius: .75rem;
+  background: rgba(5, 13, 23, .35);
+}
+
+.classroom-switch__devnote summary {
+  display: flex;
+  gap: .5rem;
+  align-items: center;
+  padding: .65rem .9rem;
+  color: var(--sw-ink-soft);
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .01em;
+  list-style: none;
+  cursor: pointer;
+}
+
+.classroom-switch__devnote summary::-webkit-details-marker { display: none; }
+
+.classroom-switch__devnote summary::before {
+  content: "▸";
+  color: var(--sw-mint);
+  font-size: .8rem;
+  transition: transform .16s ease;
+}
+
+.classroom-switch__devnote[open] summary::before { transform: rotate(90deg); }
+.classroom-switch__devnote summary:hover { color: var(--sw-ink); }
+.classroom-switch__devnote summary:focus-visible { outline: 2px solid var(--sw-mint); outline-offset: -2px; border-radius: .75rem; }
+
+.classroom-switch__devnote p {
+  margin: 0;
+  padding: 0 .9rem .8rem 2rem;
+  color: var(--sw-ink-dim);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: .78rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+/* ── Wide ─────────────────────────────────────────────────────────────── */
+
+/* The panel is ~1150px on a desktop and the head is a 60ch column, so stacking
+   the standing clarification under it left a third of the panel empty and
+   pushed the tabs — the only thing here you press — below the fold of the
+   card. Side by side, the claim and its footnote are read together and the
+   tabs come up nearly 100px sooner. */
+@media (min-width: 1001px) {
+  .classroom-switch {
+    grid-template-columns: minmax(0, 1.08fr) minmax(19rem, .92fr);
+    column-gap: 2rem;
+    align-items: start;
+  }
+
+  .classroom-switch__head { grid-column: 1; }
+
+  .classroom-switch__ownership {
+    grid-column: 2;
+    align-self: stretch;
+    max-width: none;
+  }
+
+  .classroom-switch__tabs,
+  .classroom-switch__draw,
+  .classroom-switch__tradeoff,
+  .classroom-switch__capabilities,
+  .classroom-switch__devnote { grid-column: 1 / -1; }
+}
+
+/* ── Narrow ───────────────────────────────────────────────────────────── */
+
+@media (max-width: 1000px) {
+  .classroom-switch__tabs { grid-template-columns: 1fr; }
+  .classroom-switch__tabs button { grid-template-areas: "index name" "index effort" "meter meter"; }
+}
+
+@media (max-width: 760px) {
+  .classroom-switch { margin: 0 12px 14px; padding: 1.1rem 1rem; gap: .8rem; }
+  .classroom-switch__eyebrow { justify-content: flex-start; }
+  .classroom-switch__tradeoff,
+  .classroom-switch__capabilities { grid-template-columns: 1fr; }
+  .classroom-switch__summary { font-size: .88rem; }
+  .classroom-switch__ownership { font-size: .84rem; }
+  .classroom-switch__draw { align-items: flex-start; flex-direction: column; }
+  .classroom-switch__draw > .classroom-switch__legend { margin-left: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .classroom-switch__tabs button,
+  .classroom-switch__devnote summary::before { transition: none; }
+  .classroom-switch__tabs button:hover:not(.is-active) { transform: none; }
+}

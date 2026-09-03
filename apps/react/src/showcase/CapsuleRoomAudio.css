@@ -1,0 +1,49 @@
+/* Room audio.
+ *
+ * The grid itself carries no picture — these are audio elements — so the only
+ * visible part is the control. It sits quietly until someone wants it. */
+
+.capsule-room-audio {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.capsule-room-audio__grid {
+  /* Attached, not shown: audio elements need to be in the document to play. */
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.capsule-room-audio__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, currentColor 8%, transparent);
+  color: inherit;
+  font-size: .72rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color .18s ease, background-color .18s ease;
+}
+
+.capsule-room-audio__toggle:hover {
+  border-color: color-mix(in srgb, currentColor 46%, transparent);
+}
+
+.capsule-room-audio__toggle small {
+  font-weight: 500;
+  opacity: .7;
+}
+
+/* Muted is a state worth seeing at a glance, not a subtle label change. */
+.capsule-room-audio[data-muted="true"] .capsule-room-audio__toggle {
+  border-color: color-mix(in srgb, #f2777a 55%, transparent);
+  background: color-mix(in srgb, #f2777a 14%, transparent);
+}

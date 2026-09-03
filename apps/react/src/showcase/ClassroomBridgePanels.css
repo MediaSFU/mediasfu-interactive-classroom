@@ -1,0 +1,440 @@
+/* Angle 3 — restyling five imported MediaSFU components in place.
+ *
+ * Contrast this file with `ClassroomHeadlessStudio.css`, which styles markup we
+ * wrote and needs no tricks. Here the markup is the SDK's, built for a light
+ * floating modal, so the work is: give every wrapper a class through its
+ * `*Props` hook (done at the call site), then reach the bare controls the
+ * components render inside those wrappers. That is the cost of the angle, and
+ * it is a stylesheet — not a fork.
+ */
+
+.bridge-panels { display: grid; gap: .8rem; }
+
+.bridge-panels__intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+  padding: .75rem .9rem;
+  border: 1px solid var(--cl-line, #263b52);
+  border-radius: .8rem;
+  background: linear-gradient(150deg, #102235, #0b1420);
+}
+
+.bridge-panels__intro > div { margin-right: auto; }
+
+.bridge-panels__intro p {
+  margin: 0 0 3px;
+  color: var(--cl-blue, #69a6ff);
+  font-size: .58rem;
+  font-weight: 900;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.bridge-panels__intro h3 { margin: 0; font-size: .92rem; letter-spacing: -.01em; }
+
+.bridge-panels__intro > span {
+  padding: .2rem .55rem;
+  border: 1px solid rgba(105, 166, 255, .4);
+  border-radius: 999px;
+  color: #b7d3ff;
+  font-size: .56rem;
+  font-weight: 800;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.bridge-panels__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
+  /* Each panel is as tall as what is in it.
+   *
+   * Grid items stretch to the tallest row-mate by default, so the background
+   * picker — three buttons and a paragraph — was drawn as a card with 311px of
+   * empty space under its last control, matching the height of the breakout
+   * panel beside it. Measured at 137px and 311px on a live class. */
+  align-items: start;
+  gap: .8rem;
+}
+
+/* The whiteboard is the one panel that needs the full width to be usable. */
+.bridge-panels__grid > [data-testid="bridge-panel-whiteboard"] { grid-column: 1 / -1; }
+
+.bridge-panel {
+  display: grid;
+  align-content: start;
+  gap: .5rem;
+  padding: .85rem .9rem;
+  border: 1px solid var(--cl-line, #263b52);
+  border-radius: .85rem;
+  background: linear-gradient(150deg, #102235, #0b1420);
+  min-width: 0;
+}
+
+.bridge-panel > header { display: flex; align-items: flex-start; gap: .5rem; }
+.bridge-panel > header > div { margin-right: auto; }
+
+.bridge-panel > header p {
+  margin: 0 0 2px;
+  color: var(--cl-blue, #69a6ff);
+  font-size: .54rem;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.bridge-panel > header h4 { margin: 0; font-size: .84rem; }
+
+.bridge-panel > header > span {
+  flex: 0 0 auto;
+  padding: .16rem .5rem;
+  border: 1px solid rgba(148, 163, 184, .32);
+  border-radius: 999px;
+  color: #94a3b8;
+  font-size: .54rem;
+  font-weight: 800;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+
+.bridge-panel__note { margin: 0; color: #93aabb; font-size: .64rem; line-height: 1.5; }
+
+.bridge-panel__gate,
+.bridge-panel__idle {
+  margin: 0;
+  padding: .65rem .8rem;
+  border: 1px dashed rgba(148, 163, 184, .34);
+  border-radius: .65rem;
+  background: rgba(15, 23, 42, .45);
+  color: #93aabb;
+  font-size: .64rem;
+  line-height: 1.5;
+}
+
+.bridge-panel__board { min-width: 0; }
+.bridge-panel__board canvas { max-width: 100%; border-radius: .6rem; }
+
+/* --- reaching the SDK's own markup ------------------------------------- */
+
+.bridge-panel__body,
+.bridge-panel__sections { display: grid; gap: .55rem; min-width: 0; }
+
+.bridge-panel__block {
+  display: grid;
+  gap: .35rem;
+  min-width: 0;
+  padding: .6rem .65rem;
+  border: 1px solid rgba(148, 163, 184, .2);
+  border-radius: .6rem;
+  background: rgba(15, 23, 42, .45);
+}
+
+.bridge-panel__block h2,
+.bridge-panel__block h3,
+.bridge-panel__block h4 {
+  margin: 0;
+  color: #cbd5e1;
+  font-size: .62rem;
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+/* The components render bare controls inside the wrappers we classed, so these
+   catch anything the call site could not name individually. */
+.bridge-panel input,
+.bridge-panel select,
+.bridge-panel textarea,
+.bridge-panel__input {
+  width: 100%;
+  min-height: 1.95rem;
+  padding: .3rem .5rem;
+  border: 1px solid rgba(148, 163, 184, .34);
+  border-radius: .45rem;
+  background-color: rgba(30, 41, 59, .82);
+  color: #dcebf5;
+  font: inherit;
+  font-size: .68rem;
+}
+
+.bridge-panel input[type="checkbox"],
+.bridge-panel input[type="radio"] {
+  width: auto;
+  min-height: 0;
+  accent-color: #41e3bd;
+}
+
+.bridge-panel input[type="file"] { padding: .3rem; cursor: pointer; }
+
+.bridge-panel input:focus-visible,
+.bridge-panel select:focus-visible,
+.bridge-panel textarea:focus-visible {
+  outline: 2px solid var(--cl-mint, #41e3bd);
+  outline-offset: 1px;
+}
+
+.bridge-panel option { background-color: #0f1b2b; color: #dcebf5; }
+
+.bridge-panel label {
+  color: #94a3b8;
+  font-size: .58rem;
+  font-weight: 700;
+  letter-spacing: .03em;
+}
+
+.bridge-panel hr { margin: .2rem 0; border: 0; border-top: 1px solid rgba(148, 163, 184, .16); }
+
+.bridge-panel__controls,
+.bridge-panel__actions { display: flex; flex-wrap: wrap; gap: .4rem; align-items: flex-end; }
+.bridge-panel__controls > * { min-width: 0; flex: 1 1 8rem; }
+
+.bridge-panel__rooms { display: grid; gap: .4rem; min-width: 0; }
+
+.bridge-panel__live-roster {
+  display: grid;
+  gap: .45rem;
+  margin-bottom: .55rem;
+  padding: .65rem .7rem;
+  border: 1px solid rgba(94, 234, 212, .24);
+  border-radius: .75rem;
+  background: rgba(15, 118, 110, .09);
+}
+.bridge-panel__live-roster > span {
+  color: #9ef2df;
+  font-size: .66rem;
+  font-weight: 850;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.bridge-panel__live-roster ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bridge-panel__live-roster li {
+  padding: .28rem .5rem;
+  border: 1px solid rgba(125, 211, 252, .25);
+  border-radius: 999px;
+  background: rgba(14, 38, 59, .78);
+  color: #e5f7ff;
+  font-size: .68rem;
+  font-weight: 750;
+}
+.bridge-panel__live-roster small { color: #91aabe; font-size: .68rem; }
+
+.bridge-panel__thumbs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(4.5rem, 1fr));
+  gap: .35rem;
+}
+
+.bridge-panel__thumbs img,
+.bridge-panel__thumbs > * {
+  max-width: 100%;
+  border-radius: .4rem;
+  cursor: pointer;
+}
+
+.bridge-panel__upload { display: grid; gap: .3rem; }
+
+.bridge-panel video,
+.bridge-panel canvas { max-width: 100%; border-radius: .5rem; }
+
+/* Every button the components render, whether or not the call site named it. */
+.bridge-panel button,
+.bridge-panel__button {
+  padding: .4rem .7rem;
+  border: 1px solid rgba(148, 163, 184, .34);
+  border-radius: .5rem;
+  background: rgba(30, 41, 59, .8);
+  color: #dcebf5;
+  font: inherit;
+  font-size: .66rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.bridge-panel button:hover:not(:disabled),
+.bridge-panel__button:hover:not(:disabled) { border-color: #5ee3c5; background: #163c43; }
+
+.bridge-panel .bridge-panel__button.is-primary {
+  border-color: rgba(65, 227, 189, .55);
+  background: linear-gradient(135deg, #18745f, #38bf9f);
+  color: #041612;
+}
+
+.bridge-panel .bridge-panel__button.is-quiet {
+  border-color: rgba(251, 191, 36, .45);
+  background: transparent;
+  color: #fcd34d;
+}
+
+.bridge-panel button:disabled,
+.bridge-panel__button:disabled {
+  border-color: rgba(148, 163, 184, .22);
+  background: #101e2d;
+  color: #64798b;
+  cursor: not-allowed;
+}
+
+/* The components print their own text at the SDK's sizes and colours. */
+.bridge-panel p,
+.bridge-panel span,
+.bridge-panel div { min-width: 0; }
+
+.bridge-panel__content,
+.bridge-panel__surface { color: #dcebf5; }
+
+.bridge-panel__content h2,
+.bridge-panel__content h3 { color: #e2e8f0; }
+
+@media (max-width: 760px) {
+  .bridge-panels__grid { grid-template-columns: 1fr; }
+  .bridge-panel__controls > * { flex: 1 1 100%; }
+}
+
+/* Mounting this component downloads a model and reaches for the camera, so it
+   is opened deliberately rather than by arriving on the tab. */
+.bridge-panel__defer {
+  justify-self: start;
+  padding: .45rem .8rem !important;
+  border: 1px dashed rgba(105, 166, 255, .5) !important;
+  border-radius: .5rem !important;
+  background: rgba(105, 166, 255, .08) !important;
+  color: #b7d3ff !important;
+}
+
+.bridge-panel__defer:hover { background: rgba(105, 166, 255, .16) !important; }
+
+/* The recording panel was written for a 290px sidebar. In this angle it sits in
+   the full-width column, where a stack of edge-to-edge selects reads as a form,
+   not a panel — so its controls keep a readable measure. */
+.bridge-panels > .classroom-recording { margin: 0; }
+.bridge-panels > .classroom-recording .classroom-recording__panels { max-width: 34rem; }
+.bridge-panels > .classroom-recording .classroom-recording__panels-scroll { max-height: 22rem; }
+.bridge-panels > .classroom-recording .classroom-recording__actions { max-width: 34rem; }
+
+/* The board's own control, and the refusal it can produce.
+ *
+ * This tab replaces the teaching studio rather than sitting beside it, so every
+ * component it hosts needs whatever switches that component on — otherwise the
+ * panel is a window onto something nothing on screen can start.
+ */
+.bridge-panel__actions button {
+  margin-top: .7rem;
+  padding: .42rem .9rem;
+  border: 1px solid rgba(56, 189, 248, .5);
+  border-radius: .5rem;
+  background: rgba(8, 47, 73, .6);
+  color: #e2f4ff;
+  font: inherit;
+  font-size: .72rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color .16s ease, background .16s ease;
+}
+
+.bridge-panel__actions button:hover:not(:disabled) {
+  border-color: rgba(56, 189, 248, .8);
+  background: rgba(8, 47, 73, .85);
+}
+
+.bridge-panel__actions button:disabled { opacity: .5; cursor: not-allowed; }
+
+.bridge-panel__refusal {
+  margin: .5rem 0 0;
+  color: #fca5a5;
+  font-size: .68rem;
+}
+
+.classroom-breakout-planner__save-first {
+  display: grid;
+  gap: .2rem;
+  margin: .7rem 0 .2rem;
+  padding: .7rem .8rem;
+  border: 1px solid rgba(251, 191, 36, .42);
+  border-radius: .65rem;
+  background: linear-gradient(135deg, rgba(251, 191, 36, .11), rgba(245, 158, 11, .045));
+  color: #fde68a;
+}
+.classroom-breakout-planner__save-first strong {
+  color: #fef3c7;
+  font-size: .75rem;
+}
+.classroom-breakout-planner__save-first span {
+  color: #d5e3ed;
+  line-height: 1.45;
+}
+
+/* The SDK's inline breakout editor is a flex column whose action row sits
+   after a scrollable room list. Give that column an explicit boundary: a
+   percentage height inside an auto-sized grid card otherwise resolves
+   circularly and the Save/Start footer is clipped by the card overflow. */
+.classroom-breakout-planner__editor {
+  height: min(32rem, 66vh);
+  min-height: 24rem;
+  overflow: hidden;
+}
+.classroom-breakout-planner__editor > div { height: 100% !important; min-height: 0; }
+
+/* The hybrid view is still a teacher workspace, not a gallery of SDK demos. */
+.bridge-panels { gap: 1rem; }
+.bridge-panels__intro {
+  gap: .8rem;
+  padding: 1rem 1.1rem;
+  border-color: rgba(82, 126, 160, .34);
+  border-radius: 1rem;
+  background:
+    radial-gradient(circle at 92% 0, rgba(105, 166, 255, .13), transparent 34%),
+    linear-gradient(150deg, #10263a, #0a1522);
+  box-shadow: 0 14px 30px rgba(0, 6, 14, .18), inset 0 1px rgba(255, 255, 255, .03);
+}
+.bridge-panels__intro p { font-size: .65rem; }
+.bridge-panels__intro h3 { font-size: 1.05rem; }
+.bridge-panels__intro > span { padding: .3rem .65rem; font-size: .61rem; }
+.bridge-panels__grid { grid-template-columns: repeat(2, minmax(20rem, 1fr)); gap: 1rem; }
+.bridge-panel {
+  gap: .72rem;
+  padding: 1rem 1.05rem;
+  border-color: rgba(82, 126, 160, .32);
+  border-radius: 1rem;
+  background: linear-gradient(150deg, rgba(16, 38, 58, .96), rgba(8, 18, 29, .98));
+  box-shadow: 0 16px 34px rgba(0, 6, 14, .2), inset 0 1px rgba(255, 255, 255, .025);
+  overflow: hidden;
+}
+.bridge-panel > header p { font-size: .6rem; }
+.bridge-panel > header h4 { font-size: .96rem; }
+.bridge-panel > header > span { padding: .24rem .55rem; font-size: .59rem; }
+.bridge-panel__note,
+.bridge-panel__gate,
+.bridge-panel__idle { font-size: .71rem; }
+.bridge-panel__body,
+.bridge-panel__sections { gap: .72rem; }
+.bridge-panel__block { gap: .5rem; padding: .75rem; border-radius: .7rem; }
+.bridge-panel input,
+.bridge-panel select,
+.bridge-panel textarea,
+.bridge-panel__input { min-height: 2.25rem; font-size: .73rem; }
+.bridge-panel label { font-size: .64rem; }
+.bridge-panel button,
+.bridge-panel__button { min-height: 2.2rem; padding: .48rem .8rem; font-size: .72rem; }
+.bridge-panel__board { min-height: 0; overflow: hidden; }
+.bridge-panel__board canvas { width: 100% !important; height: auto !important; }
+.bridge-panel__thumbs { grid-template-columns: repeat(auto-fill, minmax(6rem, 1fr)); gap: .5rem; }
+.bridge-panel__defer { min-height: 2.35rem; }
+.bridge-panel__refusal { font-size: .72rem; }
+
+@media (max-width: 980px) {
+  .bridge-panels__grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 560px) {
+  .bridge-panels__intro { align-items: flex-start; flex-direction: column; }
+  .bridge-panel__controls > * { flex-basis: 100%; }
+  .bridge-panel__actions > button { flex: 1 1 9rem; }
+  .bridge-panel__board { min-height: 0; }
+}

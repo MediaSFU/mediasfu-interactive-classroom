@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "lastReviewed": "2026-07-30",
+  "scope": "MediaSFU external media capability discovery and documentation",
+  "capabilities": {
+    "webrtc": {
+      "label": "MediaSFU WebRTC",
+      "supported": true,
+      "defaultEnabled": true,
+      "status": "supported",
+      "activation": [],
+      "notes": "Primary interactive publish and consume path. Normal room authorization still applies."
+    },
+    "whip": {
+      "label": "WHIP ingest",
+      "supported": true,
+      "defaultEnabled": true,
+      "status": "supported",
+      "activation": ["EXTERNAL_MEDIA_SESSIONS_ENABLED", "WHIP_INGEST_ENABLED"],
+      "notes": "Standards-based WebRTC ingest; account, room, and route authorization still apply."
+    },
+    "whep": {
+      "label": "WHEP playback",
+      "supported": true,
+      "defaultEnabled": true,
+      "status": "supported",
+      "activation": ["EXTERNAL_MEDIA_SESSIONS_ENABLED", "WHEP_EGRESS_ENABLED", "WHEP_CONSUMER_EDGE_ENABLED"],
+      "notes": "Bounded WebRTC playback on the existing meeting router and consuming edge."
+    },
+    "hls": {
+      "label": "CMAF/fMP4 HLS broadcast",
+      "supported": true,
+      "defaultEnabled": true,
+      "status": "supported",
+      "activation": ["EXTERNAL_MEDIA_SESSIONS_ENABLED", "EXTERNAL_BROADCAST_EGRESS_ENABLED"],
+      "notes": "Signed origin playback is supported; CDN-scale delivery remains an operational deployment concern."
+    },
+    "srt": {
+      "label": "SRT ingest",
+      "supported": true,
+      "defaultEnabled": false,
+      "status": "gated",
+      "activation": ["EXTERNAL_MEDIA_SESSIONS_ENABLED", "EXTERNAL_GATEWAY_INGEST_ENABLED", "EXTERNAL_GATEWAY_SRT_ENABLED"],
+      "notes": "Implemented gateway path, but intentionally remains opt-in until separately approved."
+    },
+    "rtmp": {
+      "label": "RTMP ingest",
+      "supported": true,
+      "defaultEnabled": false,
+      "status": "gated",
+      "activation": ["EXTERNAL_MEDIA_SESSIONS_ENABLED", "EXTERNAL_GATEWAY_INGEST_ENABLED", "EXTERNAL_GATEWAY_RTMP_ENABLED"],
+      "notes": "Implemented gateway path, but intentionally remains opt-in until separately approved."
+    },
+    "rtmps": {
+      "label": "RTMPS ingest",
+      "supported": true,
+      "defaultEnabled": false,
+      "status": "gated",
+      "activation": ["EXTERNAL_MEDIA_SESSIONS_ENABLED", "EXTERNAL_GATEWAY_INGEST_ENABLED", "EXTERNAL_GATEWAY_RTMPS_ENABLED"],
+      "notes": "Implemented gateway path, but certificate and operational readiness remain deployment gates."
+    },
+    "rawRtp": {
+      "label": "Raw RTP/SRTP partner ingest",
+      "supported": false,
+      "defaultEnabled": false,
+      "status": "not-supported",
+      "activation": [],
+      "notes": "No public arbitrary RTP/SRTP partner endpoint is declared by the current API."
+    }
+  }
+}

@@ -1,0 +1,273 @@
+/**
+ * Our own grid chrome. Fills the stage it is given rather than sizing to
+ * content, which is the behaviour that stranded the SDK grid in dead space.
+ */
+
+.capsule-media-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--capsule-grid-columns, 2), minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+  height: 100%;
+  /* No built-in padding: this grid is dropped into containers as different as a
+     full-width stage and a 360px broadcast monitor. The consumer owns spacing;
+     baking it in here clipped the card out of the smaller frames. */
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  place-content: center;
+}
+
+.capsule-media-grid--pending {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 84px;
+  padding: 12px;
+  border: 1px dashed rgba(143, 244, 237, 0.32);
+  border-radius: 10px;
+  background: rgba(7, 18, 31, 0.45);
+  color: #9db5c8;
+  font-size: 0.64rem;
+}
+
+.capsule-media-grid__card {
+  /* A lone participant would otherwise stretch to the full stage width and
+     become a 600px-tall box for one face. The grid still spans the stage; the
+     card is capped and centred inside its cell. */
+  width: 100%;
+  max-width: 520px;
+  /* Must shrink to whatever frame it lands in, or a 16:9 card overflows a short
+     monitor and only its badge stays visible. */
+  max-height: 100%;
+  margin-inline: auto;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  /* A stable frame means a participant turning their camera on or off never
+     reflows the stage around them. */
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid rgba(75, 207, 192, 0.24);
+  border-radius: 12px;
+  background: linear-gradient(150deg, #0c2027, #0a1520);
+}
+
+.capsule-media-grid__card.is-live {
+  border-color: rgba(75, 207, 192, 0.55);
+  box-shadow: 0 0 0 1px rgba(75, 207, 192, 0.18), 0 8px 22px rgba(0, 0, 0, 0.32);
+}
+
+/* Planned switcher positions remain visible without pretending to be live. */
+.capsule-media-grid__card.is-placeholder {
+  border-style: dashed;
+  border-color: rgba(157, 181, 200, 0.34);
+  background: linear-gradient(145deg, rgba(20, 31, 49, 0.94), rgba(8, 15, 27, 0.96));
+}
+
+.capsule-media-grid__card.is-placeholder .capsule-media-grid__avatar {
+  border-color: rgba(157, 181, 200, 0.34);
+  background: rgba(34, 48, 70, 0.86);
+  color: #c0cede;
+}
+
+.capsule-media-grid__video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #050d16;
+}
+
+/* Self-view reads as a mirror; nothing else does. */
+.capsule-media-grid__video.is-mirrored { transform: scaleX(-1); }
+
+/* A shared screen must never be cropped or flipped — `cover` cuts the edges
+   off slides and code, and a mirrored screen is unreadable. */
+.capsule-media-grid__video.is-screen {
+  object-fit: contain;
+  background: #05060c;
+  transform: none;
+}
+
+.capsule-media-grid__identity {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+}
+
+.capsule-media-grid__avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border: 1px solid rgba(75, 207, 192, 0.4);
+  border-radius: 50%;
+  background: rgba(20, 63, 67, 0.85);
+  color: #aafff5;
+  font-size: 0.92rem;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+}
+
+.capsule-media-grid__meta {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 9px;
+  background: linear-gradient(to top, rgba(4, 12, 20, 0.92), rgba(4, 12, 20, 0));
+  color: #dffdfa;
+}
+
+.capsule-media-grid__name {
+  overflow: hidden;
+  font-size: 0.62rem;
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.capsule-media-grid__state {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 5px;
+}
+
+.capsule-media-grid__role {
+  padding: 1px 6px;
+  border: 1px solid rgba(75, 207, 192, 0.45);
+  border-radius: 999px;
+  color: #aafff5;
+  font-size: 0.52rem;
+  font-style: normal;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Off is the default state, so it must read as deliberate rather than broken. */
+.capsule-media-grid__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border: 1px solid rgba(157, 181, 200, 0.35);
+  border-radius: 6px;
+  background: rgba(7, 18, 31, 0.75);
+  color: #9db5c8;
+}
+
+.capsule-media-grid__badge.is-on {
+  border-color: rgba(75, 207, 192, 0.6);
+  background: rgba(20, 63, 67, 0.9);
+  color: #6ff0e0;
+}
+
+@media (max-width: 640px) {
+  .capsule-media-grid {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    padding: 0 10px 10px;
+  }
+}
+
+/* Voice-only is not the same as nothing.
+ *
+ * A person speaking with their camera off and a person who has switched nothing
+ * on rendered as the same grey card with initials, so a room could not tell a
+ * contributor from an empty seat. The voice card gets its own tint, a live edge
+ * and a label; the idle card stays quiet. */
+.capsule-media-grid__card.is-voice {
+  border-color: color-mix(in srgb, #5eead4 42%, transparent);
+  background: linear-gradient(155deg, color-mix(in srgb, #5eead4 12%, #0d1420), #0b0f18 68%);
+}
+
+.capsule-media-grid__card.is-voice .capsule-media-grid__avatar {
+  border: 1px solid color-mix(in srgb, #5eead4 55%, transparent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, #5eead4 12%, transparent);
+}
+
+.capsule-media-grid__voice {
+  display: block;
+  margin-top: 8px;
+  font-size: .66rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, #5eead4 88%, #fff);
+}
+
+/* An idle card should recede rather than compete with people who are present. */
+.capsule-media-grid__card[data-card-state="idle"] {
+  opacity: .82;
+}
+
+/* A voice that is actually speaking should look like one.
+ *
+ * The static ring said "this person has a microphone on", which is true and
+ * inert — next to a moving video tile it reads as a frozen card. A slow pulse
+ * says the card is live without pretending to be a level meter it is not
+ * driving. */
+@keyframes capsule-voice-pulse {
+  0%   { box-shadow: 0 0 0 0 color-mix(in srgb, #5eead4 42%, transparent); }
+  70%  { box-shadow: 0 0 0 14px color-mix(in srgb, #5eead4 0%, transparent); }
+  100% { box-shadow: 0 0 0 0 color-mix(in srgb, #5eead4 0%, transparent); }
+}
+
+.capsule-media-grid__card.is-voice .capsule-media-grid__avatar {
+  animation: capsule-voice-pulse 2.2s ease-out infinite;
+}
+
+.capsule-media-grid__card.is-voice .capsule-media-grid__voice::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: capsule-voice-pulse 2.2s ease-out infinite;
+}
+
+/* Camera on, picture still arriving.
+ *
+ * Distinct from voice-only on purpose: one is a choice the person made, the
+ * other is a few seconds of the network. Amber rather than teal so nobody
+ * reads "starting" as "settled", and the label says what is happening. */
+.capsule-media-grid__card.is-connecting {
+  border-color: color-mix(in srgb, #fbbf24 40%, transparent);
+  background: linear-gradient(155deg, color-mix(in srgb, #fbbf24 10%, #0d1420), #0b0f18 68%);
+}
+
+.capsule-media-grid__card.is-connecting .capsule-media-grid__avatar {
+  border: 1px solid color-mix(in srgb, #fbbf24 52%, transparent);
+  animation: capsule-connecting-pulse 1.6s ease-out infinite;
+}
+
+.capsule-media-grid__card.is-connecting .capsule-media-grid__voice {
+  color: color-mix(in srgb, #fbbf24 82%, #fff);
+}
+
+@keyframes capsule-connecting-pulse {
+  0%   { box-shadow: 0 0 0 0 color-mix(in srgb, #fbbf24 40%, transparent); }
+  70%  { box-shadow: 0 0 0 12px color-mix(in srgb, #fbbf24 0%, transparent); }
+  100% { box-shadow: 0 0 0 0 color-mix(in srgb, #fbbf24 0%, transparent); }
+}
+
+/* Motion is decoration here; the ring and the label already carry the meaning. */
+@media (prefers-reduced-motion: reduce) {
+  .capsule-media-grid__card.is-voice .capsule-media-grid__avatar,
+  .capsule-media-grid__card.is-connecting .capsule-media-grid__avatar,
+  .capsule-media-grid__card.is-voice .capsule-media-grid__voice::before {
+    animation: none;
+  }
+}

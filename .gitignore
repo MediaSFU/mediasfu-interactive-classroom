@@ -1,0 +1,16 @@
+node_modules/
+dist/
+coverage/
+.env
+server/.env
+server/data/
+*.log
+*.tgz
+.codex-notes/
+INTERNAL-README.md
+MEDIASFU-DEV-GUIDES-PRIVATE.md
+
+# Website-only provisioning diagnostics copied with the showcase are retained
+# locally for parity checks, but the standalone app does not import or publish
+# them. Its public server is the bounded proxy in server/src/app.mjs.
+apps/react/src/showcase/capsuleRoomBroker.js

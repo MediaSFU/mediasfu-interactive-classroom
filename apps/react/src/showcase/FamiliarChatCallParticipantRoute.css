@@ -1,0 +1,251 @@
+.familiar-chat-call-participant-route {
+  min-height: calc(100vh - 5rem);
+  display: grid;
+  /* Centred by default; a panel that wants the width opts in.
+   *
+   * Stretching every child was the wrong lever: it fixed the one panel that
+   * wanted 1180px and left-aligned every other card on this route, including
+   * the "Preparing the live experience" state, which should sit in the middle
+   * of the page. Centring stays the default and the two wide panels ask for
+   * `justify-self: stretch` themselves. */
+  place-items: center;
+  padding: clamp(1rem, 4vw, 3rem);
+  background: radial-gradient(circle at 20% 0%, rgba(59, 130, 246, .16), transparent 38%), #07111e;
+}
+
+.familiar-chat-call-participant-route__card {
+  width: min(42rem, 100%);
+  padding: clamp(1.4rem, 4vw, 2.6rem);
+  border: 1px solid rgba(125, 211, 252, .24);
+  border-radius: 1.5rem;
+  color: #f8fafc;
+  background: linear-gradient(145deg, rgba(15, 31, 51, .98), rgba(18, 25, 52, .96));
+  box-shadow: 0 24px 70px rgba(2, 6, 23, .38);
+}
+
+.familiar-chat-call-participant-route__eyebrow {
+  margin: 0 0 .55rem;
+  color: #7dd3fc;
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.familiar-chat-call-participant-route h1,
+.familiar-chat-call-participant-route p { margin-top: 0; }
+.familiar-chat-call-participant-route h1 { margin-bottom: .7rem; }
+.familiar-chat-call-participant-route__card > p:last-child { margin-bottom: 0; color: #b9c7db; }
+
+.solution-capsule-participant {
+  width: min(58rem, 100%);
+  padding: clamp(1rem, 2.4vw, 1.8rem);
+  border: 1px solid rgba(148, 163, 184, .22);
+  border-radius: 1.4rem;
+  color: #f8fafc;
+  background: linear-gradient(145deg, rgba(13, 27, 44, .98), rgba(19, 28, 55, .96));
+  box-shadow: 0 24px 70px rgba(2, 6, 23, .34);
+}
+
+.solution-capsule-participant__header,
+.solution-capsule-participant__broadcast-surface,
+.solution-capsule-participant__classroom-surface {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.solution-capsule-participant__header h2 { margin: .25rem 0 .35rem; font-size: clamp(1.35rem, 3vw, 2rem); }
+.solution-capsule-participant__header span,
+.solution-capsule-participant__status,
+.solution-capsule-participant__broadcast-surface small,
+.solution-capsule-participant__classroom-surface small { color: #b9c7db; }
+.solution-capsule-participant__header strong { color: #86efac; font-size: .68rem; letter-spacing: .12em; }
+.solution-capsule-participant__eyebrow,
+.solution-capsule-participant__surface-kicker { margin: 0; color: #7dd3fc; font-size: .68rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+.solution-capsule-participant__broadcast-surface,
+.solution-capsule-participant__classroom-surface { margin-top: 1rem; padding: .9rem 1rem; border-radius: 1rem; }
+.solution-capsule-participant__broadcast-surface { border: 1px solid rgba(251, 191, 36, .35); background: rgba(96, 56, 8, .22); }
+.solution-capsule-participant__classroom-surface { border: 1px solid rgba(45, 212, 191, .3); background: rgba(7, 70, 68, .25); }
+.solution-capsule-participant__broadcast-surface strong,
+.solution-capsule-participant__classroom-surface strong { display: block; margin-top: .25rem; }
+.solution-capsule-participant__broadcast-surface small,
+.solution-capsule-participant__classroom-surface small { max-width: 34rem; line-height: 1.45; }
+.solution-capsule-participant__classroom-tools { display: flex; flex-wrap: wrap; gap: .35rem; }
+.solution-capsule-participant__classroom-tools span { padding: .32rem .5rem; border: 1px solid rgba(153, 246, 228, .32); border-radius: 999px; color: #99f6e4; font-size: .68rem; }
+.solution-capsule-participant__media-frame { min-width: 0; margin-top: 1rem; overflow: hidden; border-radius: 1rem; }
+.solution-capsule-participant__media-frame .solution-capsule-media-cards { width: 100%; max-width: 100%; min-width: 0; overflow: hidden; }
+.solution-capsule-participant__media-frame .modern-flexible-video,
+.solution-capsule-participant__media-frame .modern-flexible-video > div,
+.solution-capsule-participant__media-frame .modern-flexible-video video { width: 100% !important; max-width: 100%; }
+.solution-capsule-participant > button { margin-top: 1rem; padding: .65rem 1rem; border: 1px solid rgba(125, 211, 252, .42); border-radius: .7rem; color: #e0f2fe; background: rgba(14, 116, 144, .3); cursor: pointer; }
+.solution-capsule-participant > button:disabled { cursor: wait; opacity: .65; }
+.solution-capsule-participant__status { margin: .7rem 0 0; font-size: .82rem; }
+
+@media (max-width: 420px) {
+  .solution-capsule-participant { padding: .85rem; border-radius: 1rem; }
+  .solution-capsule-participant__header,
+  .solution-capsule-participant__broadcast-surface,
+  .solution-capsule-participant__classroom-surface { display: block; }
+  .solution-capsule-participant__header strong { display: block; margin-top: .75rem; }
+  .solution-capsule-participant__broadcast-surface small,
+  .solution-capsule-participant__classroom-surface small { display: block; margin-top: .7rem; }
+  .solution-capsule-participant__classroom-tools { margin-top: .7rem; }
+}
+
+/* --- Guest surface: a quality pass -------------------------------------
+   It read as a form: a card, a note, two small tiles, a button. The person
+   on the other end of it is about to be on camera, so the media is the page
+   and everything else arranges around it. */
+
+.solution-capsule-participant {
+  display: grid;
+  gap: 1rem;
+  padding: clamp(1rem, 2.2vw, 1.75rem);
+}
+
+/* The media frame leads, and it is given real height rather than whatever the
+   tiles happen to need. */
+.solution-capsule-participant__media-frame {
+  min-height: clamp(18rem, 42vh, 30rem);
+  border: 1px solid rgba(125, 211, 252, .22);
+  background: linear-gradient(160deg, rgba(8, 30, 46, .8), rgba(6, 16, 28, .9));
+}
+
+.solution-capsule-participant__media-frame .capsule-media-grid { height: 100%; }
+
+/* Controls sit under the media as one toolbar, not scattered buttons. */
+.solution-capsule-participant__media-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: .55rem;
+  padding: .7rem .8rem;
+  border: 1px solid rgba(125, 211, 252, .24);
+  border-radius: .8rem;
+  background: rgba(8, 30, 46, .5);
+}
+
+/* Device pickers, on every participant route rather than one.
+ *
+ * These were native OS widgets — white boxes with a black serif label, on a
+ * dark page — everywhere except the control room, which had fixed them behind
+ * its own scoped class where nothing else could inherit it. The rule belongs
+ * here: a guest page should not have to re-style the browser's furniture. */
+.solution-capsule-participant__device {
+  display: grid;
+  gap: .2rem;
+  min-width: 0;
+}
+
+.solution-capsule-participant__device > span {
+  color: #7dd3fc;
+  font-size: .54rem;
+  font-weight: 900;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.solution-capsule-participant__device select {
+  min-width: 11rem;
+  max-width: 16rem;
+  min-height: 2.1rem;
+  padding: .32rem .5rem;
+  border: 1px solid rgba(125, 211, 252, .34);
+  border-radius: .55rem;
+  background: rgba(8, 30, 46, .92);
+  color: #dbeeff;
+  font: inherit;
+  font-size: .68rem;
+  cursor: pointer;
+}
+
+.solution-capsule-participant__device select:focus-visible {
+  outline: 2px solid rgba(125, 211, 252, .75);
+  outline-offset: 1px;
+}
+
+/* The dropdown itself is painted by the OS unless the options are told. */
+.solution-capsule-participant__device option {
+  background: #08202b;
+  color: #dbeeff;
+}
+
+/* Leaving is a real action and should not look like the primary one. */
+.solution-capsule-participant > button {
+  justify-self: start;
+  min-height: 2.2rem;
+}
+
+/* The status line is the one thing a nervous contributor reads. */
+.solution-capsule-participant__status {
+  margin: 0;
+  padding: .55rem .7rem;
+  border-radius: .6rem;
+  background: rgba(8, 30, 46, .55);
+  color: #cfe9fb;
+  font-size: .7rem;
+  line-height: 1.5;
+}
+
+.solution-capsule-participant__broadcast-surface {
+  display: grid;
+  gap: .35rem;
+  padding: .85rem 1rem;
+  border: 1px solid rgba(125, 211, 252, .24);
+  border-left: 3px solid #7dd3fc;
+  border-radius: .8rem;
+  background: rgba(8, 30, 46, .5);
+}
+
+.solution-capsule-participant__broadcast-surface strong {
+  display: block;
+  color: #eaf6ff;
+  font-size: .92rem;
+  letter-spacing: -.01em;
+}
+
+.solution-capsule-participant__broadcast-surface small {
+  color: #9fc4dc;
+  font-size: .7rem;
+  line-height: 1.55;
+  max-width: 62ch;
+}
+
+.solution-capsule-participant__surface-kicker {
+  display: block;
+  margin-bottom: .15rem;
+  color: #7dd3fc;
+  font-size: .56rem;
+  font-weight: 900;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 760px) {
+  .solution-capsule-participant__media-controls > * { flex: 1 1 100%; }
+  .solution-capsule-participant__device select { min-width: 0; width: 100%; }
+}
+
+/* Why a control is unavailable, said next to the control itself.
+ * A disabled button with no reason beside it reads as a broken button. */
+.solution-capsule-participant__permission {
+  flex: 1 1 100%;
+  margin-top: .3rem;
+  color: #9db4c6;
+  font-size: .66rem;
+  line-height: 1.45;
+}
+
+/* A learner's own tile, under the teacher's picture.
+ *
+ * One card, kept small: it exists so a learner can see that their camera is
+ * actually on and what the class sees of them, not to compete with the teacher
+ * for the panel.
+ */
+.solution-capsule-participant__self-media {
+  --capsule-grid-columns: 1;
+  max-width: 15rem;
+  margin-top: .6rem;
+}

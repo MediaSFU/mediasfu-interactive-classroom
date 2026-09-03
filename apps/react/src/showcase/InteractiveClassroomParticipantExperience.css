@@ -1,0 +1,494 @@
+.solution-capsule-participant--classroom{--classroom-mint:#51e0bd;--classroom-blue:#79a7ff;max-width:68rem;background:radial-gradient(circle at 86% 5%,rgba(43,118,140,.3),transparent 30%),linear-gradient(145deg,#0a1726,#121a36 68%,#14152e);border-color:rgba(112,224,209,.24)}
+.solution-capsule-participant--classroom .solution-capsule-participant__header{align-items:center;padding-bottom:.3rem}.solution-capsule-participant--classroom .solution-capsule-participant__header h2{letter-spacing:-.04em}.solution-capsule-participant--classroom .solution-capsule-participant__media-frame{margin-top:.8rem;border:1px solid rgba(117,214,212,.2);background:#07111d;box-shadow:0 20px 46px rgba(1,7,17,.35)}
+.solution-capsule-participant--classroom .classroom-media-projection{min-height:clamp(13rem,32vw,25rem)}.solution-capsule-participant--classroom .classroom-media-projection.has-video>.modern-flexible-video{min-height:clamp(13rem,32vw,25rem);height:100%}.solution-capsule-participant--classroom .classroom-media-projection.has-video>.modern-flexible-video>div{height:100%}.solution-capsule-participant--classroom .classroom-media-projection.has-video video{height:100%!important;object-fit:cover}.solution-capsule-participant--classroom .classroom-media-projection--pending{min-height:12rem}
+.classroom-participant-surface{display:grid;grid-template-columns:minmax(0,1fr) minmax(12rem,.55fr);gap:.8rem;margin-top:1rem;padding:1rem;border:1px solid rgba(116,215,202,.23);border-radius:1rem;background:linear-gradient(145deg,rgba(7,57,68,.68),rgba(9,20,37,.86));box-shadow:inset 0 1px rgba(255,255,255,.05)}.classroom-participant-surface__heading{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding-bottom:.7rem;border-bottom:1px solid rgba(129,175,190,.18)}.classroom-participant-surface__heading strong{display:block;margin-top:.22rem;font-size:.95rem;letter-spacing:-.02em}.classroom-participant-surface__sync{padding:.28rem .46rem;border:1px solid rgba(81,224,189,.35);border-radius:999px;color:#9cf6dd;font-size:.55rem;font-weight:900;letter-spacing:.1em}.classroom-participant-surface__poll,.classroom-participant-surface__tools{min-width:0;padding:.75rem;border:1px solid rgba(111,157,181,.22);border-radius:.8rem;background:rgba(5,16,29,.58)}.classroom-participant-surface__poll header,.classroom-participant-surface__tools header{display:flex;justify-content:space-between;gap:.5rem;align-items:center;color:#a6c5d1;font-size:.58rem;text-transform:uppercase;letter-spacing:.08em}.classroom-participant-surface__poll header strong,.classroom-participant-surface__tools header strong{color:#8cf0d4;font-size:.52rem}.classroom-participant-surface__poll>p{margin:.75rem 0 .5rem;color:#edf8ff;font-size:.72rem;font-weight:800}.classroom-participant-surface__poll>div{display:grid;gap:.22rem}.classroom-participant-surface__poll button{display:grid;grid-template-columns:minmax(0,1fr) 4rem 2rem;gap:.4rem;align-items:center;padding:.38rem 0;border:0;background:transparent;color:#d8e9f2;text-align:left;font-size:.57rem;cursor:pointer}.classroom-participant-surface__poll button:disabled{cursor:not-allowed;opacity:.48}.classroom-participant-surface__poll button i{height:.28rem;border-radius:999px;background:#1d3548;overflow:hidden}.classroom-participant-surface__poll button i b{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--classroom-mint),var(--classroom-blue))}.classroom-participant-surface__poll button em{color:#89a9b9;font-size:.53rem;font-style:normal;text-align:right}.classroom-participant-surface__tools>div{display:grid;grid-template-columns:repeat(3,1fr);gap:.35rem;margin-top:1.25rem}.classroom-participant-surface__tools button{padding:.45rem .3rem;border:1px solid rgba(116,164,188,.3);border-radius:.5rem;background:rgba(20,43,62,.7);color:#d9ebf3;font-size:.56rem;font-weight:800;text-transform:capitalize;cursor:pointer}.classroom-participant-surface__tools button[aria-pressed=true]{border-color:rgba(81,224,189,.72);background:rgba(18,79,74,.7);color:#a9f8e4}.classroom-participant-surface__tools button:disabled{cursor:not-allowed;opacity:.45}.classroom-participant-surface__status{grid-column:1/-1;color:#9cb7c6;font-size:.59rem;line-height:1.45}
+@media(max-width:620px){.classroom-participant-surface{grid-template-columns:1fr}.classroom-participant-surface__heading{grid-column:1}.classroom-participant-surface__status{grid-column:1}.solution-capsule-participant--classroom .classroom-media-projection{min-height:11rem}.solution-capsule-participant--classroom .classroom-media-projection.has-video>.modern-flexible-video{min-height:11rem}}
+
+/* Instructor or learner present with nothing on. The same identity-card rule the
+   call surfaces use: a person with their camera off is still a person, and a bar
+   of text reads as a missing tile. Shares the media frame's footprint so turning
+   a camera on never resizes the layout. */
+.classroom-media-projection.is-identity {
+  display: grid;
+  place-items: center;
+  gap: .3rem;
+  min-height: 148px;
+  padding: .9rem;
+  border-radius: .85rem;
+  text-align: center;
+  background: radial-gradient(circle at 50% 34%, rgba(125, 211, 252, .12), transparent 62%), #0b1220;
+}
+.classroom-media-projection__avatar {
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  background: rgba(125, 211, 252, .18);
+  color: #7dd3fc;
+  font-size: 1rem;
+  font-weight: 700;
+}
+.classroom-media-projection.is-identity strong { color: #e7f0fb; font-size: .84rem; }
+.classroom-media-projection__state { color: rgba(226, 232, 240, .6); font-size: .72rem; }
+
+/* The learner's page was 68rem inside a much wider shell, so the class a
+   student sees was markedly smaller than the one the teacher runs. */
+.solution-capsule-participant--classroom { max-width: 96rem; }
+
+/* The class in front, you in the corner.
+ *
+ * The learner's media used to be two stacked full-width blocks: a 470px frame
+ * for the teacher and, under it, an equally wide box for the learner's own tile
+ * that was mostly empty. It read as one broken panel rather than two pieces of
+ * media, and pushed the seat controls off the first screen. Wide screens now put
+ * the teacher large with the self-view beside it, the way a person expects to
+ * see themselves in a class — small, present, and not competing. */
+@media (min-width: 900px) {
+  .solution-capsule-participant--classroom .solution-capsule-participant__media-frame {
+    display: grid;
+    /* A fixed companion column: as a fraction it collapsed to about 140px and
+       squeezed the learner's own picture to 142x79. */
+    grid-template-columns: minmax(0, 1fr) clamp(13rem, 18vw, 18rem);
+    align-items: start;
+    gap: .7rem;
+  }
+
+  .solution-capsule-participant--classroom .solution-capsule-participant__self-media {
+    align-self: start;
+  }
+}
+
+/* Your own tile is a reassurance, not a second stage: cap it so it cannot grow
+   into the teacher's half, and keep the card's own 16/9 footprint. */
+.solution-capsule-participant--classroom .solution-capsule-participant__self-media .capsule-media-grid__card {
+  max-width: 100%;
+}
+
+/* The projection fills its half rather than sitting in a fixed-height box with
+   bands of empty page above and below it. */
+.solution-capsule-participant--classroom .classroom-media-projection.has-video {
+  display: grid;
+  gap: .5rem;
+}
+
+.solution-capsule-participant--classroom .classroom-media-projection__grid {
+  height: 100%;
+}
+
+/* Learner workspace quality pass. Kept at the end intentionally: this file
+   contains the original compact rules above, and these scoped declarations are
+   the reviewed visual contract for all three classroom integration angles. */
+.solution-capsule-participant--classroom {
+  --classroom-accent: #51e0bd;
+  --classroom-accent-soft: rgba(81, 224, 189, .16);
+  width: min(92rem, 100%);
+  max-width: 92rem;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.solution-capsule-participant--classroom-bridge {
+  --classroom-accent: #91a7ff;
+  --classroom-accent-soft: rgba(145, 167, 255, .16);
+}
+
+.solution-capsule-participant--classroom-returned-ui {
+  --classroom-accent: #74dff6;
+  --classroom-accent-soft: rgba(116, 223, 246, .15);
+}
+
+.solution-capsule-participant--classroom,
+.solution-capsule-participant--classroom * { box-sizing: border-box; }
+.solution-capsule-participant--classroom .solution-capsule-participant__header {
+  align-items: center;
+  min-width: 0;
+  padding: .15rem .1rem .45rem;
+}
+.solution-capsule-participant--classroom .solution-capsule-participant__header > div { min-width: 0; }
+.solution-capsule-participant--classroom .solution-capsule-participant__header > strong {
+  flex: 0 0 auto;
+  padding: .45rem .65rem;
+  border: 1px solid color-mix(in srgb, var(--classroom-accent) 42%, transparent);
+  border-radius: 999px;
+  background: var(--classroom-accent-soft);
+  color: color-mix(in srgb, var(--classroom-accent) 76%, white);
+}
+
+.classroom-participant-surface {
+  grid-template-columns: minmax(0, 1.35fr) minmax(14rem, .65fr);
+  gap: .8rem;
+  min-width: 0;
+  margin-top: .15rem;
+  padding: clamp(.85rem, 1.8vw, 1.2rem);
+  overflow: hidden;
+  border-color: color-mix(in srgb, var(--classroom-accent) 26%, transparent);
+  background: radial-gradient(circle at 90% 0%, var(--classroom-accent-soft), transparent 52%), linear-gradient(145deg, rgba(7,35,51,.88), rgba(8,18,35,.9));
+  box-shadow: inset 0 1px rgba(255,255,255,.05), 0 14px 35px rgba(1,7,17,.2);
+}
+.classroom-participant-surface__heading {
+  min-width: 0;
+  gap: 1rem;
+  padding-bottom: .8rem;
+}
+.classroom-participant-surface__heading > div:first-child { min-width: 0; }
+.classroom-participant-surface__heading strong,
+.classroom-participant-surface__heading small { display: block; }
+.classroom-participant-surface__heading strong {
+  color: #f4fbff;
+  font-size: clamp(.95rem, 1.8vw, 1.12rem);
+}
+.classroom-participant-surface__heading small {
+  max-width: 52rem;
+  margin-top: .28rem;
+  color: #9fb9c9;
+  font-size: .64rem;
+  line-height: 1.45;
+}
+.classroom-participant-surface__presence {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: .4rem;
+}
+.classroom-participant-surface__mode,
+.classroom-participant-surface__sync {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.65rem;
+  padding: .3rem .52rem;
+  border-radius: 999px;
+  font-size: .54rem;
+  font-weight: 900;
+  letter-spacing: .085em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.classroom-participant-surface__mode {
+  border: 1px solid rgba(126,157,188,.3);
+  background: rgba(17,33,55,.7);
+  color: #bfd2df;
+}
+.classroom-participant-surface__sync {
+  border-color: color-mix(in srgb, var(--classroom-accent) 42%, transparent);
+  background: var(--classroom-accent-soft);
+  color: color-mix(in srgb, var(--classroom-accent) 74%, white);
+}
+.classroom-participant-surface__sync::before {
+  width: .36rem;
+  height: .36rem;
+  margin-right: .35rem;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 0 .2rem color-mix(in srgb, currentColor 14%, transparent);
+  content: '';
+}
+
+.classroom-participant-surface__poll,
+.classroom-participant-surface__tools,
+.classroom-participant-surface__background {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  isolation: isolate;
+  border-color: rgba(111,157,181,.23);
+  background:
+    radial-gradient(circle at 100% 0, color-mix(in srgb, var(--classroom-accent) 10%, transparent), transparent 42%),
+    linear-gradient(145deg, rgba(11,29,47,.92), rgba(4,14,27,.94));
+  box-shadow: 0 14px 30px rgba(1,7,17,.2), inset 0 1px rgba(255,255,255,.045);
+  transition: transform .2s cubic-bezier(.2,.8,.2,1), border-color .2s ease;
+  animation: classroom-workspace-card-enter .3s both;
+}
+.classroom-participant-surface__poll::before,
+.classroom-participant-surface__tools::before,
+.classroom-participant-surface__background::before {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: 2px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--classroom-accent) 82%, white), color-mix(in srgb, var(--classroom-accent) 42%, transparent), transparent 88%);
+  content: '';
+}
+.classroom-participant-surface__tools:nth-of-type(2),
+.classroom-participant-surface__background { animation-delay: .045s; }
+.classroom-participant-surface__tools:nth-of-type(3) { animation-delay: .09s; }
+@keyframes classroom-workspace-card-enter {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (hover: hover) {
+  .classroom-participant-surface__poll:hover,
+  .classroom-participant-surface__tools:hover,
+  .classroom-participant-surface__background:hover {
+    border-color: color-mix(in srgb, var(--classroom-accent) 42%, transparent);
+    transform: translateY(-2px);
+  }
+}
+.classroom-participant-surface__poll[data-poll-state="closed"] {
+  border-color: color-mix(in srgb, var(--classroom-accent) 34%, transparent);
+  background:
+    radial-gradient(circle at 100% 0, color-mix(in srgb, var(--classroom-accent) 15%, transparent), transparent 44%),
+    linear-gradient(145deg, rgba(11,35,49,.94), rgba(4,16,29,.96));
+}
+.classroom-participant-surface__background {
+  min-width: 0;
+  padding: .75rem;
+  border: 1px solid rgba(111,157,181,.23);
+  border-radius: .8rem;
+  background: rgba(5,16,29,.64);
+}
+.classroom-participant-surface__background > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  color: #a6c5d1;
+  font-size: .58rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.classroom-participant-surface__background > header strong { color: #8cf0d4; font-size: .52rem; }
+.classroom-participant-surface__background > p,
+.classroom-background-control > p {
+  margin: .55rem 0;
+  color: #9cb7c6;
+  font-size: .62rem;
+  line-height: 1.5;
+}
+.classroom-background-control.is-compact { margin-top: .65rem; }
+.classroom-background-control.is-compact .bridge-panel__content { max-height: min(34rem, 60vh); overflow: auto; }
+.classroom-participant-surface__poll > p,
+.classroom-participant-surface__board-note { overflow-wrap: anywhere; }
+.classroom-participant-surface__poll button {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.15rem;
+  padding: .45rem .55rem;
+  border: 1px solid rgba(111,157,181,.18);
+  border-radius: .55rem;
+  background: rgba(19,39,57,.55);
+  font: inherit;
+  transition: border-color .16s ease, background .16s ease, transform .16s ease;
+}
+.classroom-participant-surface__poll button:not(:disabled):hover {
+  border-color: color-mix(in srgb, var(--classroom-accent) 46%, transparent);
+  background: var(--classroom-accent-soft);
+  transform: translateY(-1px);
+}
+.classroom-participant-surface__poll button.is-mine {
+  border-color: color-mix(in srgb, var(--classroom-accent) 58%, transparent);
+  background: var(--classroom-accent-soft);
+}
+.classroom-participant-surface__poll button > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.classroom-participant-surface__board-note {
+  margin: .8rem 0 0;
+  padding: .75rem;
+  border-left: 2px solid color-mix(in srgb, var(--classroom-accent) 55%, transparent);
+  border-radius: .5rem;
+  background: var(--classroom-accent-soft);
+  color: #b9cfdb;
+  font-size: .64rem;
+  line-height: 1.55;
+}
+.classroom-participant-surface__poll button:focus-visible,
+.solution-capsule-participant--classroom .solution-capsule-participant__media-controls button:focus-visible,
+.solution-capsule-participant--classroom > button:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--classroom-accent) 78%, white);
+  outline-offset: 2px;
+}
+
+.solution-capsule-participant--classroom .solution-capsule-participant__media-frame {
+  grid-template-columns: minmax(0, 1fr) clamp(13rem, 18vw, 17rem);
+  gap: .75rem;
+  min-width: 0;
+  min-height: 0;
+  margin-top: 0;
+  padding: .75rem;
+  overflow: hidden;
+  background: linear-gradient(150deg, rgba(4,13,24,.98), rgba(7,22,36,.96));
+}
+.solution-capsule-participant--classroom .classroom-media-projection,
+.solution-capsule-participant--classroom .classroom-media-projection.has-video > .modern-flexible-video,
+.solution-capsule-participant--classroom .classroom-media-projection.has-video > .modern-flexible-video > div {
+  min-width: 0;
+  min-height: clamp(15rem, 36vw, 32rem);
+  overflow: hidden;
+  border-radius: .8rem;
+}
+.solution-capsule-participant--classroom .classroom-media-projection.has-video video {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover;
+}
+.solution-capsule-participant--classroom .classroom-media-projection__grid,
+.solution-capsule-participant--classroom .classroom-media-projection__grid .capsule-media-grid__card {
+  max-width: 100%;
+  height: 100%;
+}
+.solution-capsule-participant--classroom .solution-capsule-participant__self-media {
+  align-self: start;
+  width: 100%;
+  max-width: 17rem;
+  min-width: 0;
+  margin: 0;
+}
+.solution-capsule-participant--classroom .solution-capsule-participant__self-media .capsule-media-grid {
+  height: auto;
+  min-height: 0;
+  padding: 0;
+}
+.solution-capsule-participant--classroom .solution-capsule-participant__self-media .capsule-media-grid--pending { min-height: 8rem; }
+.solution-capsule-participant--classroom .solution-capsule-participant__self-media .capsule-media-grid__card { max-width: 100%; }
+.solution-capsule-participant--classroom .capsule-room-audio {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+.classroom-media-projection.is-identity {
+  align-content: center;
+  min-height: clamp(15rem, 36vw, 32rem);
+  background: radial-gradient(circle at 50% 34%, var(--classroom-accent-soft), transparent 62%), #08131f;
+}
+.classroom-media-projection__avatar {
+  width: 3.25rem;
+  height: 3.25rem;
+  border: 1px solid color-mix(in srgb, var(--classroom-accent) 48%, transparent);
+  background: var(--classroom-accent-soft);
+  color: color-mix(in srgb, var(--classroom-accent) 75%, white);
+}
+.solution-capsule-participant--classroom .solution-capsule-participant__media-controls {
+  min-width: 0;
+  border-color: color-mix(in srgb, var(--classroom-accent) 25%, transparent);
+  background: linear-gradient(135deg, rgba(8,30,46,.74), rgba(13,25,45,.72));
+}
+.solution-capsule-participant--classroom .solution-capsule-participant__media-controls button,
+.solution-capsule-participant--classroom > button {
+  min-height: 2.3rem;
+  padding: .55rem .8rem;
+  border: 1px solid color-mix(in srgb, var(--classroom-accent) 34%, transparent);
+  border-radius: .65rem;
+  background: rgba(17,46,62,.78);
+  color: #e7f8ff;
+  font: inherit;
+  font-size: .68rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.solution-capsule-participant--classroom .solution-capsule-participant__media-controls button[aria-pressed='true'] {
+  border-color: color-mix(in srgb, var(--classroom-accent) 66%, transparent);
+  background: var(--classroom-accent-soft);
+  color: color-mix(in srgb, var(--classroom-accent) 78%, white);
+}
+.solution-capsule-participant--classroom-headless .solution-capsule-participant__permission-alert {
+  flex: 1 1 100%;
+  padding: .72rem .85rem;
+  border: 1px solid rgba(81,224,189,.62);
+  border-radius: .72rem;
+  background: linear-gradient(135deg, rgba(18,91,78,.92), rgba(14,52,67,.94));
+  color: #e9fff9;
+  font-size: .72rem;
+  font-weight: 850;
+  line-height: 1.4;
+  box-shadow: 0 0 0 0 rgba(81,224,189,.38);
+  animation: classroom-permission-reply 1s ease-in-out 3;
+}
+.solution-capsule-participant--classroom-headless .solution-capsule-participant__permission-alert.is-rejected {
+  border-color: rgba(251,113,133,.62);
+  background: linear-gradient(135deg, rgba(110,33,55,.92), rgba(57,25,51,.94));
+  color: #ffe7ec;
+}
+@keyframes classroom-permission-reply {
+  0%,100% { box-shadow: 0 0 0 0 rgba(81,224,189,.18); transform: translateY(0); }
+  45% { box-shadow: 0 0 0 .32rem rgba(81,224,189,.13); transform: translateY(-1px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .solution-capsule-participant--classroom-headless .solution-capsule-participant__permission-alert { animation: none; }
+}
+.solution-capsule-participant--classroom > button {
+  border-color: rgba(244,114,182,.26);
+  background: rgba(81,27,54,.28);
+  color: #ffd4e7;
+}
+
+.classroom-participant-surface__ended {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: .85rem;
+  align-items: center;
+  min-height: 8rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid rgba(65, 227, 189, .34);
+  border-radius: .9rem;
+  background:
+    radial-gradient(circle at 8% 12%, rgba(65, 227, 189, .15), transparent 28%),
+    linear-gradient(145deg, rgba(13, 48, 50, .86), rgba(8, 25, 38, .92));
+  box-shadow: inset 0 1px rgba(255, 255, 255, .04);
+}
+.classroom-participant-surface__ended > span {
+  display: grid;
+  width: 2.8rem;
+  height: 2.8rem;
+  place-items: center;
+  border: 1px solid rgba(65, 227, 189, .48);
+  border-radius: .85rem;
+  background: rgba(65, 227, 189, .12);
+  color: #9bf3de;
+  font-size: 1.15rem;
+  font-weight: 900;
+}
+.classroom-participant-surface__ended strong { display: block; color: #effffb; font-size: .9rem; }
+.classroom-participant-surface__ended p { margin: .28rem 0 0; color: #a6bec9; font-size: .7rem; line-height: 1.55; }
+.solution-capsule-participant--classroom[data-participant-state="ended"] .solution-capsule-participant__media-frame,
+.solution-capsule-participant--classroom[data-participant-state="ended"] > button { display: none; }
+.solution-capsule-participant--classroom[data-participant-state="ended"] .classroom-participant-surface__sync {
+  border-color: rgba(65, 227, 189, .42);
+  background: rgba(65, 227, 189, .11);
+  color: #aaf5e3;
+}
+
+@media (max-width: 720px) {
+  .solution-capsule-participant--classroom {
+    gap: .75rem;
+    padding: .8rem;
+    border-radius: 1rem;
+  }
+  .classroom-participant-surface { grid-template-columns: 1fr; }
+  .classroom-participant-surface__heading,
+  .classroom-participant-surface__status { grid-column: 1; }
+  .solution-capsule-participant--classroom .solution-capsule-participant__media-frame { grid-template-columns: 1fr; padding: .55rem; }
+  .solution-capsule-participant--classroom .solution-capsule-participant__self-media { width: min(13rem, 45vw); }
+  .solution-capsule-participant--classroom .capsule-room-audio { grid-column: 1; }
+}
+
+@media (max-width: 520px) {
+  .classroom-participant-surface__heading { align-items: flex-start; flex-direction: column; }
+  .classroom-participant-surface__presence { justify-content: flex-start; }
+  .classroom-participant-surface__poll button { grid-template-columns: minmax(0, 1fr) 2.2rem; }
+  .classroom-participant-surface__poll button i { grid-column: 1 / -1; grid-row: 2; }
+  .classroom-participant-surface__poll button em { grid-column: 2; grid-row: 1; }
+  .classroom-participant-surface__mine { grid-column: 1 / -1 !important; grid-row: 2 !important; text-align: left !important; }
+  .solution-capsule-participant--classroom .classroom-media-projection,
+  .solution-capsule-participant--classroom .classroom-media-projection.has-video > .modern-flexible-video,
+  .solution-capsule-participant--classroom .classroom-media-projection.has-video > .modern-flexible-video > div,
+  .classroom-media-projection.is-identity { min-height: 12rem; }
+  .solution-capsule-participant--classroom .solution-capsule-participant__self-media { width: min(11rem, 52vw); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .classroom-participant-surface__poll,
+  .classroom-participant-surface__tools,
+  .classroom-participant-surface__background,
+  .classroom-participant-surface__poll button {
+    animation: none;
+    transition: none;
+  }
+  .classroom-participant-surface__poll:hover,
+  .classroom-participant-surface__tools:hover,
+  .classroom-participant-surface__background:hover { transform: none; }
+}

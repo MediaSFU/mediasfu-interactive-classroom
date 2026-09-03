@@ -1,0 +1,22 @@
+{
+  "name": "mediasfu-interactive-classroom",
+  "private": true,
+  "version": "0.1.0",
+  "description": "A standalone, production-shaped interactive classroom starter built with MediaSFU React.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MediaSFU/mediasfu-interactive-classroom.git"
+  },
+  "homepage": "https://mediasfu.com",
+  "keywords": ["mediasfu", "webrtc", "classroom", "react", "education"],
+  "workspaces": ["server", "apps/react"],
+  "scripts": {
+    "dev": "npm run dev --workspace server",
+    "dev:web": "npm run dev --workspace apps/react",
+    "build": "npm run build --workspace apps/react",
+    "test": "npm test --workspace server && npm test --workspace apps/react",
+    "check:public": "node scripts/check-public-safety.mjs"
+  },
+  "engines": { "node": ">=22" }
+}

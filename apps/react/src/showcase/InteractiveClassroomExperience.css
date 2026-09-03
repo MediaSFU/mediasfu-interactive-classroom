@@ -1,0 +1,1427 @@
+.classroom-experience{--cl-bg:#07101a;--cl-panel:#0f1b2b;--cl-line:#263b52;--cl-mint:#41e3bd;--cl-blue:#69a6ff;--cl-amber:#ffc46b;max-width:1380px;margin:18px auto 28px;border:1px solid #1c3148;border-radius:20px;overflow:hidden;background:radial-gradient(circle at 80% 0,#123d55 0,transparent 36%),linear-gradient(145deg,#071521,#050a12 65%);color:#eef8ff;box-shadow:0 30px 70px #02080e80}.classroom-experience__hero{display:grid;grid-template-columns:1fr 305px;gap:30px;padding:31px 32px;border-bottom:1px solid #20364c}.classroom-experience__hero p,.classroom-experience__workspace p,.classroom-experience__console p{margin:0 0 7px;color:var(--cl-mint);font-size:.65rem;font-weight:900;letter-spacing:.15em;text-transform:uppercase}.classroom-experience__hero h2{margin:0 0 10px;font-size:clamp(1.7rem,3vw,2.8rem);letter-spacing:-.045em}.classroom-experience__hero>div>span{display:block;max-width:750px;color:#a3b6c8;font-size:.83rem;line-height:1.55}.classroom-experience__hero aside{padding:17px;border:1px solid #2c455e;border-radius:14px;background:#0a1826}.classroom-experience__hero aside>*{display:block}.classroom-experience__hero aside strong{color:var(--cl-mint);font-size:.7rem;letter-spacing:.1em}.classroom-experience__hero aside span{margin:7px 0;color:#e6f1fb;font-size:.72rem}.classroom-experience__hero aside small{color:#849bad;font-size:.61rem;line-height:1.45}.classroom-experience button{font:inherit}.classroom-experience__hero button{width:100%;margin-top:13px;padding:9px;border:1px solid #39536c;border-radius:8px;background:#14283b;color:#dcebf5;font-size:.66rem;font-weight:800}.classroom-experience__statusbar{display:flex;gap:23px;align-items:center;padding:10px 32px;border-bottom:1px solid #263b50;background:#0b1724;color:#96acbd;font-size:.6rem;letter-spacing:.08em}.classroom-experience__statusbar span:first-child{color:var(--cl-mint);font-weight:900}.classroom-experience__statusbar i{display:inline-block;width:7px;height:7px;margin-right:7px;border-radius:50%;background:var(--cl-mint);box-shadow:0 0 11px var(--cl-mint)}.classroom-experience__statusbar b{margin-right:auto;color:#fff}.classroom-experience__statusbar strong{color:#fff}.classroom-experience__layout{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:16px;padding:20px}.classroom-experience__layout main{display:grid;gap:16px}.classroom-experience__lecture{display:grid;grid-template-columns:minmax(0,1fr) 235px;gap:12px}.classroom-experience__stage,.classroom-experience__roster,.classroom-experience__workspace>article,.classroom-experience__console{border:1px solid var(--cl-line);border-radius:14px;background:linear-gradient(150deg,#102235,#0b1420)}.classroom-experience__stage>header{display:flex;justify-content:space-between;padding:11px 14px;border-bottom:1px solid #2b4359;color:#8fa8b9;font-size:.58rem}.classroom-experience__teacher{display:flex;align-items:center;gap:14px;min-height:170px;padding:22px;background:radial-gradient(circle at 50% 30%,#1c5a68,#13253b 52%,#0c1724)}.classroom-experience__teacher>i{display:grid;width:75px;height:75px;place-items:center;border-radius:22px;background:linear-gradient(145deg,#51e0bd,#6b9efc);color:#081416;font-size:1.7rem;font-style:normal;font-weight:900}.classroom-experience__teacher strong,.classroom-experience__teacher small{display:block}.classroom-experience__teacher strong{font-size:1.1rem}.classroom-experience__teacher small{margin-top:5px;color:#b2c7d6;font-size:.63rem}.classroom-experience__teacher em{margin-left:auto;padding:6px 8px;border-radius:999px;background:#142f3b;color:#6ce8cc;font-size:.54rem;font-style:normal;text-transform:uppercase}.classroom-experience__stage footer{display:flex;justify-content:space-between;padding:12px 14px}.classroom-experience__stage footer strong{font-size:.72rem}.classroom-experience__stage footer span{color:#63e2c7;font-size:.58rem}.classroom-experience__roster{padding:12px}.classroom-experience__roster header{display:flex;justify-content:space-between;margin-bottom:8px}.classroom-experience__roster header strong{font-size:.68rem}.classroom-experience__roster header span{color:#879cad;font-size:.57rem}.classroom-experience__roster article{display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:8px;padding:7px 5px;border-top:1px solid #21364b}.classroom-experience__roster article>i{display:grid;width:27px;height:27px;place-items:center;border-radius:8px;background:#1e3b50;color:#80ead2;font-size:.6rem;font-style:normal;font-weight:900}.classroom-experience__roster article strong,.classroom-experience__roster article small{display:block}.classroom-experience__roster article strong{font-size:.6rem}.classroom-experience__roster article small{color:#7f96a8;font-size:.51rem}.classroom-experience__roster article em{color:#9eb4c4;font-size:.51rem;font-style:normal}.classroom-experience__workspace{display:grid;grid-template-columns:1.08fr .92fr;gap:12px}.classroom-experience__workspace>article{padding:14px}.classroom-experience__workspace article>header{display:flex;justify-content:space-between;align-items:center}.classroom-experience__workspace h3,.classroom-experience__console h3{margin:0;font-size:.85rem}.classroom-experience__workspace header>span{color:#82a0b5;font-size:.54rem;text-transform:uppercase}.classroom-experience__toolbar{display:flex;gap:6px;margin:12px 0}.classroom-experience__toolbar button,.classroom-experience__poll header button,.classroom-experience__console button{padding:7px 9px;border:1px solid #35516b;border-radius:7px;background:#14293d;color:#dceaf4;font-size:.58rem;font-weight:800}.classroom-experience button[aria-pressed=true]{border-color:#4adde0;background:#143f43;color:#aaffef}.classroom-experience__canvas{display:grid;grid-template-columns:auto 1fr auto auto 1fr auto auto 1fr;align-items:center;gap:7px;min-height:100px;padding:13px;border:1px dashed #3e6174;border-radius:10px;background:linear-gradient(145deg,#102b3b,#101c2d);position:relative}.classroom-experience__canvas span{color:#50dcbc;font-size:.5rem;font-weight:900}.classroom-experience__canvas b{font-size:.6rem}.classroom-experience__canvas i{color:#6d8fa6;font-style:normal}.classroom-experience__canvas small{position:absolute;bottom:7px;right:10px;color:#7f9bab;font-size:.5rem}.classroom-experience__poll>strong{display:block;margin:13px 0 9px;font-size:.68rem}.classroom-experience__poll>button{display:grid;grid-template-columns:1fr 100px 35px;align-items:center;gap:8px;width:100%;padding:7px 0;border:0;background:transparent;color:#dcecf6;text-align:left;font-size:.58rem}.classroom-experience__poll>button i{height:6px;border-radius:999px;background:#243d52;overflow:hidden}.classroom-experience__poll>button i b{display:block;height:100%;background:linear-gradient(90deg,#48d9bd,#6a9ef2)}.classroom-experience__poll>button em{color:#8faabc;font-style:normal}.classroom-experience__poll footer{display:grid;gap:5px;margin-top:9px;padding-top:9px;border-top:1px solid #253e53}.classroom-experience__poll footer span{color:#62ddc3;font-size:.56rem}.classroom-experience__poll footer small{color:#8099ab;font-size:.52rem;line-height:1.4}.classroom-experience__console{padding-bottom:13px}.classroom-experience__console>header{padding:15px;border-bottom:1px solid #284158}.classroom-experience__console fieldset{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:12px;border:0;padding:0}.classroom-experience__console legend{grid-column:1/-1;margin-bottom:3px;color:#8ba3b5;font-size:.58rem;font-weight:800}.classroom-experience__groups,.classroom-experience__safety,.classroom-experience__evidence{display:grid;gap:7px;margin:12px;padding:12px;border:1px solid #284156;border-radius:10px;background:#0c1926}.classroom-experience__groups>strong,.classroom-experience__safety>strong,.classroom-experience__evidence>strong{font-size:.64rem}.classroom-experience__groups span,.classroom-experience__evidence span{color:#9fb3c1;font-size:.55rem}.classroom-experience__groups i,.classroom-experience__evidence i{display:inline-block;width:6px;height:6px;margin-right:6px;border-radius:50%;background:#47d7b9}.classroom-experience__groups small{float:right;color:#718b9e}.classroom-experience__safety button{width:100%}.classroom-experience__safety small{color:#8099ab;font-size:.51rem;line-height:1.4}.classroom-experience__evidence .is-pending i{background:var(--cl-amber)}.classroom-experience__flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;align-items:center;gap:9px;margin:0 20px 14px;padding:15px;border:1px solid #254056;border-radius:12px;background:#0b1724}.classroom-experience__flow article>*{display:block}.classroom-experience__flow b{color:var(--cl-mint);font-size:.52rem}.classroom-experience__flow strong{margin:4px 0;font-size:.64rem}.classroom-experience__flow small{color:#7f99ac;font-size:.54rem}.classroom-experience__flow>i{color:#547185;font-style:normal}.classroom-experience__notice{margin:0 20px 12px;padding:11px 13px;border:1px solid #2b5b56;border-radius:9px;background:#10312f;color:#aaf2e2;font-size:.66rem}.classroom-experience__truth{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0 20px 16px;padding:14px;border:1px solid #294257;border-radius:11px;background:#0c1825}.classroom-experience__truth strong{font-size:.63rem}.classroom-experience__truth p{margin:0;color:#8da6b8;font-size:.62rem;line-height:1.45}.classroom-experience__contract{margin:0 20px 20px;border:1px solid #294258;border-radius:12px;background:#0c1825}.classroom-experience__contract summary{padding:14px;color:#dcebf4;font-size:.68rem;font-weight:900;cursor:pointer}.classroom-experience__contract>p{padding:0 14px;color:#8ba4b6;font-size:.61rem}.classroom-experience__contract .case-workbench{margin:14px;color:#142033}.classroom-experience--unavailable{padding:26px}@media(max-width:1050px){.classroom-experience__layout{grid-template-columns:1fr}}@media(max-width:760px){.classroom-experience__hero{grid-template-columns:1fr;padding:24px 18px}.classroom-experience__statusbar{flex-wrap:wrap;padding:10px 18px}.classroom-experience__statusbar b{width:100%}.classroom-experience__lecture,.classroom-experience__workspace{grid-template-columns:1fr}.classroom-experience__flow{grid-template-columns:1fr}.classroom-experience__flow>i{display:none}.classroom-experience__truth{grid-template-columns:1fr}.classroom-experience__canvas{grid-template-columns:1fr 1fr}}
+.classroom-experience__live-room,.classroom-experience__link-withheld{margin:0 20px 16px;padding:13px 15px;border:1px solid var(--cl-line);border-radius:12px;background:linear-gradient(145deg,#102235,#0b1724);color:#dcebf5}.classroom-experience__live-room{display:flex;align-items:center;justify-content:space-between;gap:12px}.classroom-experience__live-room>*{min-width:0}.classroom-experience__live-room strong,.classroom-experience__link-withheld strong{display:block;color:var(--cl-mint);font-size:.67rem;letter-spacing:.04em}.classroom-experience__live-room span,.classroom-experience__link-withheld span{display:block;margin-top:4px;color:#8fa8b9;font-size:.59rem;line-height:1.45}.classroom-experience__live-room a{flex:0 0 auto;padding:7px 10px;border:1px solid #39536c;border-radius:7px;background:#14293d;color:#aaf2e2;font-size:.58rem;font-weight:800;text-decoration:none}.classroom-experience__link-withheld{border-color:#2b5b56;background:#10312f;color:#aaf2e2}.classroom-experience__link-withheld strong{color:#ffc46b}@media(max-width:760px){.classroom-experience__live-room,.classroom-experience__link-withheld{margin:0 14px 14px;padding:12px}.classroom-experience__live-room{align-items:stretch;flex-direction:column}.classroom-experience__live-room a{text-align:center}}
+
+/* The local teaching preview stays information-led and compact until an SDK card exists. */
+.classroom-experience{max-width:1140px}
+.classroom-experience__hero{gap:22px;padding:25px 27px}
+.classroom-experience__hero h2{font-size:clamp(1.65rem,2.8vw,2.35rem)}
+.classroom-experience__layout{gap:13px;padding:16px}
+.classroom-experience__teacher{min-height:142px;padding:18px}
+.classroom-experience__teacher>i{width:62px;height:62px;border-radius:18px;font-size:1.4rem}
+.classroom-experience__live-room{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 16px;padding:15px 17px;background:radial-gradient(circle at 90% 8%,rgba(65,227,189,.13),transparent 28%),linear-gradient(145deg,#102235,#0b1724)}
+.classroom-experience__live-room>button{border:1px solid rgba(65,227,189,.55);border-radius:9px;padding:10px 12px;background:linear-gradient(135deg,#18745f,#38bf9f);color:#041612;font-size:.67rem;font-weight:900;white-space:nowrap;cursor:pointer}
+.classroom-experience__live-room>button:disabled{border-color:#32455d;background:#1a2939;color:#718b9e;cursor:wait}
+.classroom-experience__live-room>p{grid-column:1/-1;margin:0;padding-top:10px;border-top:1px solid rgba(92,136,158,.26);color:#a8c4cf;font-size:.62rem;line-height:1.45}
+.classroom-experience__live-room>a{width:max-content}
+.classroom-experience__live-room[data-media-state=compact-placeholder] .classroom-experience__compact-media-placeholder,
+.classroom-experience__live-room[data-media-state=sdk-media]>.cs-sdk-media-surface{grid-column:1/-1}
+.classroom-experience__compact-media-placeholder{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 11px;align-items:center;min-height:98px;padding:14px;border:1px dashed rgba(101,221,196,.42);border-radius:11px;background:linear-gradient(145deg,#102d3a,#101b2b)}
+.classroom-experience__compact-media-placeholder>span{display:grid;width:45px;height:45px;place-items:center;border-radius:15px;background:linear-gradient(145deg,#50dfbd,#6b9efc);color:#07151c;font-size:.68rem;font-weight:900}
+.classroom-experience__compact-media-placeholder strong{font-size:.74rem}
+.classroom-experience__compact-media-placeholder small{display:block;margin-top:3px;color:#a9c7cf;font-size:.59rem;line-height:1.4}
+.classroom-experience__compact-media-placeholder p{grid-column:2;margin:0!important;padding:0!important;border:0!important;color:#94b1be!important;font-size:.58rem!important}
+.classroom-experience__live-room>.cs-sdk-media-surface{max-width:760px;width:100%;justify-self:center}
+@media(max-width:760px){.classroom-experience__hero{padding:22px 18px}.classroom-experience__layout{padding:14px}.classroom-experience__live-room{grid-template-columns:1fr}.classroom-experience__live-room>button,.classroom-experience__live-room>a{width:100%;text-align:center}.classroom-experience__compact-media-placeholder p{grid-column:1/-1}.classroom-experience__live-room>.cs-sdk-media-surface{max-width:100%}}
+
+/* App-owned classroom media projection: prepared SDK cards stay inside the
+ * bounded instructor stage; the generic MediaSFU surface is never mounted. */
+.classroom-experience__prepared-media{flex:1;min-width:0;max-width:min(100%,560px);padding:0;border:0;background:transparent}.classroom-experience__prepared-media .solution-capsule-media-cards__audio{margin-top:6px}.classroom-experience__teacher>.solution-capsule-media-cards{min-width:0}.classroom-experience .solution-capsule-media-cards{display:grid;gap:7px;width:100%;min-width:0}.classroom-experience .solution-capsule-media-cards>div{min-width:0;max-width:100%;overflow:hidden}.classroom-experience .solution-capsule-media-cards .modern-flexible-video,.classroom-experience .solution-capsule-media-cards .modern-flexible-video__row,.classroom-experience .solution-capsule-media-cards .modern-flexible-video__cell{width:100%!important;min-width:0;max-width:100%;overflow:hidden}.classroom-experience .solution-capsule-media-cards .flexible-video{width:100%!important;max-width:100%;overflow:hidden}.classroom-experience .solution-capsule-media-cards--pending{display:flex;align-items:center;justify-content:center;min-height:70px;padding:11px;border:1px dashed rgba(101,221,196,.38);border-radius:10px;background:rgba(7,18,31,.35);color:#9db7c2;font-size:.6rem}.classroom-experience .solution-capsule-media-cards__audio{max-height:58px;overflow:hidden;border-radius:10px}
+@media(max-width:420px){.classroom-experience__teacher{min-height:132px;padding:14px}.classroom-experience__prepared-media{max-width:100%;overflow:hidden}.classroom-experience .solution-capsule-media-cards{gap:5px}.classroom-experience .solution-capsule-media-cards .flexible-video,.classroom-experience .solution-capsule-media-cards canvas,.classroom-experience .solution-capsule-media-cards video{max-width:100%!important;width:100%!important;height:auto!important}}
+
+/* The classroom owns a narrow media projection: only the selected instructor
+ * or learner card enters this stage; screen-share and whiteboard cards stay in
+ * their own application surfaces. */
+.classroom-media-projection{display:grid;gap:7px;width:100%;min-width:0;position:relative;color:#eef8ff}.classroom-media-projection>.modern-flexible-video,.classroom-media-projection>.modern-flexible-video>div,.classroom-media-projection video{width:100%!important;max-width:100%;min-width:0;overflow:hidden}.classroom-media-projection.has-video>.modern-flexible-video{min-height:150px}.classroom-media-projection__audio-only{display:flex;align-items:center;gap:10px;min-height:86px;padding:14px;border:1px solid rgba(101,221,196,.32);border-radius:12px;background:radial-gradient(circle at 20% 20%,rgba(62,197,167,.2),transparent 48%),#0b1c2a}.classroom-media-projection__audio-only>span{display:grid;width:42px;height:42px;place-items:center;border-radius:13px;background:linear-gradient(145deg,#4edab9,#6e9cf6);color:#07151c}.classroom-media-projection__audio-only strong,.classroom-media-projection__audio-only small{display:block}.classroom-media-projection__audio-only strong{font-size:.76rem}.classroom-media-projection__audio-only small{margin-top:3px;color:#aac3cf;font-size:.57rem}.classroom-media-projection__audio-only>svg{margin-left:auto;color:#8ca8b6}.classroom-media-projection__status{display:flex;flex-wrap:wrap;gap:7px;align-items:center;position:absolute;top:9px;left:9px;z-index:2;pointer-events:none}.classroom-media-projection__status span{display:inline-flex;align-items:center;gap:4px;padding:5px 7px;border:1px solid rgba(167,240,226,.26);border-radius:999px;background:rgba(5,16,27,.76);backdrop-filter:blur(10px);color:#d7f8ef;font-size:.51rem;font-weight:800;letter-spacing:.02em}.classroom-media-projection__audio{max-height:56px;overflow:hidden;border:1px solid rgba(101,221,196,.24);border-radius:10px}.classroom-media-projection--pending{display:flex;align-items:center;justify-content:center;gap:7px;min-height:74px;padding:13px;border:1px dashed rgba(101,221,196,.34);border-radius:11px;background:rgba(7,18,31,.35);color:#9db7c2;font-size:.59rem}.classroom-media-projection--pending svg{color:var(--cl-mint);flex:0 0 auto}
+.classroom-experience__teacher>.classroom-media-projection{flex:1;min-width:0;max-width:min(100%,620px)}.classroom-experience__teacher>.classroom-media-projection .modern-flexible-video{min-height:0}.classroom-experience__teacher>.classroom-media-projection .classroom-media-projection__status{top:7px;left:7px}
+@media(max-width:420px){.classroom-media-projection.has-video>.modern-flexible-video{min-height:0}.classroom-media-projection__status{top:6px;left:6px}.classroom-media-projection__status span{padding:4px 6px;font-size:.47rem}.classroom-media-projection__audio-only{min-height:74px;padding:11px}.classroom-experience__teacher>.classroom-media-projection{max-width:100%;overflow:hidden}}
+
+/* Host-owned controls stay compact because the MediaSFU engine is headless;
+ * the browser acceptance can activate the real producer through this shell. */
+.classroom-experience__media-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;grid-column:1/-1;margin-top:2px;padding-top:10px;border-top:1px solid rgba(92,136,158,.26)}
+.classroom-experience__media-controls button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:31px;padding:7px 9px;border:1px solid #36526a;border-radius:8px;background:#13283b;color:#dcebf5;font-size:.58rem;font-weight:900;cursor:pointer}
+.classroom-experience__media-controls button:hover:not(:disabled){border-color:#5ee3c5;background:#163c43}
+.classroom-experience__media-controls button.is-active{border-color:rgba(65,227,189,.7);background:linear-gradient(135deg,#17614f,#19405a);color:#caffef}
+.classroom-experience__media-controls button:disabled{border-color:#2d4053;background:#101e2d;color:#718b9e;cursor:wait}
+.classroom-experience__media-controls svg{flex:0 0 auto}
+
+/* Instructor or learner present with nothing on. The same identity-card rule the
+   call surfaces use: a person with their camera off is still a person, and a bar
+   of text reads as a missing tile. Shares the media frame's footprint so turning
+   a camera on never resizes the layout. */
+.classroom-media-projection.is-identity {
+  display: grid;
+  place-items: center;
+  gap: .3rem;
+  min-height: 148px;
+  padding: .9rem;
+  border-radius: .85rem;
+  text-align: center;
+  background: radial-gradient(circle at 50% 34%, rgba(125, 211, 252, .12), transparent 62%), #0b1220;
+}
+.classroom-media-projection__avatar {
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  background: rgba(125, 211, 252, .18);
+  color: #7dd3fc;
+  font-size: 1rem;
+  font-weight: 700;
+}
+.classroom-media-projection.is-identity strong { color: #e7f0fb; font-size: .84rem; }
+.classroom-media-projection__state { color: rgba(226, 232, 240, .6); font-size: .72rem; }
+
+/* Learner link row — same shape as the auction and broadcast share blocks:
+   opens in a new tab, Copy beside it. A bare same-tab anchor navigated the
+   teacher out of the class they were running. */
+.classroom-experience__share-ready {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: .7rem;
+  align-items: center;
+  min-width: 0;
+  padding: .5rem .6rem;
+  border: 1px solid rgba(45, 212, 191, .3);
+  border-radius: .72rem;
+  background: rgba(45, 212, 191, .08);
+}
+
+.classroom-experience__share-detail { display: grid; gap: .16rem; min-width: 0; }
+.classroom-experience__share-detail strong { color: #e6fffb; font-size: .72rem; }
+.classroom-experience__share-detail small { color: #93c8c0; font-size: .64rem; }
+
+.classroom-experience__share-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: .38rem;
+}
+
+.classroom-experience__share-actions a,
+.classroom-experience__share-actions button {
+  min-height: 1.95rem;
+  padding: .38rem .62rem;
+  border-radius: .58rem;
+  font-size: .66rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.classroom-experience__share-actions a {
+  border: 1px solid rgba(45, 212, 191, .4);
+  color: #e6fffb;
+  background: rgba(45, 212, 191, .14);
+  text-decoration: none;
+}
+
+@media (max-width: 760px) {
+  .classroom-experience__share-ready { grid-template-columns: 1fr; }
+  .classroom-experience__share-actions { justify-content: stretch; }
+  .classroom-experience__share-actions > * { flex: 1 1 8rem; text-align: center; }
+}
+
+
+/* Three build styles on one page. The panel below the switch is whichever one
+   is selected, so it gets the room the old fixed two-column workspace used. */
+.classroom-experience__mode-panel { display: grid; gap: 13px; padding: 0 20px 16px; min-width: 0; }
+
+.classroom-experience__mode-gate {
+  margin: 0;
+  padding: 1.1rem 1.2rem;
+  border: 1px dashed rgba(101, 221, 196, .4);
+  border-radius: .8rem;
+  background: rgba(7, 18, 31, .45);
+  color: #9db7c2;
+  font-size: .72rem;
+  line-height: 1.6;
+}
+
+.classroom-experience__roster-empty {
+  margin: 8px 0 0;
+  color: #7f96a8;
+  font-size: .58rem;
+  line-height: 1.5;
+}
+
+/* The page was capped at 1140px inside a much wider shell, which left a broad
+   dead margin on both sides and squeezed the class itself. */
+.classroom-experience { max-width: 1720px; }
+.classroom-experience__lecture { grid-template-columns: minmax(0, 1fr) 280px; }
+.classroom-experience__teacher { min-height: 220px; }
+.classroom-experience__teacher > .classroom-media-projection { max-width: min(100%, 900px); }
+.classroom-experience__live-room > .cs-sdk-media-surface { max-width: 1100px; }
+
+@media (max-width: 1240px) {
+  .classroom-experience__lecture { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 760px) {
+  .classroom-experience__mode-panel { padding: 0 14px 14px; }
+}
+
+/* Starting and ending a class is the one thing on this page that must never be
+   hunted for. It was a plain button among plain buttons. */
+.classroom-experience__lifecycle {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  justify-self: end;
+  min-height: 2.4rem;
+  padding: .55rem 1.15rem !important;
+  border-radius: .6rem !important;
+  font-size: .78rem !important;
+  font-weight: 900 !important;
+  letter-spacing: .01em;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.classroom-experience__lifecycle.is-start {
+  border: 1px solid rgba(65, 227, 189, .7) !important;
+  background: linear-gradient(135deg, #18745f, #38bf9f) !important;
+  color: #041612 !important;
+  box-shadow: 0 6px 18px rgba(56, 191, 159, .28);
+}
+
+.classroom-experience__lifecycle.is-end {
+  border: 1px solid rgba(248, 113, 113, .6) !important;
+  background: linear-gradient(135deg, #7f1d1d, #b91c1c) !important;
+  color: #fff5f5 !important;
+  box-shadow: 0 6px 18px rgba(185, 28, 28, .25);
+}
+
+.classroom-experience__lifecycle:disabled { opacity: .6; cursor: wait; }
+
+/* The link row was one full-width button across the whole panel. */
+.classroom-experience__invite {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: .5rem;
+}
+
+.classroom-experience__invite-name { display: grid; gap: .2rem; }
+.classroom-experience__invite-status {
+  flex: 1 0 100%;
+  display: grid;
+  gap: .25rem;
+  padding: .7rem .85rem;
+  border: 1px solid rgba(64, 215, 190, .3);
+  border-radius: .6rem;
+  background: rgba(20, 74, 72, .22);
+  color: #b5dcd8;
+  font-size: .78rem;
+  line-height: 1.5;
+}
+.classroom-experience__invite-status strong { color: #dcfff7; }
+.classroom-experience__invite-status[data-state='error'] {
+  border-color: rgba(251, 164, 123, .55);
+  background: rgba(99, 47, 30, .25);
+  color: #ffdac4;
+}
+.classroom-experience__invite > button { display: inline-flex; align-items: center; gap: .45rem; }
+.classroom-experience__invite > button:disabled { opacity: .75; cursor: wait; }
+.classroom-experience__invite-spinner { animation: classroom-invite-spin 1s linear infinite; }
+@keyframes classroom-invite-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .classroom-experience__invite-spinner { animation: none; }
+}
+.classroom-experience__invite-name span {
+  color: #8ba3b5;
+  font-size: .55rem;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.classroom-experience__invite-name input {
+  min-width: 11rem;
+  min-height: 2.1rem;
+  padding: .3rem .55rem;
+  border: 1px solid rgba(148, 163, 184, .34);
+  border-radius: .5rem;
+  background: rgba(30, 41, 59, .82);
+  color: #dcebf5;
+  font: inherit;
+  font-size: .7rem;
+}
+.classroom-experience__invite-name input[aria-invalid='true'] {
+  border-color: rgba(248, 113, 113, .72);
+  box-shadow: 0 0 0 3px rgba(248, 113, 113, .1);
+}
+.classroom-experience__invite-name > small {
+  max-width: 15rem;
+  color: #fca5a5;
+  font-size: .55rem;
+  line-height: 1.35;
+}
+.classroom-experience__invite > button {
+  min-height: 2.1rem;
+  padding: .45rem .9rem !important;
+  border: 1px solid rgba(65, 227, 189, .5) !important;
+  border-radius: .5rem !important;
+  background: rgba(23, 97, 79, .6) !important;
+  color: #caffef !important;
+  font-size: .7rem !important;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.classroom-experience__device { display: grid; gap: .2rem; min-width: 0; }
+.classroom-experience__device > span {
+  color: #8ba3b5;
+  font-size: .52rem;
+  font-weight: 800;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+.classroom-experience__device select {
+  width: 100%;
+  min-height: 2rem;
+  padding: .25rem .45rem;
+  border: 1px solid rgba(148, 163, 184, .34);
+  border-radius: .45rem;
+  background: rgba(30, 41, 59, .82);
+  color: #dcebf5;
+  font: inherit;
+  font-size: .66rem;
+}
+.classroom-experience__device option { background: #0f1b2b; color: #dcebf5; }
+
+/* The teacher's media sat in the left half of the stage with the rest empty. */
+.classroom-experience__teacher { align-items: stretch; }
+.classroom-experience__teacher > .classroom-media-projection { max-width: none; width: 100%; }
+.classroom-experience__teacher > .classroom-media-projection > * { width: 100%; }
+
+/* `align-items: stretch` on the teacher row also caught the LIVE pill and drew
+   it as a tall vertical bar. Badges size to their own text, always — the same
+   mistake, in the same shape, as the auction's status pills. */
+.classroom-experience__teacher > em { align-self: flex-start; height: auto; }
+
+/* The LIVE pill is a flex sibling of the media, so `align-self` fixed its
+   height and it still claimed a whole column beside the video. A badge belongs
+   over the picture, not next to it. */
+.classroom-experience__teacher { position: relative; }
+.classroom-experience__teacher > em {
+  position: absolute;
+  top: .6rem;
+  right: .6rem;
+  z-index: 2;
+  margin: 0;
+  align-self: auto;
+  pointer-events: none;
+}
+
+/* Before a class starts this row was a headline, a wide gap, a name field and a
+   button spread across the full width. It is one line of controls. */
+.classroom-experience__live-room[data-media-state="not-started"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: .6rem 1rem;
+}
+.classroom-experience__live-room[data-media-state="not-started"] > div:first-child {
+  flex: 1 1 22rem;
+  min-width: 0;
+}
+.classroom-experience__live-room[data-media-state="not-started"] > div:first-child p {
+  margin: .2rem 0 0;
+  font-size: .72rem;
+}
+.classroom-experience__live-room[data-media-state="not-started"] > p {
+  flex: 1 1 100%;
+  order: 9;
+  margin: 0;
+  padding-top: .5rem;
+}
+.classroom-experience__teacher-name { flex: 0 0 auto; }
+.classroom-experience__teacher-name input { min-width: 8.5rem; }
+
+/* The class, on camera, under the lecture stage.
+ *
+ * `.classroom-experience__lecture` is a two-column grid (stage + roster), so a
+ * third child would otherwise drop into the first column and sit at half width
+ * beside empty space. It spans both columns instead, and the cards themselves
+ * come from the shared media grid so they size, scale and label exactly as
+ * every other capsule surface — four across on a wide screen, folding down to
+ * auto-fit on a narrow one rather than squeezing.
+ */
+.classroom-experience__class-media {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+.classroom-experience__class-grid {
+  --capsule-grid-columns: 4;
+}
+
+@media (max-width: 1050px) {
+  .classroom-experience__class-grid { --capsule-grid-columns: 3; }
+}
+
+@media (max-width: 760px) {
+  .classroom-experience__class-grid { --capsule-grid-columns: 2; }
+}
+
+/* Choose the integration before launching the room. It stays compact so this
+   is a clear decision step, not a second hero competing with the class. */
+.classroom-experience__approaches {
+  margin: 20px 24px 0;
+  padding-top: 18px;
+  border-top: 1px solid rgba(120, 160, 200, .18);
+}
+
+.classroom-experience__approaches h3 {
+  margin: 0 0 3px;
+  font-size: .95rem;
+  font-weight: 700;
+}
+
+.classroom-experience__approaches > p {
+  margin: 0 0 12px;
+  max-width: 62ch;
+  font-size: .78rem;
+  line-height: 1.5;
+  opacity: .78;
+}
+.classroom-experience__approaches > .classroom-switch { margin: 12px 0 0; }
+
+/* The stage was a video with a dead band beside it.
+ *
+ * `.classroom-experience__teacher` is a flex row of [projection][Live badge],
+ * and the projection was capped at 900px inside a ~1090px stage — so a fifth of
+ * the lecture panel was empty page with a small pill floating in it. The badge
+ * belongs on the picture, not next to it. */
+.classroom-experience__teacher { position: relative; }
+.classroom-experience__teacher > .classroom-media-projection { max-width: 100%; }
+.classroom-experience__teacher > em {
+  position: absolute;
+  top: .7rem;
+  right: .8rem;
+  margin: 0;
+  z-index: 2;
+  backdrop-filter: blur(6px);
+}
+/* Audio elements are not something to look at.
+ *
+ * The prepared audio components were mounted in a bordered, 56px-tall box, so
+ * every classroom surface carried an empty outlined bar under the video — the
+ * container of something invisible. They still have to be mounted (unmounting
+ * them is what makes people inaudible), so this hides the box, not the sound.
+ * This is the SDK's own documented pattern for the audio container. */
+.classroom-media-projection__audio {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* -------------------------------------------------------------------------
+ * Teacher console, final presentation layer
+ *
+ * Earlier passes fixed individual defects but left the original compact demo
+ * type scale underneath. This last layer treats the room as a teaching product:
+ * one command deck, one stage, one class rail and one family of work cards.
+ * Every child keeps its existing behavior; only measure and presentation move.
+ */
+.classroom-experience {
+  width: min(calc(100% - 32px), 1500px);
+  max-width: 1500px;
+  margin: 24px auto 36px;
+  border-color: rgba(111, 158, 194, .3);
+  border-radius: 26px;
+  background:
+    radial-gradient(circle at 9% -4%, rgba(28, 179, 193, .17), transparent 32%),
+    radial-gradient(circle at 93% 4%, rgba(102, 91, 225, .17), transparent 34%),
+    linear-gradient(145deg, #08131f, #050911 72%);
+  box-shadow: 0 32px 90px rgba(0, 5, 12, .62), inset 0 1px rgba(255, 255, 255, .03);
+}
+
+.classroom-experience__hero {
+  grid-template-columns: minmax(0, 1fr) minmax(230px, 280px);
+  gap: clamp(22px, 4vw, 64px);
+  align-items: center;
+  padding: clamp(28px, 4vw, 52px);
+  background: linear-gradient(180deg, rgba(8, 23, 37, .2), rgba(8, 19, 31, .58));
+}
+.classroom-experience__hero p { margin-bottom: 9px; font-size: .72rem; }
+.classroom-experience__hero h2 {
+  max-width: 18ch;
+  margin-bottom: 13px;
+  font-size: clamp(2rem, 4vw, 3.55rem);
+  line-height: .98;
+}
+.classroom-experience__hero > div > span { max-width: 68ch; font-size: .94rem; line-height: 1.65; }
+.classroom-experience__hero aside {
+  padding: 20px;
+  border-color: rgba(103, 147, 182, .34);
+  border-radius: 16px;
+  background: linear-gradient(150deg, rgba(13, 35, 52, .94), rgba(8, 19, 31, .92));
+  box-shadow: inset 0 1px rgba(255, 255, 255, .035), 0 16px 35px rgba(0, 5, 12, .24);
+}
+.classroom-experience__hero aside strong { font-size: .72rem; }
+.classroom-experience__hero aside span { font-size: .82rem; }
+.classroom-experience__hero aside small { font-size: .7rem; }
+
+.classroom-experience__live-room,
+.classroom-experience__link-withheld {
+  margin: 18px 24px;
+  padding: 18px 20px;
+  border-color: rgba(94, 142, 177, .35);
+  border-radius: 16px;
+  background:
+    radial-gradient(circle at 96% 0, rgba(65, 227, 189, .12), transparent 30%),
+    linear-gradient(145deg, rgba(16, 39, 57, .96), rgba(9, 22, 35, .96));
+  box-shadow: 0 14px 32px rgba(0, 6, 14, .2), inset 0 1px rgba(255, 255, 255, .03);
+}
+.classroom-experience__live-room strong { font-size: .82rem; }
+.classroom-experience__live-room > div:first-child > p,
+.classroom-experience__live-room > p { font-size: .72rem; }
+.classroom-experience__live-room > small,
+.classroom-experience__share-ready,
+.classroom-experience__media-controls { grid-column: 1 / -1; }
+.classroom-experience__share-ready { padding: .72rem .8rem; }
+.classroom-experience__share-detail strong { font-size: .78rem; }
+.classroom-experience__share-detail small { font-size: .69rem; }
+.classroom-experience__invite-name span,
+.classroom-experience__device > span { font-size: .62rem; }
+.classroom-experience__invite-name input,
+.classroom-experience__device select { min-height: 2.4rem; font-size: .76rem; }
+.classroom-experience__invite > button { min-height: 2.4rem; font-size: .75rem !important; }
+.classroom-experience__media-controls {
+  grid-template-columns: repeat(3, minmax(8.5rem, 11rem)) repeat(2, minmax(12rem, 1fr));
+  gap: 9px;
+  margin-top: 4px;
+  padding-top: 13px;
+}
+.classroom-experience__media-controls button { min-height: 2.4rem; font-size: .7rem; }
+
+.classroom-experience__statusbar {
+  gap: 18px;
+  padding: 12px 26px;
+  border-block: 1px solid rgba(74, 114, 146, .3);
+  background: rgba(7, 18, 30, .92);
+  font-size: .66rem;
+}
+.classroom-experience__statusbar > span:not(:first-child) {
+  padding: 4px 8px;
+  border: 1px solid rgba(100, 139, 169, .2);
+  border-radius: 999px;
+  background: rgba(16, 37, 54, .7);
+}
+
+.classroom-experience__mode-panel { gap: 16px; padding: 20px 24px 24px; }
+.classroom-experience__lecture { grid-template-columns: minmax(0, 1fr) minmax(260px, 310px); gap: 16px; }
+.classroom-experience__stage,
+.classroom-experience__roster {
+  border-color: rgba(82, 126, 160, .34);
+  border-radius: 16px;
+  box-shadow: 0 16px 38px rgba(0, 6, 14, .22), inset 0 1px rgba(255, 255, 255, .025);
+  overflow: hidden;
+}
+.classroom-experience__stage > header { padding: 12px 16px; font-size: .65rem; }
+.classroom-experience__teacher {
+  aspect-ratio: 16 / 7.4;
+  min-height: 270px;
+  padding: clamp(20px, 3vw, 34px);
+  background:
+    radial-gradient(circle at 50% 34%, rgba(41, 166, 168, .32), transparent 44%),
+    linear-gradient(145deg, #123044, #0b1726 68%);
+  overflow: hidden;
+}
+.classroom-experience__teacher > i { width: 82px; height: 82px; border-radius: 24px; }
+.classroom-experience__teacher strong { font-size: 1.2rem; }
+.classroom-experience__teacher small { font-size: .72rem; }
+.classroom-experience__teacher > em {
+  top: .85rem;
+  right: .9rem;
+  padding: .38rem .62rem;
+  border: 1px solid rgba(88, 232, 198, .36);
+  background: rgba(4, 27, 32, .78);
+  font-size: .6rem;
+}
+.classroom-experience__teacher > .classroom-media-projection,
+.classroom-experience__teacher > .classroom-media-projection > .modern-flexible-video,
+.classroom-experience__teacher > .classroom-media-projection video { height: 100%; }
+.classroom-experience__teacher > .classroom-media-projection video { object-fit: contain; background: #050b12; }
+.classroom-experience__stage footer { align-items: center; gap: 16px; padding: 14px 16px; }
+.classroom-experience__stage footer strong { font-size: .8rem; }
+.classroom-experience__stage footer span { font-size: .66rem; text-align: right; }
+
+.classroom-experience__roster { align-self: stretch; padding: 15px; background: linear-gradient(155deg, #102337, #0a1420); }
+.classroom-experience__roster header { margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px solid rgba(91, 133, 163, .22); }
+.classroom-experience__roster header strong { font-size: .78rem; }
+.classroom-experience__roster header span,
+.classroom-experience__roster-empty { font-size: .65rem; }
+.classroom-experience__roster article { grid-template-columns: 34px minmax(0, 1fr) auto; gap: 10px; padding: 9px 4px; }
+.classroom-experience__roster article > i { width: 33px; height: 33px; border-radius: 10px; font-size: .68rem; }
+.classroom-experience__roster article strong { font-size: .7rem; }
+.classroom-experience__roster article small,
+.classroom-experience__roster article em { font-size: .59rem; }
+.classroom-experience__class-media {
+  padding: 14px;
+  border: 1px solid rgba(82, 126, 160, .28);
+  border-radius: 16px;
+  background: rgba(8, 20, 33, .72);
+}
+
+.classroom-experience__notice {
+  margin: 0 24px 18px;
+  padding: 13px 15px;
+  border-color: rgba(65, 227, 189, .3);
+  border-radius: 12px;
+  background: linear-gradient(90deg, rgba(20, 71, 63, .66), rgba(10, 38, 42, .55));
+  font-size: .74rem;
+}
+
+.classroom-experience__returned-shell {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid rgba(92, 139, 174, .32);
+  border-radius: 18px;
+  background: linear-gradient(145deg, rgba(13, 31, 48, .9), rgba(6, 15, 25, .92));
+  box-shadow: 0 18px 42px rgba(0, 6, 14, .25);
+}
+.classroom-experience__returned-shell > header {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 2px 3px 13px;
+  border-bottom: 1px solid rgba(102, 145, 177, .22);
+}
+.classroom-experience__returned-shell > header > div { flex: 1; min-width: 0; }
+.classroom-experience__returned-shell > header p { margin: 0 0 4px; color: var(--cl-blue); font-size: .64rem; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
+.classroom-experience__returned-shell > header h3 { margin: 0; font-size: clamp(.95rem, 1.6vw, 1.2rem); }
+.classroom-experience__returned-shell > header span { display: block; margin-top: 5px; max-width: 74ch; color: #93aabd; font-size: .7rem; line-height: 1.5; }
+.classroom-experience__returned-shell > header > strong {
+  flex: 0 0 auto;
+  padding: .36rem .65rem;
+  border: 1px solid rgba(65, 227, 189, .36);
+  border-radius: 999px;
+  background: rgba(65, 227, 189, .09);
+  color: #91f0d8;
+  font-size: .63rem;
+}
+.classroom-experience__returned-shell .classroom-experience__mode-gate { border-style: solid; min-height: 13rem; display: grid; place-items: center; text-align: center; }
+
+.classroom-experience__approaches { margin: 20px 24px 0; padding-top: 20px; }
+.classroom-experience__approaches h3 { font-size: 1.05rem; }
+.classroom-experience__approaches > p { font-size: .8rem; }
+.classroom-experience__meeting-callout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-top: 14px;
+  padding: 14px 15px;
+  border: 1px solid rgba(105, 166, 255, .34);
+  border-radius: 12px;
+  background: linear-gradient(120deg, rgba(20, 49, 72, .8), rgba(20, 35, 62, .62));
+}
+.classroom-experience__meeting-callout div { min-width: 0; }
+.classroom-experience__meeting-callout strong,
+.classroom-experience__meeting-callout span { display: block; }
+.classroom-experience__meeting-callout strong { color: #eff8ff; font-size: .76rem; }
+.classroom-experience__meeting-callout div > span {
+  margin-top: 4px;
+  max-width: 76ch;
+  color: #a8bfd1;
+  font-size: .66rem;
+  line-height: 1.5;
+}
+.classroom-experience__meeting-callout > a {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 7px;
+  padding: .65rem .8rem;
+  border: 1px solid rgba(65, 227, 189, .5);
+  border-radius: 9px;
+  background: rgba(65, 227, 189, .12);
+  color: #b7ffed;
+  font-size: .69rem;
+  font-weight: 900;
+  text-decoration: none;
+}
+.classroom-experience__meeting-callout > a:hover,
+.classroom-experience__meeting-callout > a:focus-visible {
+  border-color: var(--cl-mint);
+  background: rgba(65, 227, 189, .2);
+  color: #fff;
+}
+
+@media (max-width: 1240px) {
+  .classroom-experience__lecture { grid-template-columns: 1fr; }
+  .classroom-experience__roster { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }
+  .classroom-experience__roster header,
+  .classroom-experience__roster-empty { grid-column: 1 / -1; }
+}
+
+@media (max-width: 900px) {
+  .classroom-experience { width: min(calc(100% - 20px), 1500px); border-radius: 20px; }
+  .classroom-experience__hero { grid-template-columns: 1fr; }
+  .classroom-experience__hero aside { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; }
+  .classroom-experience__hero aside small { grid-column: 1 / -1; }
+  .classroom-experience__media-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .classroom-experience__statusbar { flex-wrap: wrap; }
+  .classroom-experience__statusbar b { width: auto; margin-right: auto; }
+  .classroom-experience__teacher { aspect-ratio: 16 / 9; min-height: 240px; }
+}
+
+@media (max-width: 600px) {
+  .classroom-experience { width: calc(100% - 12px); margin-block: 10px 24px; border-radius: 16px; }
+  .classroom-experience__hero { padding: 24px 18px; }
+  .classroom-experience__live-room,
+  .classroom-experience__link-withheld { margin: 12px; padding: 15px; }
+  .classroom-experience__mode-panel { padding: 14px 12px 18px; }
+  .classroom-experience__statusbar { gap: 8px; padding: 10px 14px; }
+  .classroom-experience__statusbar b { width: 100%; order: 3; }
+  .classroom-experience__meeting-callout { align-items: stretch; flex-direction: column; }
+  .classroom-experience__meeting-callout > a { justify-content: center; width: 100%; }
+  .classroom-experience__teacher { min-height: 210px; padding: 18px; }
+  .classroom-experience__roster { grid-template-columns: 1fr; }
+  .classroom-experience__roster header,
+  .classroom-experience__roster-empty { grid-column: auto; }
+  .classroom-experience__returned-shell { padding: 12px; }
+  .classroom-experience__returned-shell > header { align-items: flex-start; flex-direction: column; }
+  .classroom-experience__notice,
+  .classroom-experience__approaches { margin-inline: 12px; }
+  .classroom-experience__contract { margin-inline: 12px; }
+}
+
+/* Learner invitations are durable rows, not a transient toast. A teacher can
+   read the exact destination, see whether a one-time link has been copied or
+   opened, and create another without erasing the first. */
+.classroom-experience__share-list {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: .55rem;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.classroom-experience__share-ready {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: .7rem;
+  align-items: center;
+  border-color: rgba(65, 227, 189, .3);
+  background: linear-gradient(135deg, rgba(20, 74, 67, .48), rgba(10, 30, 44, .78));
+  box-shadow: inset 0 1px rgba(255, 255, 255, .035);
+}
+.classroom-experience__share-ready[data-used="true"] {
+  border-color: rgba(105, 166, 255, .35);
+  background: linear-gradient(135deg, rgba(29, 64, 91, .54), rgba(10, 29, 44, .78));
+}
+.classroom-experience__share-check {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border: 1px solid rgba(65, 227, 189, .42);
+  border-radius: .68rem;
+  background: rgba(65, 227, 189, .12);
+  color: #9af2dd;
+  font-size: .7rem;
+  font-style: normal;
+  font-weight: 900;
+}
+.classroom-experience__share-identity {
+  display: grid;
+  justify-items: center;
+  gap: .22rem;
+  min-width: 2.6rem;
+}
+.classroom-experience__share-identity > small {
+  color: #79d9c4;
+  font-size: .47rem;
+  font-weight: 900;
+  letter-spacing: .09em;
+}
+.classroom-experience__share-url {
+  display: block;
+  width: min(100%, 32rem);
+  min-width: 0;
+  margin-top: .25rem;
+  padding: .42rem .55rem;
+  border: 1px solid rgba(131, 169, 196, .24);
+  border-radius: .48rem;
+  outline: 0;
+  background: rgba(4, 13, 23, .7);
+  color: #a9c0d2;
+  font: inherit;
+  font-size: .62rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.classroom-experience__share-actions a,
+.classroom-experience__share-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .34rem;
+  border: 1px solid rgba(102, 145, 177, .34);
+  background: rgba(15, 38, 56, .9);
+  color: #dcecf7;
+}
+.classroom-experience__share-actions button[data-used="true"] {
+  border-color: rgba(65, 227, 189, .44);
+  background: rgba(24, 102, 84, .58);
+  color: #bdffef;
+}
+
+/* The teacher needs the class where their eyes already are: beside the main
+   stage. The old learner grid spanned both columns under the stage, leaving a
+   tall empty right column in the exact place a participant strip belongs. */
+.classroom-experience__lecture {
+  grid-template-columns: minmax(0, 1fr) clamp(250px, 22vw, 320px);
+  align-items: stretch;
+}
+.classroom-experience__stage { min-width: 0; }
+.classroom-experience__learner-rail {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  max-height: 34rem;
+  border: 1px solid rgba(82, 126, 160, .34);
+  border-radius: 16px;
+  background: linear-gradient(155deg, #102337, #09131f);
+  box-shadow: 0 16px 38px rgba(0, 6, 14, .22), inset 0 1px rgba(255, 255, 255, .025);
+  overflow: hidden;
+}
+.classroom-experience__learner-rail > header {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  padding: .82rem .9rem;
+  border-bottom: 1px solid rgba(91, 133, 163, .24);
+}
+.classroom-experience__learner-rail > header > div { display: grid; gap: .12rem; flex: 1; min-width: 0; }
+.classroom-experience__learner-rail > header span {
+  color: #62dbc1;
+  font-size: .52rem;
+  font-weight: 900;
+  letter-spacing: .11em;
+}
+.classroom-experience__learner-rail > header strong { font-size: .78rem; }
+.classroom-experience__learner-rail > header b {
+  padding: .28rem .5rem;
+  border: 1px solid rgba(105, 166, 255, .3);
+  border-radius: 999px;
+  background: rgba(105, 166, 255, .09);
+  color: #b7d2ff;
+  font-size: .62rem;
+}
+.classroom-experience__breakout-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+  padding: .55rem .65rem;
+  border-bottom: 1px solid rgba(91, 133, 163, .2);
+  background: linear-gradient(90deg, rgba(22, 67, 78, .34), rgba(8, 23, 38, .6));
+}
+.classroom-experience__breakout-nav button {
+  display: inline-flex;
+  align-items: center;
+  gap: .32rem;
+  padding: .34rem .5rem;
+  border: 1px solid rgba(105, 166, 255, .28);
+  border-radius: 999px;
+  background: rgba(6, 18, 31, .66);
+  color: #9fb6c8;
+  font: inherit;
+  font-size: .56rem;
+  font-weight: 820;
+  cursor: pointer;
+  transition: transform .15s ease, border-color .15s ease, background .15s ease, color .15s ease;
+}
+.classroom-experience__breakout-nav button:hover { transform: translateY(-1px); border-color: rgba(65, 227, 189, .65); }
+.classroom-experience__breakout-nav button.is-current {
+  border-color: rgba(65, 227, 189, .68);
+  background: rgba(21, 100, 82, .62);
+  color: #d8fff5;
+}
+.classroom-experience__breakout-nav button small {
+  display: grid;
+  min-width: 1.15rem;
+  height: 1.15rem;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .09);
+  color: inherit;
+  font-size: .48rem;
+}
+.classroom-experience__breakout-nav > span {
+  align-self: center;
+  color: #90a9bb;
+  font-size: .56rem;
+}
+.classroom-experience__class-media {
+  grid-column: auto;
+  flex: 1 1 auto;
+  min-height: 9rem;
+  padding: .65rem;
+  border: 0;
+  border-radius: 0;
+  background: rgba(4, 13, 23, .38);
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.classroom-experience__class-grid {
+  --capsule-grid-columns: 1;
+  height: auto;
+  min-height: 100%;
+  align-content: start;
+  place-content: start stretch;
+}
+.classroom-experience__class-grid .capsule-media-grid__card { max-width: none; }
+.classroom-experience__lecture.is-presenting .classroom-experience__teacher {
+  aspect-ratio: auto;
+  height: clamp(22rem, min(46vw, 62vh), 38rem);
+  min-height: 0;
+  padding: .65rem;
+  align-items: stretch;
+  background: #050c14;
+}
+.classroom-experience__teacher > .classroom-media-projection video {
+  object-fit: cover;
+}
+.classroom-experience__lecture.is-presenting .classroom-experience__presentation {
+  height: 100%;
+  min-height: 0;
+}
+.classroom-experience__self-preview {
+  display: grid;
+  gap: .38rem;
+  margin-bottom: .6rem;
+  padding-bottom: .6rem;
+  border-bottom: 1px solid rgba(91, 133, 163, .24);
+}
+.classroom-experience__self-preview > span {
+  color: #8be8d1;
+  font-size: .5rem;
+  font-weight: 900;
+  letter-spacing: .09em;
+}
+.classroom-experience__self-preview .capsule-media-grid {
+  --capsule-grid-columns: 1;
+  height: auto;
+  min-height: 0;
+  padding: 0;
+}
+.classroom-experience__self-preview .capsule-media-grid__card { max-width: none; }
+.classroom-experience__rail-empty {
+  display: grid;
+  flex: 1 1 auto;
+  min-height: 11rem;
+  margin: 0;
+  padding: 1rem;
+  place-items: center;
+  color: #7892a5;
+  font-size: .65rem;
+  line-height: 1.5;
+  text-align: center;
+}
+.classroom-experience__learner-rail .classroom-experience__roster {
+  flex: 0 0 auto;
+  max-height: 11rem;
+  padding: .65rem .8rem;
+  border: 0;
+  border-top: 1px solid rgba(91, 133, 163, .22);
+  border-radius: 0;
+  background: rgba(8, 22, 35, .82);
+  box-shadow: none;
+  overflow-y: auto;
+}
+.classroom-experience__learner-rail .classroom-experience__roster header { margin-bottom: .25rem; padding-bottom: .4rem; }
+.classroom-experience__learner-rail .classroom-experience__roster article { padding-block: .35rem; }
+
+@media (max-width: 1240px) {
+  .classroom-experience__lecture { grid-template-columns: minmax(0, 1fr) minmax(230px, 285px); }
+  .classroom-experience__learner-rail .classroom-experience__roster { display: block; }
+  .classroom-experience__class-grid { --capsule-grid-columns: 1; }
+}
+
+@media (max-width: 900px) {
+  .classroom-experience__lecture { grid-template-columns: 1fr; }
+  .classroom-experience__learner-rail { max-height: none; }
+  .classroom-experience__class-media { max-height: 30rem; }
+  .classroom-experience__class-grid { --capsule-grid-columns: 2; }
+  .classroom-experience__learner-rail .classroom-experience__roster {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-height: none;
+  }
+  .classroom-experience__learner-rail .classroom-experience__roster header,
+  .classroom-experience__learner-rail .classroom-experience__roster-empty { grid-column: 1 / -1; }
+}
+
+@media (max-width: 600px) {
+  .classroom-experience__share-ready { grid-template-columns: auto minmax(0, 1fr); }
+  .classroom-experience__share-actions { grid-column: 1 / -1; justify-content: stretch; }
+  .classroom-experience__share-actions > * { flex: 1 1 8rem; }
+  .classroom-experience__class-grid { --capsule-grid-columns: 1; }
+  .classroom-experience__learner-rail .classroom-experience__roster { grid-template-columns: 1fr; }
+  .classroom-experience__learner-rail .classroom-experience__roster header,
+  .classroom-experience__learner-rail .classroom-experience__roster-empty { grid-column: auto; }
+}
+
+/* ── Decision block and live-class card, second readability pass ────────────
+ *
+ * The integration panel got its own rebuild (ClassroomIntegrationSwitch.css).
+ * These are the two things around it that were still pitched a size too small
+ * and a shade too flat to sit next to it: the section that introduces it, and
+ * the card underneath that actually starts the class.
+ *
+ * The section heading was .95–1.05rem — smaller than the panel title it
+ * introduces, which inverted the hierarchy. The live-class card carried the
+ * page's single most important control on a label set at .67rem.
+ */
+
+.classroom-experience__approaches {
+  margin: clamp(20px, 3vw, 34px) clamp(14px, 2vw, 24px) 0;
+  padding-top: clamp(20px, 2.6vw, 30px);
+  border-top: 1px solid rgba(126, 168, 204, .2);
+}
+
+.classroom-experience__approaches h3 {
+  margin: 0 0 .45rem;
+  color: #f3fafe;
+  font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -.025em;
+}
+
+.classroom-experience__approaches > p {
+  margin: 0 0 clamp(14px, 2vw, 20px);
+  max-width: 74ch;
+  color: #b6cadb;
+  font-size: .95rem;
+  line-height: 1.65;
+  opacity: 1;
+}
+
+.classroom-experience__approaches > .classroom-switch { margin: 0 0 clamp(14px, 2vw, 18px); }
+
+/* Sibling offer, not a step in the flow — so it reads as an aside: blue rather
+   than the panel's mint, and no lit top edge to compete with the panel above. */
+.classroom-experience__meeting-callout {
+  gap: clamp(14px, 2vw, 24px);
+  margin-top: 0;
+  padding: clamp(15px, 2vw, 20px) clamp(16px, 2vw, 22px);
+  border: 1px solid rgba(105, 166, 255, .32);
+  border-radius: 1rem;
+  background:
+    radial-gradient(circle at 2% 0, rgba(105, 166, 255, .16), transparent 46%),
+    linear-gradient(120deg, rgba(19, 42, 68, .86), rgba(12, 24, 41, .8));
+  box-shadow: inset 0 1px rgba(255, 255, 255, .04);
+}
+
+.classroom-experience__meeting-callout strong {
+  color: #f3fafe;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.classroom-experience__meeting-callout div > span {
+  margin-top: .4rem;
+  max-width: 82ch;
+  color: #b6cadb;
+  font-size: .875rem;
+  line-height: 1.6;
+}
+
+.classroom-experience__meeting-callout > a {
+  gap: .5rem;
+  padding: .7rem 1.1rem;
+  border: 1px solid rgba(125, 180, 255, .55);
+  border-radius: .7rem;
+  background: rgba(105, 166, 255, .14);
+  color: #d8ebff;
+  font-size: .875rem;
+  font-weight: 700;
+  letter-spacing: -.005em;
+  transition: border-color .16s ease, background-color .16s ease, color .16s ease;
+}
+
+.classroom-experience__meeting-callout > a:hover,
+.classroom-experience__meeting-callout > a:focus-visible {
+  border-color: #7db4ff;
+  background: rgba(105, 166, 255, .26);
+  color: #fff;
+}
+
+/* ── The card that starts the class ──────────────────────────────────────── */
+
+.classroom-experience__live-room {
+  margin: clamp(14px, 2vw, 20px) clamp(14px, 2vw, 24px);
+  padding: clamp(16px, 2vw, 22px);
+  border-color: rgba(126, 168, 204, .38);
+  border-radius: 1.25rem;
+  background:
+    radial-gradient(circle at 96% -8%, rgba(65, 227, 189, .15), transparent 40%),
+    linear-gradient(158deg, rgba(17, 39, 58, .97), rgba(9, 21, 34, .97));
+  box-shadow: 0 20px 44px rgba(2, 8, 16, .38), inset 0 1px rgba(255, 255, 255, .05);
+}
+
+.classroom-experience__live-room > div:first-child > strong {
+  color: #f3fafe;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -.015em;
+}
+
+.classroom-experience__live-room > div:first-child > p {
+  margin: .35rem 0 0;
+  color: #b6cadb;
+  font-size: .875rem;
+  line-height: 1.55;
+}
+
+.classroom-experience__live-room > p {
+  padding-top: .85rem;
+  border-top: 1px solid rgba(126, 168, 204, .2);
+  color: #b6cadb;
+  font-size: .85rem;
+  line-height: 1.6;
+}
+
+.classroom-experience__lifecycle {
+  padding: .75rem 1.15rem;
+  border-radius: .8rem;
+  font-size: .9rem;
+  font-weight: 700;
+  letter-spacing: -.005em;
+}
+
+/* Name fields and the invite button were set two steps below the body copy
+   around them; a form control should never be the smallest text in its card. */
+.classroom-experience__invite-name span,
+.classroom-experience__device > span {
+  color: #a2b8ca;
+  font-size: .72rem;
+  letter-spacing: .1em;
+}
+
+.classroom-experience__invite-name input,
+.classroom-experience__device select {
+  min-height: 2.55rem;
+  padding: .45rem .7rem;
+  border-color: rgba(126, 168, 204, .38);
+  border-radius: .6rem;
+  font-size: .875rem;
+}
+
+.classroom-experience__invite-name input::placeholder { color: #7d94a7; }
+
+.classroom-experience__invite-name input:focus-visible,
+.classroom-experience__device select:focus-visible {
+  outline: 2px solid rgba(85, 231, 196, .8);
+  outline-offset: 1px;
+  border-color: transparent;
+}
+
+.classroom-experience__invite-name > small { max-width: 22rem; font-size: .74rem; }
+
+.classroom-experience__invite > button {
+  min-height: 2.55rem;
+  padding: .5rem 1.05rem !important;
+  border-radius: .6rem !important;
+  font-size: .85rem !important;
+  font-weight: 700;
+}
+
+/* The status line is the answer to "did that work?", so it stops sharing the
+   card's own fill and states its state in colour as well as words. */
+.classroom-experience__invite-status {
+  gap: .3rem;
+  padding: .85rem 1rem;
+  border-left: 3px solid rgba(85, 231, 196, .65);
+  border-radius: .45rem .75rem .75rem .45rem;
+  background: linear-gradient(100deg, rgba(65, 227, 189, .12), rgba(5, 13, 23, .45) 60%);
+  color: #b8d3cf;
+  font-size: .85rem;
+}
+
+.classroom-experience__invite-status strong { font-size: .92rem; font-weight: 700; }
+
+.classroom-experience__invite-status[data-state='pending'] {
+  border-left-color: rgba(255, 196, 107, .7);
+  background: linear-gradient(100deg, rgba(255, 196, 107, .1), rgba(5, 13, 23, .45) 60%);
+  color: #e6d5bd;
+}
+
+.classroom-experience__invite-status[data-state='pending'] strong { color: #ffd79a; }
+
+.classroom-experience__invite-status[data-state='error'] {
+  border-left-color: rgba(251, 146, 123, .8);
+  background: linear-gradient(100deg, rgba(180, 74, 48, .22), rgba(5, 13, 23, .45) 60%);
+}
+
+@media (max-width: 600px) {
+  .classroom-experience__approaches { margin-inline: 12px; }
+  .classroom-experience__live-room { margin-inline: 12px; border-radius: 1rem; }
+}
+
+/* `.classroom-experience__live-room span` pins every span in this card to
+   .59rem and outranks a single class, so the status sentence — the one that
+   says whether the learner link is ready — stayed at 9px while its own heading
+   grew. Matched the selector's weight rather than reaching for !important. */
+.classroom-experience__live-room .classroom-experience__invite-status span {
+  margin-top: .1rem;
+  color: inherit;
+  font-size: .84rem;
+  line-height: 1.55;
+}
+
+.classroom-experience__live-room .classroom-experience__invite-name > small { font-size: .74rem; }
+
+/* The invite row is a flex line inside a grid cell; without this the status
+   block's 100% basis is measured against the row rather than the card. */
+.classroom-experience__invite { min-width: 0; }
+.classroom-experience__invite-status { min-width: 0; box-sizing: border-box; }
+
+/* ══ Second pass: the parts of the room around the decision panel ══════════
+ *
+ * The chooser was rebuilt first because it is what a visitor reads before
+ * anything happens. These are the three things that still undercut it: the
+ * band above it opened on an empty column, the state strip under it was set
+ * at 9.6px, and the three mode headers below it each spoke a different
+ * language from the tab that produced them.
+ */
+
+/* ── The reassurance band ─────────────────────────────────────────────────
+ * The shell hides this hero's title block (the page already carries the H1),
+ * which leaves a lone aside sitting in column one of a two-column grid with a
+ * 280px hole beside it — see ShowcaseControls.css, where the column count is
+ * corrected. What is left here is making the aside read as a band rather than
+ * a stranded box: the promise is the loudest thing on it, and the three parts
+ * sit on one line where there is room for them.
+ */
+.classroom-experience__hero {
+  padding-inline: clamp(16px, 2vw, 24px);
+}
+
+.classroom-experience__hero > aside {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: .25rem 1.1rem;
+  align-items: center;
+  padding: clamp(13px, 1.6vw, 17px) clamp(15px, 1.8vw, 20px);
+  border-color: rgba(85, 231, 196, .3);
+  border-radius: 1rem;
+  background:
+    radial-gradient(circle at 0 0, rgba(65, 227, 189, .13), transparent 40%),
+    linear-gradient(120deg, rgba(11, 30, 42, .95), rgba(8, 19, 31, .9));
+}
+
+.classroom-experience__hero aside strong {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .3rem .65rem;
+  border: 1px solid rgba(85, 231, 196, .38);
+  border-radius: 999px;
+  background: rgba(65, 227, 189, .1);
+  color: #9df3dc;
+  font-size: .68rem;
+  font-weight: 800;
+  letter-spacing: .1em;
+  white-space: nowrap;
+}
+
+.classroom-experience__hero aside strong::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #55e7c4;
+  box-shadow: 0 0 8px rgba(85, 231, 196, .8);
+}
+
+.classroom-experience__hero aside span {
+  margin: 0;
+  color: #f3fafe;
+  font-size: .95rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.classroom-experience__hero aside small {
+  grid-column: 2;
+  color: #93aabd;
+  font-size: .8rem;
+  line-height: 1.5;
+}
+
+/* ── The state strip ──────────────────────────────────────────────────────
+ * Five facts about the live room — running or not, how many learners, room
+ * size, board, groups — set at .6rem in #96acbd, which is 9.6px of low
+ * contrast for the only always-visible answer to "is anything happening?".
+ * Each fact becomes a chip so the label and its value stop running together,
+ * and the running state carries colour rather than just different words.
+ */
+.classroom-experience__statusbar {
+  flex-wrap: wrap;
+  gap: .45rem;
+  padding: .7rem clamp(16px, 2vw, 24px);
+  border-bottom-color: rgba(126, 168, 204, .2);
+  background: rgba(7, 17, 28, .72);
+  font-size: .74rem;
+  letter-spacing: .04em;
+}
+
+.classroom-experience__statusbar > span,
+.classroom-experience__statusbar > b {
+  display: inline-flex;
+  gap: .4rem;
+  align-items: center;
+  padding: .3rem .6rem;
+  border: 1px solid rgba(126, 168, 204, .26);
+  border-radius: 999px;
+  background: rgba(5, 13, 23, .55);
+  color: #a2b8ca;
+  font-size: .72rem;
+  font-weight: 600;
+}
+
+.classroom-experience__statusbar > span:first-child {
+  border-color: rgba(85, 231, 196, .45);
+  background: rgba(65, 227, 189, .1);
+  color: #9df3dc;
+  font-weight: 800;
+  letter-spacing: .1em;
+}
+
+.classroom-experience__statusbar > b {
+  margin-right: auto;
+  color: #f3fafe;
+  font-weight: 700;
+}
+
+.classroom-experience__statusbar strong { color: #f3fafe; font-weight: 700; }
+
+.classroom-experience__statusbar i {
+  width: 7px;
+  height: 7px;
+  margin: 0;
+  border-radius: 50%;
+  background: #55e7c4;
+  box-shadow: 0 0 9px rgba(85, 231, 196, .85);
+}
+
+/* A class that is actually running must not look the same as one that has
+   never been started. The live-room card carries the state on a data
+   attribute and sits directly before this strip, so the strip can read it
+   without any new state in the component. */
+.classroom-experience__live-room[data-media-state="not-started"] ~ .classroom-experience__statusbar i {
+  background: #6d8598;
+  box-shadow: none;
+}
+
+.classroom-experience__live-room[data-media-state="not-started"] ~ .classroom-experience__statusbar > span:first-child {
+  border-color: rgba(126, 168, 204, .3);
+  background: rgba(5, 13, 23, .55);
+  color: #a2b8ca;
+}
+
+/* ── The three mode headers, as one system ────────────────────────────────
+ * Whichever tab was picked, the band under the class is where the choice pays
+ * off — so all three now name the tab that produced them and carry the same
+ * counter. "0 MediaSFU components on screen" against "5" against "every
+ * window" is one scale a reader can place themselves on; three unrelated
+ * captions were not.
+ */
+.classroom-experience .headless-studio__intro,
+.classroom-experience .bridge-panels__intro,
+.classroom-experience__returned-head {
+  padding: .9rem 1.1rem;
+  border-color: rgba(126, 168, 204, .3);
+  border-radius: 1rem;
+  background:
+    radial-gradient(circle at 100% 0, rgba(65, 227, 189, .1), transparent 46%),
+    linear-gradient(150deg, rgba(17, 39, 58, .95), rgba(9, 21, 34, .95));
+  box-shadow: inset 0 1px rgba(255, 255, 255, .04);
+}
+
+.classroom-experience .bridge-panels__intro {
+  background:
+    radial-gradient(circle at 100% 0, rgba(105, 166, 255, .12), transparent 46%),
+    linear-gradient(150deg, rgba(17, 39, 58, .95), rgba(9, 21, 34, .95));
+}
+
+.classroom-experience .headless-studio__intro p,
+.classroom-experience .bridge-panels__intro p,
+.classroom-experience__returned-shell > header p {
+  margin-bottom: .3rem;
+  font-size: .7rem;
+  font-weight: 800;
+  letter-spacing: .14em;
+}
+
+.classroom-experience .headless-studio__intro h3,
+.classroom-experience .bridge-panels__intro h3,
+.classroom-experience__returned-shell > header h3 {
+  font-size: clamp(1.02rem, 1.5vw, 1.2rem);
+  font-weight: 700;
+  letter-spacing: -.015em;
+}
+
+.classroom-experience__returned-shell > header span { font-size: .85rem; max-width: 78ch; }
+
+/* The counter. Same chip on all three, with the number pulled out so the
+   scale is legible at a glance. */
+.classroom-experience .headless-studio__intro > span,
+.classroom-experience .bridge-panels__intro > span,
+.classroom-experience__returned-shell > header > strong {
+  display: inline-flex;
+  flex: 0 0 auto;
+  gap: .4rem;
+  align-items: baseline;
+  padding: .38rem .75rem;
+  border-radius: 999px;
+  font-size: .76rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+.classroom-experience .headless-studio__intro > span b,
+.classroom-experience .bridge-panels__intro > span b {
+  font-size: 1rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.classroom-experience .headless-studio__intro > span {
+  border-color: rgba(85, 231, 196, .45);
+  background: rgba(65, 227, 189, .11);
+  color: #9df3dc;
+}
+
+.classroom-experience .bridge-panels__intro > span {
+  border-color: rgba(125, 180, 255, .45);
+  background: rgba(105, 166, 255, .12);
+  color: #cfe3ff;
+}
+
+@media (max-width: 760px) {
+  .classroom-experience__hero > aside { grid-template-columns: 1fr; }
+  .classroom-experience__hero aside strong { justify-self: start; }
+  .classroom-experience__hero aside small { grid-column: 1; }
+  .classroom-experience__statusbar > b { margin-right: 0; }
+}

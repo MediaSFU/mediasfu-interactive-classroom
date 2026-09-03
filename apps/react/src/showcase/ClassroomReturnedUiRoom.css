@@ -1,0 +1,414 @@
+/* Angle 2 — the SDK owns the layout; these are the pieces it draws with.
+ *
+ * Note what is *not* here: no overrides, no `!important`, no reaching into SDK
+ * class names. Every selector below targets a component this page wrote, which
+ * the SDK mounts in place of its own. That is the whole point of `uiOverrides`
+ * — you are not fighting the layout, you are supplying its parts.
+ */
+
+/* The SDK renders LoadingModal and the alert as siblings of the container, not
+   inside it, so an absolutely-positioned override resolves against whatever
+   ancestor happens to be positioned — which was the page, dimmed end to end.
+   Positioning the wrapper is what keeps them inside the room. */
+.returned-ui-room {
+  position: relative;
+  display: grid;
+  gap: .75rem;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+/* The box must agree with `ROOM_HEIGHT_FRACTION` in the component: MediaSFU
+   sizes its grid from the window, so if the frame and that fraction disagree
+   the layout either overflows the box or leaves dead space inside it. */
+.returned-ui-frame {
+  position: relative;
+  /* A grid item defaults to `min-width: auto`, so content wider than the track
+     stretches the item instead of being contained by it. The SDK sizes its
+     layout from the window, so before the measured fractions settle its content
+     is wider than this column — and without this the frame grew to 1680px
+     inside a 1541px page, pushing its own control bar off the left edge. */
+  min-width: 0;
+  height: clamp(26rem, 74vh, 48rem);
+  min-height: 26rem;
+  max-height: 48rem;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  /* MediaSFU measures this element and gives its MainContainer the same
+     border-box height. Padding here therefore sits outside the measured room
+     and clips the bottom control strip. Keep the frame decorative and let the
+     SDK consume the complete measured box. */
+  padding: 0;
+  border: 1px solid rgba(92, 139, 174, .36);
+  border-radius: 1rem;
+  background:
+    radial-gradient(circle at 90% 4%, rgba(105, 166, 255, .12), transparent 34%),
+    linear-gradient(150deg, #0f2438, #08131f);
+  box-shadow: inset 0 1px rgba(255, 255, 255, .03), 0 18px 42px rgba(0, 6, 14, .26);
+  overflow: hidden;
+}
+
+/* The SDK container remains responsible for dimensions. These constraints
+   make its measured box the only horizontal truth and stop inline widths from
+   widening the embedded room after a resize. */
+.returned-ui-frame__sdk {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box;
+}
+.returned-ui-frame__sdk > * { min-width: 0; max-width: 100%; }
+
+/* MediaSFU ReactJS 4.2.4 renders the whiteboard root as
+   `#witehboard-interface`, while its bundled CSS targets the correctly-spelled
+   `#whiteboard-interface`. The missed selector leaves remote SVG thumbnails at
+   their intrinsic (very large) size; opening Shapes then expands the dropdown
+   and creates a second scrolling surface around the fixed 1280x720 canvas.
+   Keep both spellings until the SDK contract is corrected upstream. */
+.returned-ui-frame :is(#whiteboard-interface, #witehboard-interface) {
+  min-width: 0;
+  max-width: 100%;
+  max-height: 100%;
+  overflow: hidden;
+}
+
+.returned-ui-frame :is(#whiteboard-interface, #witehboard-interface) #whiteboardContent {
+  min-width: 0;
+  max-width: 100%;
+  max-height: 100%;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+
+.returned-ui-frame :is(#whiteboard-interface, #witehboard-interface) #whiteboardContent .shape-icon {
+  display: block;
+  width: 1.25rem !important;
+  height: 1.25rem !important;
+  max-width: 1.25rem;
+  max-height: 1.25rem;
+  object-fit: contain;
+}
+
+.returned-ui-frame :is(#whiteboard-interface, #witehboard-interface) #whiteboardContent .dropdown-menu {
+  max-height: min(22rem, calc(100% - 3rem));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* --- our cards, rendered by the SDK's grid ----------------------------- */
+
+.returned-ui-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  border: 1px solid rgba(148, 163, 184, .26);
+  border-radius: .9rem;
+  background: radial-gradient(circle at 50% 26%, rgba(125, 211, 252, .12), transparent 62%), #0b1220;
+  overflow: hidden;
+  box-shadow: 0 10px 24px rgba(0, 5, 12, .24);
+}
+
+.returned-ui-card video {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  background: #060d16;
+}
+
+/* The mini-grid is the participant's confidence monitor. Their own camera is
+   shown edge to edge without `cover` cropping, so they can check their full
+   framing before speaking or sharing. Remote teaching cards keep the more
+   cinematic cover crop. */
+.returned-ui-card.is-self video { object-fit: contain; }
+
+.returned-ui-card__identity {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  min-height: 4.5rem;
+}
+
+.returned-ui-card__identity i {
+  display: grid;
+  width: 2.9rem;
+  height: 2.9rem;
+  place-items: center;
+  border-radius: 1rem;
+  background: linear-gradient(145deg, #51e0bd, #6b9efc);
+  color: #081416;
+  font-size: 1.05rem;
+  font-style: normal;
+  font-weight: 900;
+}
+
+.returned-ui-card > footer {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .48rem .6rem;
+  background: rgba(5, 12, 20, .82);
+}
+
+.returned-ui-card > footer strong {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: #eef8ff;
+  font-size: .7rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Every card states mic and camera. A card that shows neither reads as broken. */
+.returned-ui-card__state {
+  display: inline-flex;
+  gap: .3rem;
+  align-items: center;
+  flex: 0 0 auto;
+  padding: .12rem .35rem;
+  border: 1px solid rgba(167, 240, 226, .24);
+  border-radius: 999px;
+  color: #d7f8ef;
+}
+
+.returned-ui-card.is-mini {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  align-self: stretch;
+  gap: .5rem;
+  width: 100%;
+  height: 100%;
+  min-height: 3.35rem;
+  max-height: none;
+  padding: .48rem .58rem;
+  border-radius: .72rem;
+}
+
+.returned-ui-card.is-mini i {
+  display: grid;
+  width: 1.5rem;
+  height: 1.5rem;
+  place-items: center;
+  border-radius: .5rem;
+  background: linear-gradient(145deg, #51e0bd, #6b9efc);
+  color: #081416;
+  font-size: .6rem;
+  font-style: normal;
+  font-weight: 900;
+}
+
+.returned-ui-card__mini-copy { display: grid; gap: .1rem; min-width: 0; }
+.returned-ui-card.is-mini strong {
+  overflow: hidden;
+  color: #eef8ff;
+  font-size: .66rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The SDK gives a no-media participant a full mini-grid cell. The replacement
+   card must honour that cell instead of shrinking to a one-line badge at its
+   top and leaving the rest looking like an unrendered participant. */
+.returned-ui-card.is-mini > i { align-self: center; }
+.returned-ui-card.is-mini .returned-ui-card__mini-copy,
+.returned-ui-card.is-mini .returned-ui-card__state { align-self: center; }
+.returned-ui-card.is-mini small { color: #8da7b9; font-size: .55rem; line-height: 1.25; }
+
+/* --- our control bar --------------------------------------------------- */
+
+.returned-ui-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+  justify-content: center;
+  box-sizing: border-box;
+  /* The SDK owns a compact SubAspect height. Vertical padding must fit inside
+     that boundary; a roomy .55rem inset made 2.25rem buttons overflow it. */
+  align-items: center;
+  padding: .1rem .45rem;
+  max-width: 100%;
+  overflow-x: auto;
+  /* Once one axis scrolls, CSS computes the other `visible` axis as `auto`.
+     The SDK's fixed toolbar box can miss our padded buttons by a pixel or two,
+     which produced a useless vertical scrollbar beside Rooms. Rows already
+     wrap and the containing frame clips them, so vertical scrolling here is
+     never a real navigation path. */
+  overflow-y: hidden;
+  scrollbar-width: thin;
+}
+
+.returned-ui-controls button {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  min-height: 2rem;
+  padding: .25rem .65rem;
+  border: 1px solid rgba(148, 163, 184, .34);
+  border-radius: .5rem;
+  background: rgba(19, 40, 59, .9);
+  color: #dcebf5;
+  font: inherit;
+  font-size: .69rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.returned-ui-controls button:hover:not(:disabled) { border-color: #5ee3c5; background: #163c43; }
+
+.returned-ui-controls button.is-active {
+  border-color: rgba(65, 227, 189, .7);
+  background: linear-gradient(135deg, #17614f, #19405a);
+  color: #caffef;
+}
+
+.returned-ui-controls button:disabled {
+  border-color: rgba(148, 163, 184, .2);
+  background: #101e2d;
+  color: #64798b;
+  cursor: not-allowed;
+}
+
+.returned-ui-controls svg { flex: 0 0 auto; }
+.returned-ui-controls__custom { display: inline-flex; align-items: center; min-width: 0; }
+
+/* --- our loading and alert --------------------------------------------- */
+
+.returned-ui-loading {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: .5rem;
+  background: rgba(6, 13, 22, .86);
+  color: #cbe9f6;
+  font-size: .68rem;
+}
+
+.returned-ui-loading i {
+  width: 1.4rem;
+  height: 1.4rem;
+  border: 2px solid rgba(65, 227, 189, .25);
+  border-top-color: #41e3bd;
+  border-radius: 50%;
+  animation: returned-ui-spin .8s linear infinite;
+}
+
+@keyframes returned-ui-spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .returned-ui-loading i { animation-duration: 3s; }
+}
+
+.returned-ui-alert {
+  position: absolute;
+  top: .6rem;
+  left: 50%;
+  z-index: 5;
+  max-width: min(90%, 28rem);
+  padding: .45rem .7rem;
+  border: 1px solid rgba(148, 163, 184, .34);
+  border-radius: .5rem;
+  background: rgba(11, 20, 32, .95);
+  color: #dcebf5;
+  font-size: .64rem;
+  line-height: 1.45;
+  transform: translateX(-50%);
+}
+
+.returned-ui-alert.is-danger { border-color: rgba(248, 113, 113, .5); color: #fca5a5; }
+.returned-ui-alert.is-success { border-color: rgba(65, 227, 189, .5); color: #9df0dc; }
+.returned-ui-alert.is-warning { border-color: rgba(251, 191, 36, .5); color: #fcd34d; }
+
+.returned-ui-room__safe-recording {
+  position: absolute;
+  inset: .75rem;
+  z-index: 14;
+  max-width: 46rem;
+  max-height: calc(100% - 1.5rem);
+  margin: auto;
+  overflow: auto;
+  border: 1px solid rgba(65, 227, 189, .38);
+  border-radius: .9rem;
+  background: #0b1420;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, .46);
+}
+
+.returned-ui-room__breakout-return {
+  display: grid;
+  gap: .35rem;
+  padding: .65rem .75rem .75rem;
+  border-top: 1px solid rgba(148, 163, 184, .2);
+  background: rgba(7, 16, 27, .96);
+}
+
+.returned-ui-room__breakout-return button {
+  min-height: 2.35rem;
+  border: 1px solid rgba(65, 227, 189, .42);
+  border-radius: .55rem;
+  background: rgba(65, 227, 189, .13);
+  color: #b8f7e7;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.returned-ui-room__breakout-return button:focus-visible { outline: 2px solid #6be9ff; outline-offset: 2px; }
+.returned-ui-room__breakout-return button:disabled { opacity: .62; cursor: wait; }
+.returned-ui-room__breakout-return small { color: #8da8ba; font-size: .62rem; line-height: 1.4; }
+.returned-ui-room__breakout-return p { margin: 0; color: #fca5a5; font-size: .66rem; }
+
+/* The real PreJoinPage is mounted here purely to auto-join; it renders nothing
+   of its own in that mode, so this is what a reader looks at meanwhile. */
+.returned-ui-joining {
+  display: grid;
+  place-items: center;
+  gap: .5rem;
+  min-height: 12rem;
+  padding: 1.5rem;
+  border: 1px solid var(--cl-line, #263b52);
+  border-radius: .9rem;
+  background: linear-gradient(150deg, #0f2033, #0a121d);
+  color: #cbe9f6;
+  font-size: .7rem;
+}
+
+.returned-ui-joining i {
+  width: 1.4rem;
+  height: 1.4rem;
+  border: 2px solid rgba(65, 227, 189, .25);
+  border-top-color: #41e3bd;
+  border-radius: 50%;
+  animation: returned-ui-spin .8s linear infinite;
+}
+
+@media (max-width: 760px) {
+  .returned-ui-frame { height: min(68vh, 36rem); min-height: 20rem; padding: .4rem; border-radius: .8rem; }
+  .returned-ui-controls {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .35rem;
+    justify-content: stretch;
+    overflow-x: hidden;
+  }
+  .returned-ui-controls button { justify-content: center; min-width: 0; padding-inline: .45rem; }
+  .returned-ui-controls__custom { min-width: 0; overflow: hidden; }
+  .returned-ui-card__identity i { width: 2.5rem; height: 2.5rem; }
+}
+
+@media (max-width: 480px) {
+  .returned-ui-frame { height: min(72vh, 32rem); min-height: 18rem; }
+  .returned-ui-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .returned-ui-controls button span { min-width: 0; max-width: 6.5rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .returned-ui-card.is-mini { grid-template-columns: auto minmax(0, 1fr); }
+  .returned-ui-card.is-mini .returned-ui-card__state { display: none; }
+}

@@ -1,0 +1,146 @@
+export const REMOTE_PODCAST_SCENARIO_ID = 'remote-podcast-v1';
+export const WATCH_TOGETHER_SCENARIO_ID = 'watch-together-v1';
+
+export const remotePodcastScenario = {
+  schemaVersion: 1,
+  kind: 'mediasfu-guide-only-case-study',
+  id: REMOTE_PODCAST_SCENARIO_ID,
+  title: 'Remote Podcast Studio',
+  eyebrow: 'Remote production pattern - guide-only',
+  summary: 'A producer-led remote recording room with a guest green room, per-participant media intent, consent-aware recording boundaries, and a deliberate editor handoff.',
+  readiness: 'guide-only',
+  verification: 'local-contract',
+  execution: {
+    runnable: false, remote: false, mutation: false, promotionAllowed: false, adapterStatus: 'unbound',
+    blockers: ['No authorized room broker is connected.', 'No consent-aware recording or storage adapter is installed.', 'No browser, recording, export, or teardown evidence exists.'],
+  },
+  journey: [
+    { id: 'start', label: 'Start with', detail: 'a host, remote guests, a producer, and an editor who need a calm recording workflow' },
+    { id: 'primitives', label: 'Use MediaSFU primitives', detail: 'room lifecycle, participant presence, local media controls, screen sharing intent, and observed media state' },
+    { id: 'outcome', label: 'Get', detail: 'a recognizable podcast studio shell with green-room, live-session, evidence, and handoff boundaries' },
+    { id: 'refine', label: 'Refine with', detail: 'consent, isolated-track recording, storage, transcription, publishing, and post-production adapters' },
+  ],
+  primitiveMap: [
+    { start: 'Guest green room', primitive: 'room-join-v1 + participant presence', outcome: 'Guests can be represented before the recorded segment begins', refinement: 'Bind an application-owned admission and readiness policy.' },
+    { start: 'Host and producer controls', primitive: 'local-media + room lifecycle events', outcome: 'Mute, camera, screen, and end intent retain explicit owners', refinement: 'Bind producer cue and role policy through server authority.' },
+    { start: 'Recording session', primitive: 'observed media state', outcome: 'The UI can show recording prerequisites without claiming capture', refinement: 'Bind consent-aware isolated-track recording and durable storage.' },
+    { start: 'Editor handoff', primitive: 'room evidence projection', outcome: 'A bounded manifest can describe what an editor should receive', refinement: 'Bind transcription, asset export, and publishing adapters separately.' },
+  ],
+  roles: [
+    { id: 'host', title: 'Host', capability: 'Owns the conversation and explicit start or stop intent.', boundary: 'installed-sdk' },
+    { id: 'cohost', title: 'Co-host', capability: 'Shares on-air responsibility after application approval.', boundary: 'adapter-required' },
+    { id: 'guest', title: 'Guest', capability: 'Joins the green room and publishes only permitted media.', boundary: 'installed-sdk' },
+    { id: 'producer', title: 'Producer', capability: 'Observes readiness and coordinates cues without implicit room authority.', boundary: 'application' },
+    { id: 'editor', title: 'Editor', capability: 'Receives only an approved post-session manifest and assets.', boundary: 'adapter-required' },
+    { id: 'listener', title: 'Listener', capability: 'Represents an optional monitored audience path, not public distribution.', boundary: 'adapter-required' },
+  ],
+  topology: {
+    nodes: [
+      { id: 'green-room', label: 'Guest green room', state: 'presence and readiness intent' },
+      { id: 'stage', label: 'Podcast stage', state: 'MediaSFU room lifecycle' },
+      { id: 'program', label: 'Producer view', state: 'application-owned cue state' },
+      { id: 'audience', label: 'Monitor audience', state: 'unbound playback boundary' },
+      { id: 'adapters', label: 'Recording and editor adapters', state: 'unbound consent, storage, transcript, export' },
+    ],
+    links: [['green-room', 'stage'], ['stage', 'program'], ['stage', 'audience'], ['stage', 'adapters']],
+  },
+  controls: [
+    { id: 'guest-ready', label: 'Guest readiness', status: 'installed-sdk', detail: 'Projects observed participant and local-media readiness without auto-admitting anyone.', owner: 'host application' },
+    { id: 'producer-cue', label: 'Producer cue', status: 'adapter-required', detail: 'Requires an application cue channel and explicit role policy.', owner: 'producer adapter' },
+    { id: 'recording-consent', label: 'Recording consent', status: 'adapter-required', detail: 'Must be collected and persisted before any capture adapter starts.', owner: 'consent and recording adapter' },
+    { id: 'editor-handoff', label: 'Editor handoff', status: 'adapter-required', detail: 'Exports only an approved asset manifest after teardown evidence.', owner: 'storage and export adapter' },
+  ],
+  steps: [
+    { id: 'studio-boundary', title: 'Declare the studio boundary', actor: 'Producer application', action: 'Select the authorized room and recording policy before rendering operational controls.', result: 'The guide exposes no credentials, endpoint, room, or recording claim.', ownership: 'application', evidence: 'Reviewed session and consent policy', recovery: 'Stop before joining when no authorized adapter is available.' },
+    { id: 'green-room', title: 'Prepare guests in the green room', actor: 'Host and guests', action: 'Observe presence and local media readiness while keeping publishing intent explicit.', result: 'The studio can show who is ready without silently promoting or recording them.', ownership: 'installed-sdk', evidence: 'Observed join and local-media readiness', recovery: 'Keep the guest off-stage and clear stale local media intent.' },
+    { id: 'stage', title: 'Move into the recorded conversation', actor: 'Host application', action: 'Apply the approved role policy and confirm each participant consent boundary.', result: 'Stage state is represented; recording remains unavailable until its adapter proves consent.', ownership: 'application', evidence: 'Role decision and consent acknowledgement', recovery: 'Return the participant to green-room state without starting capture.' },
+    { id: 'capture', title: 'Request isolated recording', actor: 'Producer', action: 'Invoke a separately authorized recording adapter only after all prerequisites are satisfied.', result: 'Capture and storage remain adapter-owned and are never simulated by the guide.', ownership: 'adapter-required', evidence: 'Recording job identity and per-track manifest', recovery: 'Stop the recording job, retain failure evidence, and leave the room lifecycle intact.' },
+    { id: 'editor-handoff', title: 'Prepare the editor handoff', actor: 'Producer and editor', action: 'Create a bounded manifest for approved tracks, transcript state, and publishing readiness.', result: 'The editor receives no room credential or live-session authority.', ownership: 'adapter-required', evidence: 'Redacted asset and consent manifest', recovery: 'Revoke the manifest and retain the source assets under their storage policy.' },
+    { id: 'teardown', title: 'Close the studio with evidence', actor: 'Host and producer', action: 'End the room lifecycle, stop capture adapters, and verify ephemeral state is released.', result: 'A future accepted run can prove room end, recorder stop, asset closure, and no stale roles.', ownership: 'installed-sdk', evidence: 'Observed leave/end plus adapter cleanup records', recovery: 'Flag manual follow-up when any adapter cannot prove closure.' },
+  ],
+  evidence: [
+    { id: 'podcast-room', label: 'Room lifecycle', status: 'local-contract', source: 'Observed host and guest join, role, leave, and end events.' },
+    { id: 'podcast-consent', label: 'Recording consent', status: 'adapter-required', source: 'Consent adapter acknowledgement bound to the recording job.' },
+    { id: 'podcast-assets', label: 'Track and editor manifest', status: 'adapter-required', source: 'Recording and storage adapters report bounded asset identities and closure.' },
+    { id: 'podcast-residue', label: 'Teardown and residue', status: 'missing', source: 'A live harness must prove room, capture, and temporary handoff state are closed.' },
+  ],
+  teardown: ['Stop recording through its owning adapter before ending the room.', 'Observe participant leave or room end through the installed SDK lifecycle.', 'Revoke temporary editor manifests and verify recording jobs and ephemeral cue state are closed.', 'Retain only policy-approved assets and redacted evidence.'],
+  artifacts: [
+    { id: 'remote-podcast-react-reference-slot', platform: 'react', state: 'reference-only', language: 'tsx', label: 'React reference slot', preview: '// Reference only - no credentials, endpoint, recording, or storage adapter is included.' },
+    { id: 'remote-podcast-flutter-replication-slot', platform: 'flutter', state: 'reserved', language: 'dart', label: 'Flutter replication slot' },
+    { id: 'remote-podcast-react-native-replication-slot', platform: 'react-native', state: 'reserved', language: 'tsx', label: 'React Native replication slot' },
+  ],
+  replication: { contract: 'language-neutral-guide-recipe-v1', preserve: ['role ids', 'step ids', 'topology ids', 'consent boundaries', 'evidence ids', 'teardown contract'], adapters: ['admission and producer cues', 'recording and consent', 'storage and transcription', 'editor export and publishing'] },
+};
+
+export const watchTogetherScenario = {
+  schemaVersion: 1,
+  kind: 'mediasfu-guide-only-case-study',
+  id: WATCH_TOGETHER_SCENARIO_ID,
+  title: 'Watch Together',
+  eyebrow: 'Synchronized viewing pattern - guide-only',
+  summary: 'A host-led co-viewing room that separates MediaSFU conversation from application-owned playback, rights, synchronization, moderation, and content delivery.',
+  readiness: 'guide-only',
+  verification: 'local-contract',
+  execution: {
+    runnable: false, remote: false, mutation: false, promotionAllowed: false, adapterStatus: 'unbound',
+    blockers: ['No authorized room broker is connected.', 'No licensed playback or synchronization adapter is installed.', 'No browser drift, moderation, rights, or teardown evidence exists.'],
+  },
+  journey: [
+    { id: 'start', label: 'Start with', detail: 'a host, invited viewers, shared conversation, and licensed content playback owned by the application' },
+    { id: 'primitives', label: 'Use MediaSFU primitives', detail: 'room lifecycle, participant presence, local media controls, reactions intent, and observed state' },
+    { id: 'outcome', label: 'Get', detail: 'a clear watch-party shell with separate conversation, playback, sync, moderation, and recovery boundaries' },
+    { id: 'refine', label: 'Refine with', detail: 'licensed playback, synchronized timeline, moderation, captions, accessibility, and analytics adapters' },
+  ],
+  primitiveMap: [
+    { start: 'Watch-party room', primitive: 'room-create-v1 + room-join-v1', outcome: 'Host and viewers share one explicit conversation lifecycle', refinement: 'Bind an invite and admission policy.' },
+    { start: 'Shared playback intent', primitive: 'application state beside room events', outcome: 'Play, pause, and seek can be modeled without pretending MediaSFU delivers content', refinement: 'Bind a licensed playback and server-authoritative timeline adapter.' },
+    { start: 'Audience reactions', primitive: 'participant presence + application events', outcome: 'Reaction intent is visible without claiming delivery or persistence', refinement: 'Bind moderated reactions and chat with retention rules.' },
+    { start: 'Drift and recovery', primitive: 'observed lifecycle evidence', outcome: 'The UI can explain resync and rejoin boundaries', refinement: 'Bind clock, telemetry, captions, and accessibility adapters.' },
+  ],
+  roles: [
+    { id: 'host', title: 'Host', capability: 'Owns room lifecycle and requests playback changes through application authority.', boundary: 'installed-sdk' },
+    { id: 'cohost', title: 'Co-host', capability: 'Shares approved host responsibilities without receiving content authority implicitly.', boundary: 'adapter-required' },
+    { id: 'viewer', title: 'Viewer', capability: 'Joins conversation and observes the application-provided playback state.', boundary: 'installed-sdk' },
+    { id: 'guest', title: 'On-air guest', capability: 'Publishes permitted media after admission and role checks.', boundary: 'installed-sdk' },
+    { id: 'moderator', title: 'Moderator', capability: 'Applies separately authorized conversation and reaction policy.', boundary: 'adapter-required' },
+    { id: 'sync-operator', title: 'Sync operator', capability: 'Monitors timeline drift and recovery without room or content ownership.', boundary: 'adapter-required' },
+  ],
+  topology: {
+    nodes: [
+      { id: 'green-room', label: 'Guest lobby', state: 'presence and admission intent' },
+      { id: 'stage', label: 'Host conversation', state: 'MediaSFU room lifecycle' },
+      { id: 'live', label: 'Viewer room', state: 'participant presence and permitted media' },
+      { id: 'moderation', label: 'Moderation boundary', state: 'unbound policy adapter' },
+      { id: 'adapters', label: 'Playback and sync adapters', state: 'unbound content, rights, clock, captions' },
+    ],
+    links: [['green-room', 'stage'], ['stage', 'live'], ['live', 'moderation'], ['live', 'adapters']],
+  },
+  controls: [
+    { id: 'playback-intent', label: 'Play / pause / seek intent', status: 'adapter-required', detail: 'Requests a server-authoritative timeline; it never controls media content locally by implication.', owner: 'playback adapter' },
+    { id: 'host-media', label: 'Host and guest media', status: 'installed-sdk', detail: 'Projects local mute, camera, screen, and observed participant state.', owner: 'installed SDK' },
+    { id: 'resync', label: 'Resync viewer', status: 'adapter-required', detail: 'Requires bounded clock and playback telemetry with a recoverable drift policy.', owner: 'synchronization adapter' },
+    { id: 'moderation', label: 'Moderate reactions', status: 'adapter-required', detail: 'Requires authorized chat or reaction delivery, policy, and retention.', owner: 'moderation adapter' },
+  ],
+  steps: [
+    { id: 'rights-boundary', title: 'Declare content and rights boundaries', actor: 'Host application', action: 'Confirm the application may deliver the selected content and identify the playback authority.', result: 'The guide contains no media URL, content token, endpoint, or rights claim.', ownership: 'application', evidence: 'Reviewed content and session policy', recovery: 'Do not render playback controls when rights or authority are unavailable.' },
+    { id: 'room-join', title: 'Join the conversation room', actor: 'Host and viewers', action: 'Use the authorized room lifecycle for conversation and presence only.', result: 'MediaSFU conversation is explicit and remains separate from content playback.', ownership: 'installed-sdk', evidence: 'Observed joined and participant-presence events', recovery: 'Leave and clear local media intent instead of retrying with stale session data.' },
+    { id: 'playback-bind', title: 'Bind the shared timeline', actor: 'Host application', action: 'Request the initial licensed playback state from a server-authoritative adapter.', result: 'Playback remains unavailable when the adapter cannot prove authority and freshness.', ownership: 'adapter-required', evidence: 'Timeline version and playback policy decision', recovery: 'Keep conversation active while showing playback unavailable.' },
+    { id: 'synchronize', title: 'Synchronize without hiding drift', actor: 'Sync operator', action: 'Compare bounded viewer position telemetry against the authoritative timeline.', result: 'The UI can display healthy, drifting, or recovering states without inventing sync success.', ownership: 'adapter-required', evidence: 'Redacted drift and correction samples', recovery: 'Pause, request a fresh timeline, or offer explicit viewer resync according to policy.' },
+    { id: 'moderate', title: 'Moderate conversation and reactions', actor: 'Moderator', action: 'Apply a separately authorized moderation policy to chat and reactions.', result: 'No message, reaction, storage, or enforcement outcome is implied by the guide.', ownership: 'adapter-required', evidence: 'Moderation decision record', recovery: 'Disable the affected feature while leaving room media under its own lifecycle.' },
+    { id: 'teardown', title: 'End room and playback cleanly', actor: 'Host application', action: 'End or leave the room, stop playback sessions, and revoke temporary timeline authority.', result: 'A future accepted run can prove room end, playback closure, and no stale viewer state.', ownership: 'application', evidence: 'Observed room end plus playback and timeline cleanup', recovery: 'Flag manual follow-up when either authority cannot prove closure.' },
+  ],
+  evidence: [
+    { id: 'watch-room', label: 'Conversation lifecycle', status: 'local-contract', source: 'Observed host and viewer join, presence, leave, and end events.' },
+    { id: 'watch-timeline', label: 'Playback timeline', status: 'adapter-required', source: 'Playback adapter provides a bounded version and policy decision.' },
+    { id: 'watch-drift', label: 'Synchronization health', status: 'adapter-required', source: 'Clock and telemetry adapter reports redacted drift and recovery samples.' },
+    { id: 'watch-residue', label: 'Teardown and residue', status: 'missing', source: 'A live harness must prove room, playback, timeline, and reaction state are closed.' },
+  ],
+  teardown: ['Stop and revoke the application-owned playback session.', 'Observe participant leave or room end through the installed SDK lifecycle.', 'Clear temporary timeline, drift, reaction, caption, and moderation state through their owning adapters.', 'Retain only policy-approved analytics and redacted evidence.'],
+  artifacts: [
+    { id: 'watch-together-react-reference-slot', platform: 'react', state: 'reference-only', language: 'tsx', label: 'React reference slot', preview: '// Reference only - no credentials, content URL, playback, sync, or moderation adapter is included.' },
+    { id: 'watch-together-flutter-replication-slot', platform: 'flutter', state: 'reserved', language: 'dart', label: 'Flutter replication slot' },
+    { id: 'watch-together-react-native-replication-slot', platform: 'react-native', state: 'reserved', language: 'tsx', label: 'React Native replication slot' },
+  ],
+  replication: { contract: 'language-neutral-guide-recipe-v1', preserve: ['role ids', 'step ids', 'topology ids', 'rights boundaries', 'evidence ids', 'teardown contract'], adapters: ['admission and room authority', 'licensed playback and timeline', 'drift and captions', 'moderation and analytics'] },
+};

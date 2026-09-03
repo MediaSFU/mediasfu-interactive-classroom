@@ -1,0 +1,15 @@
+.classroom-board-picker { margin-top:.75rem; padding:1rem; border:1px solid rgba(77,231,201,.35); border-radius:16px; background:linear-gradient(145deg,rgba(12,38,49,.96),rgba(18,23,43,.98)); box-shadow:0 18px 45px rgba(0,0,0,.24); }
+.classroom-board-picker > header,.classroom-board-picker > footer { display:flex; align-items:center; justify-content:space-between; gap:.75rem; }
+.classroom-board-picker > header div { display:grid; gap:.15rem; }
+.classroom-board-picker > header small { color:#55e8ca; font-weight:800; letter-spacing:.12em; }
+.classroom-board-picker > header span { padding:.35rem .6rem; border-radius:999px; background:rgba(92,113,255,.13); color:#cbd3ff; font-weight:800; }
+.classroom-board-picker > p { margin:.65rem 0; color:#aebbd0; font-size:.84rem; }
+.classroom-board-picker__people { display:grid; grid-template-columns:repeat(auto-fit,minmax(145px,1fr)); gap:.5rem; }
+.classroom-board-picker__people label { display:flex; align-items:center; gap:.55rem; padding:.65rem; border:1px solid rgba(141,159,190,.2); border-radius:12px; cursor:pointer; transition:.18s ease; }
+.classroom-board-picker__people label[data-selected="true"] { border-color:#4de7c9; background:rgba(77,231,201,.1); }
+.classroom-board-picker__people label[data-locked="true"] { opacity:.46; cursor:not-allowed; }
+.classroom-board-picker__people i { display:grid; place-items:center; width:2rem; height:2rem; border-radius:10px; background:linear-gradient(135deg,#3fd9c2,#7588ff); color:#06141c; font-style:normal; font-weight:900; }
+.classroom-board-picker__people span { display:grid; }
+.classroom-board-picker__people span small { color:#8ea0bd; }
+.classroom-board-picker > footer { justify-content:flex-end; margin-top:.8rem; }
+.classroom-board-picker button.is-secondary { background:transparent; border-color:rgba(174,187,208,.35); }

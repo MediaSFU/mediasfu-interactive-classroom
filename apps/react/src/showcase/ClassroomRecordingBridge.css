@@ -1,0 +1,210 @@
+/* Restyling MediaSFU's own RecordingModal in place.
+ *
+ * Everything under `.classroom-recording__panels` is SDK-rendered markup: bare
+ * `select`, `input[type=color]`, `input[type=text]`, `label` and `hr`, with the
+ * SDK's inline styles on some of them. It ships expecting a light modal, so on
+ * this dark console it would otherwise arrive as browser-default controls --
+ * the exact failure both live harnesses check for. The wrapper `*Props` hooks
+ * give every level a class to aim at, so none of this needs a fork.
+ */
+
+.classroom-recording {
+  display: grid;
+  gap: .55rem;
+  margin: 0;
+  padding: .95rem 1rem;
+  border: 1px solid rgba(148, 163, 184, .26);
+  border-radius: 1rem;
+  background: linear-gradient(150deg, rgba(16, 38, 58, .94), rgba(8, 18, 29, .96));
+  box-shadow: 0 16px 34px rgba(0, 6, 14, .2), inset 0 1px rgba(255, 255, 255, .025);
+}
+
+.classroom-recording__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .4rem;
+}
+
+.classroom-recording__head > div:first-child { margin-right: auto; }
+
+.classroom-recording__head p {
+  margin: 0 0 2px;
+  color: var(--cl-mint, #41e3bd);
+  font-size: .55rem;
+  font-weight: 900;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.classroom-recording__head strong { color: #e2e8f0; font-size: .94rem; }
+
+/* Says the state up front, so nobody has to press to find out. */
+.classroom-recording__flag {
+  flex: 0 0 auto;
+  padding: .12rem .45rem;
+  border: 1px solid rgba(251, 191, 36, .45);
+  border-radius: 999px;
+  color: #fcd34d;
+  font-size: .6rem;
+  font-weight: 800;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.classroom-recording__toggle {
+  flex: 0 0 auto;
+  min-height: 2.2rem;
+  padding: .4rem .75rem;
+  border: 1px solid rgba(148, 163, 184, .34);
+  border-radius: .5rem;
+  background: rgba(30, 41, 59, .7);
+  color: #cbd5e1;
+  font: inherit;
+  font-size: .72rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.classroom-recording__toggle:hover { border-color: #5ee3c5; background: #163c43; }
+
+/* --- the SDK's own wrappers ------------------------------------------- */
+
+/* The panel is taller than this console column, so it scrolls. Without the
+   fade the cut lands mid-control and reads as a rendering fault rather than as
+   "there is more below". */
+.classroom-recording__panels-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #2f4a63 transparent;
+  scrollbar-gutter: stable;
+  /* The padding keeps the last row out of the fade, so scrolling to the end
+     dims empty space rather than the control a reader just scrolled to. */
+  padding-bottom: 1.5rem;
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 1.6rem), transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 1.6rem), transparent 100%);
+  overflow-x: hidden;
+}
+.classroom-recording__panels-scroll::-webkit-scrollbar { width: 6px; }
+.classroom-recording__panels-scroll::-webkit-scrollbar-thumb { border-radius: 999px; background: #2f4a63; }
+
+/* The panels stack label-above-control: this console column is 290px, and the
+ * SDK lays each row out as an inline label beside its select. */
+.classroom-recording__panels > div > div {
+  display: grid;
+  gap: .2rem;
+  padding: .3rem 0;
+}
+
+.classroom-recording__panels label {
+  margin: 0 !important;
+  color: #94a3b8;
+  font-size: .63rem;
+  font-weight: 700 !important;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+}
+
+.classroom-recording__panels select,
+.classroom-recording__panels input[type="text"] {
+  width: 100%;
+  min-height: 2.15rem;
+  padding: .25rem .45rem;
+  border: 1px solid rgba(148, 163, 184, .34);
+  border-radius: .45rem;
+  background-color: rgba(30, 41, 59, .82);
+  color: #dcebf5;
+  font: inherit;
+  font-size: .72rem;
+  cursor: pointer;
+}
+
+.classroom-recording__panels input[type="text"] { cursor: text; }
+
+.classroom-recording__panels select:focus-visible,
+.classroom-recording__panels input:focus-visible {
+  outline: 2px solid var(--cl-mint, #41e3bd);
+  outline-offset: 1px;
+}
+
+/* Options render in the OS popup, which paints on its own surface. */
+.classroom-recording__panels option { background-color: #0f1b2b; color: #dcebf5; }
+
+/* The colour swatch the SDK prints above each picker. It sets only the fill,
+ * from a value the reader chooses, so no single text colour is safe: the
+ * classroom's own dark default already put near-black on near-black. White
+ * with a dark halo stays legible over any fill, and the border keeps the
+ * swatch visible when the chosen colour matches the console behind it. */
+.classroom-recording__panels > div > div > div[style] {
+  border: 1px solid rgba(148, 163, 184, .34);
+  border-radius: .4rem;
+  color: #fff;
+  font-size: .58rem;
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-align: center;
+  text-shadow: 0 0 2px #000, 0 1px 2px #000, 0 0 5px #000;
+  text-transform: uppercase;
+}
+
+.classroom-recording__panels input[type="color"] {
+  width: 2.6rem;
+  height: 1.7rem;
+  padding: 0 .12rem;
+  border: 1px solid rgba(148, 163, 184, .34);
+  border-radius: .4rem;
+  background-color: rgba(30, 41, 59, .82);
+  cursor: pointer;
+}
+
+/* "Click to select color" sits next to the picker. */
+.classroom-recording__panels span {
+  color: #7f96a8;
+  font-size: .55rem;
+  font-weight: 600 !important;
+  margin-left: .35rem !important;
+}
+
+.classroom-recording__panels hr {
+  margin: .1rem 0;
+  border: 0;
+  border-top: 1px solid rgba(148, 163, 184, .16);
+}
+
+.classroom-recording__actions { flex-wrap: nowrap; }
+
+.classroom-recording__confirm-button,
+.classroom-recording__start-button {
+  flex: 1 1 0;
+  min-height: 2.25rem;
+  padding: .35rem .5rem !important;
+  border-radius: .5rem !important;
+  font-size: .72rem !important;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.classroom-recording__confirm-button {
+  border: 1px solid rgba(65, 227, 189, .55) !important;
+  background: linear-gradient(135deg, #18745f, #38bf9f) !important;
+  color: #041612 !important;
+}
+
+/* Deliberately not a primary-looking button: it does not start a recording. */
+.classroom-recording__start-button {
+  border: 1px dashed rgba(251, 191, 36, .5) !important;
+  background: transparent !important;
+  color: #fcd34d !important;
+}
+
+.classroom-recording__start-button:hover { background: rgba(251, 191, 36, .1) !important; }
+
+.classroom-recording > small {
+  color: #94a3b8;
+  font-size: .7rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 1050px) {
+  .classroom-recording__panels > div > div { grid-template-columns: 1fr; }
+}
