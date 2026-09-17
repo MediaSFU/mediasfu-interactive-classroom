@@ -580,6 +580,10 @@ export function CapsuleHeadlessRoom({
     publishSourceParameters(parameters);
   }, [publishSourceParameters]);
 
+  const handleSdkMediaChanged = useCallback((event) => {
+    if (event?.parameters) handleSdkSourceParameters(event.parameters);
+  }, [handleSdkSourceParameters]);
+
   const invokeJoinMediaSFURoom = useCallback(async (options) => {
     setRoomAdapterAttempted(true);
     setRoomAdapterOutcome('pending');
@@ -1467,6 +1471,7 @@ export function CapsuleHeadlessRoom({
         localLink={localLink}
         sourceParameters={sdkBridgeSeedRef.current}
         updateSourceParameters={handleSdkSourceParameters}
+        onMediaChanged={handleSdkMediaChanged}
         customVideoCard={mediaCardVariant === 'capsule' ? CapsuleVideoCard : undefined}
         customAudioCard={mediaCardVariant === 'capsule' ? CapsuleAudioCard : undefined}
         customMiniCard={mediaCardVariant === 'capsule' ? CapsuleMiniCard : undefined}

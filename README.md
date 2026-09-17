@@ -88,7 +88,7 @@ idempotent retry behavior.
 - Surface every failed or refused headless action in visible application UI.
 
 The implementation is built with
-[`mediasfu-reactjs`](https://www.npmjs.com/package/mediasfu-reactjs) 4.3.1 or
+[`mediasfu-reactjs`](https://www.npmjs.com/package/mediasfu-reactjs) 4.3.4 or
 newer. Start with `apps/react/src/showcase/InteractiveClassroomExperience.js`
 for the teacher flow and
 `apps/react/src/showcase/InteractiveClassroomParticipantExperience.js` for the
