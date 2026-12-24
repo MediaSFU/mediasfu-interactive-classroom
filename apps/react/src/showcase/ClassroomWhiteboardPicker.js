@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { effectiveClassroomItemPageLimit } from './classroomCapacity';
-import { classroomParticipants } from './classroomLiveFeatures';
+import { classroomParticipants, isSigningAvatar } from './classroomLiveFeatures';
 import './ClassroomWhiteboardPicker.css';
 
 function candidates(parameters = {}) {
@@ -9,7 +9,7 @@ function candidates(parameters = {}) {
   return classroomParticipants(parameters)
     .filter((person) => {
       const name = String(person?.name || '').trim();
-      if (!name || name === host || seen.has(name)) return false;
+      if (!name || name === host || isSigningAvatar(name) || seen.has(name)) return false;
       seen.add(name);
       return true;
     });

@@ -12,7 +12,7 @@
     "js-cookie": "^3.0.5",
     "jszip": "^3.10.1",
     "lucide-react": "^0.468.0",
-    "mediasfu-reactjs": "^4.3.4",
+    "mediasfu-reactjs": "4.8.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
   },

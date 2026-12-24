@@ -14,6 +14,7 @@ import {
   openClassroomWhiteboard,
   readClassroomFeatures,
   stopClassroomGroups,
+  isSigningAvatar,
 } from './classroomLiveFeatures';
 import { inlineContentProps } from './sdkInlinePanel';
 import { CLASSROOM_WHITEBOARD_CAPACITY } from './classroomCapacity';
@@ -244,7 +245,7 @@ export default function ClassroomBridgePanels({ parameters, onFeatureMessage, re
   }, [roomReady, currentBreakoutRosterKey, revision]);
   const breakoutLearners = stableBreakoutParticipants.filter((participant, index, roster) => {
     const name = String(participant?.name || '').trim();
-    if (!name || name === String(safeParameters.member || '').trim() || String(participant?.islevel || '') === '2') return false;
+    if (!name || name === String(safeParameters.member || '').trim() || isSigningAvatar(name) || String(participant?.islevel || '') === '2') return false;
     return roster.findIndex((candidate) => String(candidate?.name || '').trim() === name) === index;
   });
   const breakoutParameters = useMemo(() => ({

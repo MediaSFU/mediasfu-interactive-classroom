@@ -3,6 +3,7 @@ import { AudioGrid, getBreakoutState, getCurrentParams, getScreenShareStream, li
 import { MonitorUp, PanelsTopLeft, Mic, Video, VideoOff } from 'lucide-react';
 import { CapsuleMediaGrid } from './CapsuleMediaGrid';
 import { consumerStreamForProducer } from './capsulePreparedMedia';
+import { isSigningAvatar } from './classroomLiveFeatures';
 import './ClassroomMediaProjection.css';
 import { useClassroomBreakoutPage } from './classroomBreakoutPage';
 
@@ -902,7 +903,7 @@ export function ClassroomHybridParticipantMedia({ parameters = {}, ready = false
           <section className="classroom-classmate-strip" aria-label="Other learners">
             <header>
               <span>CLASSMATES</span>
-              <b>{classmateNames.length}</b>
+              <b>{classmateNames.filter((name) => !isSigningAvatar(name)).length}</b>
             </header>
             <CapsuleMediaGrid
               parameters={live}

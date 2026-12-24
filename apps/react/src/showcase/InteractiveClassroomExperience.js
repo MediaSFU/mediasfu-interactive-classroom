@@ -26,7 +26,7 @@ import ClassroomIntegrationSwitch, { findClassroomMode } from './ClassroomIntegr
 import ClassroomHeadlessStudio from './ClassroomHeadlessStudio';
 import ClassroomBridgePanels from './ClassroomBridgePanels';
 import { useClassroomBreakoutPage } from './classroomBreakoutPage';
-import { classroomLiveFeatureSignature, readClassroomFeatures, visitClassroomBreakout } from './classroomLiveFeatures';
+import { classroomLiveFeatureSignature, isSigningAvatar, readClassroomFeatures, visitClassroomBreakout } from './classroomLiveFeatures';
 import { CLASSROOM_LEARNER_CAPACITY, CLASSROOM_MEDIA_PAGE_LIMIT, CLASSROOM_ROOM_CAPACITY, CLASSROOM_WHITEBOARD_CAPACITY } from './classroomCapacity';
 import {
   capsuleMediaPageKey,
@@ -713,9 +713,10 @@ export default function InteractiveClassroomExperience({
   const stagePresentationActive = mode !== 'returned-ui' && classroomPresentation.active;
   const hybridPresentationActive = mode === 'bridge' && classroomPresentation.active;
   const screenShareOn = classroomPresentation.kind === 'screen' && classroomPresentation.isLocal;
-  const learners = features.participants.filter((participant) => participant?.name !== features.member);
+  const others = features.participants.filter((participant) => participant?.name !== features.member);
+  const learners = others.filter((participant) => !isSigningAvatar(participant));
   const visibleLearnerNames = classroomLearnerViewNames(
-    learners,
+    others,
     breakoutRooms,
     breakoutActive,
     hostBreakoutView,
@@ -814,7 +815,7 @@ export default function InteractiveClassroomExperience({
       >
         <div>
           <strong>Start a class anyone can join</strong>
-          <p>Fifteen minutes, no account needed · one teacher and up to {CLASSROOM_LEARNER_CAPACITY} learners.</p>
+          <p>Up to two hours · one teacher and up to {CLASSROOM_LEARNER_CAPACITY} learners.</p>
         </div>
         {!liveSession ? (
           <label className="classroom-experience__invite-name classroom-experience__teacher-name">

@@ -64,6 +64,22 @@ test('create, invite, redeem, join, and end use bounded authority', async () => 
   });
 });
 
+test('a full learner name joins with a short room name and goes along as displayName', async () => {
+  await withServer(async ({ base, upstreamCalls }) => {
+    const pack = 'interactive-classroom';
+    const context = await post(base, '/v1/studio/solution-capsules/room-context', { mode: 'guest', pack });
+    const created = await post(base, '/v1/solution-capsules/rooms', { grant: context.value.data.grant, pack, payload: { userName: 'Teacher' } }, 'names-create-0001');
+    const invitation = await post(base, '/v1/solution-capsules/invitations', { grant: created.value.data.endGrant, pack, assignedName: 'Maria Gonzalez' }, 'names-invite-0001');
+    const redeemed = await post(base, '/v1/solution-capsules/invitations/redeem', { reference: invitation.value.data.invite, pack });
+    assert.equal(redeemed.value.data.assignedName, 'MariaGonza');
+    await post(base, '/v1/solution-capsules/rooms/join', { grant: redeemed.value.data.grant, pack, payload: { userName: 'MariaGonza' } }, 'names-join-0001');
+    assert.equal(upstreamCalls[1].payload.userName, 'MariaGonza');
+    assert.equal(upstreamCalls[1].payload.displayName, 'Maria Gonzalez');
+    const refused = await post(base, '/v1/solution-capsules/invitations', { grant: created.value.data.endGrant, pack, assignedName: '1st learner' }, 'names-invite-0002');
+    assert.equal(refused.status, 400);
+  });
+});
+
 test('creation requires an Idempotency-Key and a valid grant', async () => {
   await withServer(async ({ base }) => {
     const response = await post(base, '/v1/solution-capsules/rooms', { grant: 'invalid', pack: 'interactive-classroom', payload: {} });
@@ -184,4 +200,23 @@ test('delete treats a confirmed upstream room-not-found and empty 2xx as already
     const endTwo = await post(base, '/v1/solution-capsules/rooms/end', { grant: createdTwo.value.data.endGrant, pack: 'interactive-classroom' });
     assert.equal(endTwo.status, 200);
   });
+});
+
+test('SIGN_LANGUAGE adds a signing avatar without taking a learner\'s place, and says why it cannot', async () => {
+  const start = async (env, answer) => {
+    let body; let result;
+    await withServer(async ({ base }) => {
+      const context = await post(base, '/v1/studio/solution-capsules/room-context', { mode: 'guest', pack: 'interactive-classroom' });
+      result = await post(base, '/v1/solution-capsules/rooms', { grant: context.value.data.grant, pack: 'interactive-classroom', payload: { action: 'create', userName: 'Teacher' } }, 'classroom-signed-0001');
+    }, { env, fetchImpl: async (_url, init) => { body = JSON.parse(init.body); return answer(); } });
+    return { body, result };
+  };
+  const ok = () => Response.json({ success: true, meetingID: 'class123', secret: 'host-secret', link: 'https://media.example.test' });
+  const plain = await start({}, ok);
+  assert.equal('signAssist' in plain.body, false);
+  const signed = await start({ SIGN_LANGUAGE: 'asl' }, ok);
+  assert.equal(signed.body.capacity, plain.body.capacity + 1);
+  assert.deepEqual(signed.body.signAssist, { signLanguage: 'ase', signers: [], avatar: true });
+  const refused = await start({ SIGN_LANGUAGE: 'asl' }, () => Response.json({ success: false, code: 'SIGN_ASSIST_NOT_ENABLED' }, { status: 403 }));
+  assert.match(JSON.stringify(refused.result.value), /not turned on for your MediaSFU account/);
 });

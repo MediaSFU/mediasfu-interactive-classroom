@@ -63,6 +63,14 @@ export function classroomParticipants(parameters = {}) {
   return [...byIdentity.values()];
 }
 
+/** The signing avatar joins as one more participant. It is a helper, not a learner. */
+export const SIGNING_AVATAR_NAME = 'capsign';
+
+export function isSigningAvatar(participant) {
+  const name = typeof participant === 'string' ? participant : participant?.name;
+  return String(name || '').trim().toLowerCase() === SIGNING_AVATAR_NAME;
+}
+
 /** The classroom's own poll. Kept short so the result is readable on a card. */
 export const CLASSROOM_POLL = Object.freeze({
   question: 'Which loop stabilizes a system?',
@@ -485,6 +493,7 @@ export function availableClassroomGroups(parameters, groups = CLASSROOM_GROUPS) 
   const member = typeof source.member === 'string' ? source.member : '';
   const learners = classroomParticipants(source)
     .filter((participant) => typeof participant?.name === 'string' && participant.name && participant.name !== member)
+    .filter((participant) => !isSigningAvatar(participant))
     .length;
   return Math.max(0, Math.min(groups.length, learners));
 }
@@ -500,7 +509,7 @@ export function planClassroomGroups(parameters, groups = CLASSROOM_GROUPS) {
   const member = typeof source.member === 'string' ? source.member : '';
   const learners = classroomParticipants(source)
     .map((participant) => participant?.name)
-    .filter((name) => typeof name === 'string' && name && name !== member);
+    .filter((name) => typeof name === 'string' && name && name !== member && !isSigningAvatar(name));
   const usable = availableClassroomGroups(parameters, groups);
   // Every planned group has somebody in it. Planning three and filling one is
   // how a class ends up with two empty rooms and a confused teacher.

@@ -1,11 +1,12 @@
 import http from 'node:http';
 import { randomBytes } from 'node:crypto';
 import { URL } from 'node:url';
+import { signAssist, signLanguageProblem, signLanguageSetting } from './sign-language.mjs';
 
 export const DEFAULT_ROOM_API_URL = 'https://mediasfu.com/v1/rooms/';
 const PACK = 'interactive-classroom';
 const idempotencyPattern = /^[\x21-\x7e]{8,128}$/;
-const namePattern = /^[A-Za-z0-9]+(?: [A-Za-z0-9]+)*$/;
+const namePattern = /^[A-Za-z][A-Za-z0-9]*(?: [A-Za-z0-9]+)*$/;
 
 const token = () => randomBytes(32).toString('base64url');
 const expires = (milliseconds = 2 * 60 * 60 * 1000) => new Date(Date.now() + milliseconds).toISOString();
@@ -53,10 +54,16 @@ function idempotencyKey(request) {
 
 function assertName(value, label) {
   const name = String(value || '').trim();
-  if (name.length < 2 || name.length > 10 || !namePattern.test(name)) {
-    throw Object.assign(new Error(`${label} must be 2-10 letters, numbers, or single spaces.`), { statusCode: 400 });
+  if (name.length < 2 || name.length > 24 || !namePattern.test(name)) {
+    throw Object.assign(new Error(`${label}: use 2 to 24 letters, digits or single spaces, starting with a letter.`), { statusCode: 400 });
   }
   return name;
+}
+
+// MediaSFU knows each person by a short name without spaces. The full name goes along as displayName.
+function person(name) {
+  const userName = name.replace(/ /g, '').slice(0, 10);
+  return userName === name ? { userName } : { userName, displayName: name };
 }
 
 function normalizeUpstreamRoom(value) {
@@ -80,6 +87,7 @@ export function createClassroomServer({ env = process.env, fetchImpl = fetch } =
     throw new Error('CORS_ORIGIN must be one exact HTTP(S) origin.');
   }
   const timeoutMs = boundedTimeout(env.MEDIASFU_UPSTREAM_TIMEOUT_MS);
+  const signLanguage = signLanguageSetting(env.SIGN_LANGUAGE);
   const grants = new Map();
   const rooms = new Map();
   const idempotentResponses = new Map();
@@ -125,7 +133,7 @@ export function createClassroomServer({ env = process.env, fetchImpl = fetch } =
     if (!response.ok || value?.success === false) {
       const detail = String(value?.error || value?.message || '').toLowerCase();
       const roomNotFound = response.status === 404 || /room|meeting/.test(detail) && /not[ -]?found|does not exist|already ended/.test(detail);
-      throw Object.assign(new Error(roomNotFound ? 'MediaSFU room was not found.' : 'MediaSFU room request was rejected.'), {
+      throw Object.assign(new Error(roomNotFound ? 'MediaSFU room was not found.' : signLanguageProblem(value?.code) || 'MediaSFU room request was rejected.'), {
         statusCode: response.status >= 500 ? 502 : 400,
         upstream: true,
         roomNotFound,
@@ -185,7 +193,10 @@ export function createClassroomServer({ env = process.env, fetchImpl = fetch } =
         }
         const operation = (async () => {
           const created = normalizeUpstreamRoom(await upstream({
-            action: 'create', userName: teacherName, duration: 120, capacity: 6, eventType: 'webinar', recordOnly: false,
+            action: 'create', ...person(teacherName), duration: 120, eventType: 'webinar', recordOnly: false,
+            // The signing avatar takes a place of its own, so the class keeps its six.
+            capacity: signLanguage ? 7 : 6,
+            ...(signLanguage ? { signAssist: signAssist(signLanguage) } : {}),
           }, key));
           grants.delete(String(input.grant));
           const endGrant = token();
@@ -228,7 +239,7 @@ export function createClassroomServer({ env = process.env, fetchImpl = fetch } =
         grants.delete(String(input.reference));
         const grant = token();
         setBounded(grants, grant, { type: 'join', room: invite.room, assignedName: invite.assignedName, expiresAt: invite.expiresAt }, maxStateEntries);
-        return send(response, 200, { success: true, data: { grant, pack: PACK, origin: requestOrigin(request), action: 'join', roomName: invite.room.roomName, expiresAt: invite.expiresAt, ...(invite.assignedName ? { assignedName: invite.assignedName } : {}) } });
+        return send(response, 200, { success: true, data: { grant, pack: PACK, origin: requestOrigin(request), action: 'join', roomName: invite.room.roomName, expiresAt: invite.expiresAt, ...(invite.assignedName ? { assignedName: person(invite.assignedName).userName } : {}) } });
       }
 
       if (request.method === 'POST' && url.pathname === '/v1/solution-capsules/rooms/join') {
@@ -245,7 +256,7 @@ export function createClassroomServer({ env = process.env, fetchImpl = fetch } =
           grants.delete(String(input.grant));
           return send(response, cached.status, cached.value);
         }
-        const joined = normalizeUpstreamRoom(await upstream({ action: 'join', meetingID: grant.room.roomName, userName: learnerName }, key));
+        const joined = normalizeUpstreamRoom(await upstream({ action: 'join', meetingID: grant.room.roomName, ...person(learnerName) }, key));
         grants.delete(String(input.grant));
         const value = { success: true, data: joined };
         setBounded(idempotentResponses, key, { status: 200, value, fingerprint, roomName: grant.room.roomName, expiresAt: expires(24 * 60 * 60 * 1000) }, maxStateEntries);

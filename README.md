@@ -1,111 +1,105 @@
-# MediaSFU Interactive Classroom
+# MediaSFU Interactive Classroom: teach live, with polls, whiteboard and groups
 
-A standalone React classroom starter with three integration angles over one
-MediaSFU room:
+A teacher opens a class, sends each learner a private link, and everybody is in one live lesson. You get the teacher's page, the learner's page and the backend in React, and you decide how much of the screen you draw yourself.
 
-- **Build it yourself** — a fully custom, headless classroom surface.
-- **Use MediaSFU building blocks** — custom classroom layout with MediaSFU
-  background, poll, breakout, whiteboard, and recording components.
-- **Start from the complete room UI** — the standard modern room rendered from
-  the same engine, with supported overrides.
+[Live demo](https://mediasfu.com/showcases/interactive-classroom) · [Docs](https://mediasfu.com/docs/) · [Get a free key](https://mediasfu.com/api-keys)
 
-The application includes teacher and learner views, single-use learner links,
-camera and microphone policy, polls, a shared whiteboard, virtual backgrounds,
-breakout-room assignment and navigation, screen sharing, recording controls,
-and clean room teardown.
+![A teacher with learners in the room and on the screen](https://mediasfu.com/images/usecases/interactive-classroom-wide-1120.webp)
 
-## Run locally
+## What you get
 
-Requirements: Node.js 22 or newer and MediaSFU API credentials.
+- **A lesson with everything in it:** cameras, microphones, screen sharing, polls, a shared whiteboard, group rooms, backgrounds and recording controls.
+- **A teacher in charge:** who may speak, who may show their camera, and which learner goes to which group.
+- **Deaf learners included, if you switch it on:** an avatar signs what is said in class.
+- **One private link per learner.** It works once and ends after an hour.
+- **Three ways to build the screen,** side by side: draw all of it, mix your layout with our parts, or start from our complete room.
+
+![The three ways to build the classroom, in the running app](docs/images/interactive-classroom-integration-choices.png)
+
+## Quick start
+
+You need Node.js 22 and an API username and key from [mediasfu.com/api-keys](https://mediasfu.com/api-keys). Start with a sandbox key. Every account has 50,000 free minutes that never expire, no card needed.
+
+**1. Start the backend.**
 
 ```bash
+git clone https://github.com/MediaSFU/mediasfu-interactive-classroom.git
+cd mediasfu-interactive-classroom
 npm install
 cp server/.env.example server/.env
+```
+
+Put your API username and key into `server/.env`, then:
+
+```bash
 npm run dev
 ```
 
-In a second terminal:
+**2. Start the classroom, in a second terminal.**
 
 ```bash
+cd mediasfu-interactive-classroom
 npm run dev:web
 ```
 
-Open <http://127.0.0.1:4179>. Put your credentials only in `server/.env`; that
-file is ignored by Git. The browser receives short-lived room responses and
-single-use invitation references, never the reusable API key.
+**3. Teach.** Open <http://127.0.0.1:4179>, enter your name and choose **Start the class**. When you are in, create a learner link and open it in another browser. You should see the learner in your class.
 
-## How the room flow works
+## How it works
 
-1. The teacher starts a six-person webinar classroom through the local proxy.
-2. The server calls the MediaSFU room API with private credentials and an
-   `Idempotency-Key`.
-3. The teacher creates named, single-use learner links.
-4. A learner redeems a link; the server performs the join and returns only that
-   participant's room response.
-5. Leaving tears down local media. Ending the class also asks the server to
-   close the room.
-
-The classroom UI in `apps/react/src/showcase` is copied from the corresponding
-MediaSFU showcase. The standalone adapter changes only routing and backend
-authority. This keeps the design and room behavior aligned with the live
-reference while making the repository independently runnable.
-
-## What it looks like
-
-These screenshots are from the built teacher surface before a room is started;
-they contain no room links, tokens, or participant data.
-
-![Interactive Classroom landing](docs/images/interactive-classroom-idle-landing.png)
-
-![Three integration choices](docs/images/interactive-classroom-integration-choices.png)
-
-![Teacher controls](docs/images/interactive-classroom-idle-controls.png)
-
-## Before deployment
-
-Set `CORS_ORIGIN` to the one exact HTTPS origin that serves your classroom.
-The reference server rejects room mutations from every other browser origin;
-wildcard CORS is not supported. Connect the teacher routes to your application's
-authenticated host session and authorize each room against that user before
-putting the starter on a public origin. Origin validation is a browser boundary,
-not a replacement for authentication or room ownership.
-
-Keep room grants and invitation references short-lived and server-controlled.
-For a multi-instance deployment, replace the included in-memory grant store
-with a shared, access-controlled store that preserves single-use redemption and
-idempotent retry behavior.
-
-## Custom UI lessons demonstrated here
-
-- Keep one room engine and consume its latest parameter publication.
-- Let MediaSFU own modal visibility and processing lifecycle.
-- Render local camera from the resolved stream so virtual-background self-view
-  matches what remote participants receive.
-- Save breakout assignments before Start, then let the SDK perform the room
-  membership transition and consumer pause/resume flow.
-- Render every prepared remote-audio component, even when its video card is not
-  on the current page.
-- Surface every failed or refused headless action in visible application UI.
-
-The implementation is built with
-[`mediasfu-reactjs`](https://www.npmjs.com/package/mediasfu-reactjs) 4.3.4 or
-newer. Start with `apps/react/src/showcase/InteractiveClassroomExperience.js`
-for the teacher flow and
-`apps/react/src/showcase/InteractiveClassroomParticipantExperience.js` for the
-single-use learner flow.
-
-## Validate
-
-```bash
-npm test
-npm run build
-npm run check:public
+```text
+Teacher ── start, invite, end ──▶ server/ (your API key) ──▶ MediaSFU room
+Learner ── private link ────────▶ server/
+Both    ◀──────── video, voice, polls, whiteboard ───────▶ MediaSFU room
 ```
 
-Before production, run a two-device acceptance pass for create, invite, join,
-two-way camera and microphone, background processing, polls, whiteboard,
-breakout navigation, reconnect, participant leave, host end, and teardown.
+A class has 6 places, the teacher included, and lasts up to two hours. Both numbers are in `server/src/app.mjs`. The teacher's page is `apps/react/src/showcase/InteractiveClassroomExperience.js`, the learner's `InteractiveClassroomParticipantExperience.js`.
 
-## License
+## Settings
 
-MIT. See [LICENSE](LICENSE).
+All in `server/.env`:
+
+| Name | What it does | Without it |
+| --- | --- | --- |
+| `MEDIASFU_API_USERNAME`, `MEDIASFU_API_KEY` | Your account | no classes |
+| `PORT` | Where the backend listens, on this computer only | `8789` |
+| `CORS_ORIGIN` | The one web address that may use it | `http://127.0.0.1:4179` |
+| `MEDIASFU_UPSTREAM_TIMEOUT_MS` | How long to wait for MediaSFU | `8000` |
+| `MEDIASFU_MAX_STATE_ENTRIES` | How many links and classes it remembers | `2000` |
+| `SIGN_LANGUAGE` | `asl` or `bsl`: a signing avatar in every class | off |
+| `MEDIASFU_ROOM_API_URL` | Where rooms are created | MediaSFU Cloud |
+
+## A class with Deaf learners
+
+Set `SIGN_LANGUAGE=asl` (American Sign Language) or `bsl` (British Sign Language). A 3D avatar joins every class and signs what the
+teacher and the learners say in English, a few seconds behind them. It doesn't use up a learner's place.
+
+- Speak in short sentences, one person at a time, and keep the avatar in view.
+- Schools often have rules of their own: check them. A qualified interpreter can join the same class.
+- It needs your account's production key, a paid plan and sign credit, $0.06 a minute. We turn it on for your account when you ask
+  [support](https://mediasfu.com/support). [How it works](https://mediasfu.com/docs/usage/sign-assist/)
+
+## Before you go live
+
+- Let only signed-in teachers start a class. `CORS_ORIGIN` keeps other websites out, but it isn't a sign-in.
+- Keep the API key on the server, never in a web page.
+- Use HTTPS, and tell learners before you record.
+- Links and classes are kept in memory. With more than one server, or to survive a restart, move them to a shared database.
+- Try a whole lesson with two devices: camera, sound, polls, whiteboard, groups, and a lost connection.
+
+## Problems?
+
+| What you see | What to do |
+| --- | --- |
+| "Backend MediaSFU credentials are not configured" | Fill in `server/.env` and restart the backend |
+| The link can't be created yet | It unlocks when the teacher is in the room |
+| "Learner invitation is invalid or already used" | Each link works once. Create a new one |
+| A name is refused | Use letters, digits and single spaces, starting with a letter: up to 10 characters for the teacher, 24 for a learner |
+| No camera or microphone | Allow both. Browsers allow them only on `localhost` or HTTPS |
+
+## More
+
+- [React SDK guide](https://mediasfu.com/docs/sdks/reactjs/) · [Build your own screens](https://mediasfu.com/docs/usage/headless/) · [MediaSFU for education](https://mediasfu.com/solutions/edtech)
+- Check your changes: `npm test` and `npm run build`
+- Questions: support@mediasfu.com or the [forum](https://mediasfu.com/forums)
+
+[MIT licence](LICENSE)

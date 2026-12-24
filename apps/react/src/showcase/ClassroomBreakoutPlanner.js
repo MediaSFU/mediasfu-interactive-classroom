@@ -1,5 +1,6 @@
 import React, { useCallback, useRef, useState } from 'react';
 import { getCurrentParams, ModernBreakoutRoomsModal } from 'mediasfu-reactjs';
+import { isSigningAvatar } from './classroomLiveFeatures';
 
 /** Open the SDK editor with today's roster, not the empty room-start snapshot. */
 export default function ClassroomBreakoutPlanner({ parameters }) {
@@ -12,7 +13,7 @@ export default function ClassroomBreakoutPlanner({ parameters }) {
   savedRef.current = saved;
   const sequence = useRef(0);
   const names = (parameters?.participants || [])
-    .filter((p) => p.name && p.name !== parameters.member && String(p.islevel) !== '2')
+    .filter((p) => p.name && p.name !== parameters.member && !isSigningAvatar(p) && String(p.islevel) !== '2')
     .map((p) => p.name).sort();
   const rosterKey = JSON.stringify(names);
   const showAlert = useCallback((payload) => {

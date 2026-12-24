@@ -12,6 +12,7 @@ import {
   liveMediaStream,
   preparedStreamForParticipant,
 } from './capsulePreparedMedia';
+import { isSigningAvatar } from './classroomLiveFeatures';
 import './CapsuleMediaGrid.css';
 
 /**
@@ -178,7 +179,8 @@ function ParticipantCard({
   connectingAriaLabel = 'camera starting',
   connectingTitle = 'Camera on, picture arriving',
 }) {
-  const { name, isSelf, isHost, muted, isPlaceholder } = state;
+  const { isSelf, isHost, muted, isPlaceholder } = state;
+  const name = isSigningAvatar(state.name) ? 'Signing avatar' : state.name;
   // The rule settled on the chat-call surface: only your own *camera* is
   // mirrored (people expect their self-view to behave like a mirror), and a
   // shared screen is never mirrored and never cropped — `cover` slices the
@@ -214,6 +216,7 @@ function ParticipantCard({
          initials for all of them. A viewer could not tell who was contributing
          from who had simply not switched anything on. */
       data-card-state={cardState}
+      data-signing-avatar={isSigningAvatar(state.name) || undefined}
       aria-label={`${name}${isHost ? ', host' : ''}${cardState === 'voice' ? ', voice only' : ''}${connecting ? `, ${connectingAriaLabel}` : ''}${placeholderPending ? ', queued source' : ''}`}
     >
       {showVideo

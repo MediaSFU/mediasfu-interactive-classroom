@@ -271,3 +271,8 @@
     animation: none;
   }
 }
+
+/* Signing needs the hands and the face, so the avatar is never cropped. */
+.capsule-media-grid [data-signing-avatar] video {
+  object-fit: contain;
+}
